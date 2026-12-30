@@ -242,44 +242,44 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
             </button>
           </div>
 
-          {/* Mega-menu dropdown (auto-selected first category, centered without transform conflict!) */}
+          {/* Mega-menu dropdown — flex-centered across full header width so it never clips on any screen */}
           <AnimatePresence>
             {megaOpen && categories.length > 0 && (
-              <div className="hidden lg:block absolute inset-x-0 top-full pt-2 pointer-events-none">
+              <div className="hidden lg:flex justify-center absolute left-0 right-0 top-full px-6 pt-2 pointer-events-none">
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
                   transition={{ duration: 0.18 }}
                   onMouseLeave={() => setMegaOpen(false)}
-                  className="pointer-events-auto mx-auto w-[min(92vw,960px)]"
+                  className="pointer-events-auto w-full max-w-[920px]"
                 >
                   <div className="bg-white text-[#0A0A0A] rounded-2xl shadow-2xl border border-slate-200 overflow-hidden grid grid-cols-12">
-                  <div className="col-span-5 bg-skybrand-50/70 border-r border-slate-200/80 p-3 max-h-[380px] overflow-y-auto">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle px-3 py-1.5">
-                      Training Categories
-                    </p>
-                    {categories.map((cat) => {
-                      const isActive = cat === activeCat;
-                      return (
-                        <button
-                          key={cat}
-                          type="button"
-                          onMouseEnter={() => setActiveCat(cat)}
-                          onClick={() => setActiveCat(cat)}
-                          className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left text-sm transition-colors ${
-                            isActive
-                              ? 'bg-[#0A0A0A] text-white font-medium'
-                              : 'text-ink-soft hover:bg-white'
-                          }`}
-                        >
-                          <span className="truncate">{cat}</span>
-                          <ChevronRight className={`w-4 h-4 shrink-0 ${isActive ? 'text-skybrand-300' : 'text-slate-400'}`} />
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <div className="col-span-7 p-5 flex flex-col justify-between">
+                    <div className="col-span-5 min-w-0 bg-skybrand-50/70 border-r border-slate-200/80 p-3 max-h-[380px] overflow-y-auto">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle px-3 py-1.5">
+                        Training Categories
+                      </p>
+                      {categories.map((cat) => {
+                        const isActive = cat === activeCat;
+                        return (
+                          <button
+                            key={cat}
+                            type="button"
+                            onMouseEnter={() => setActiveCat(cat)}
+                            onClick={() => setActiveCat(cat)}
+                            className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left text-sm leading-snug transition-colors ${
+                              isActive
+                                ? 'bg-[#0A0A0A] text-white font-medium'
+                                : 'text-ink-soft hover:bg-white'
+                            }`}
+                          >
+                            <span>{cat}</span>
+                            <ChevronRight className={`w-4 h-4 shrink-0 ${isActive ? 'text-skybrand-300' : 'text-slate-400'}`} />
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <div className="col-span-7 min-w-0 p-5 flex flex-col justify-between">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wider text-skybrand-600 mb-3">
                         {activeCat}

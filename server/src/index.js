@@ -74,9 +74,10 @@ app.use('/api/admin', adminRoutes);
 // Serve built React frontend in production (single-host Hostinger deployment + SPA fallback!)
 const clientDist = path.resolve(__dirname, '../../client/dist');
 if (fs.existsSync(clientDist)) {
-  app.use(express.static(clientDist));
+  app.use(express.static(clientDist, { index: false }));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api/')) return next();
+    res.set('Cache-Control', 'no-store');
     res.sendFile(path.join(clientDist, 'index.html'));
   });
 }
