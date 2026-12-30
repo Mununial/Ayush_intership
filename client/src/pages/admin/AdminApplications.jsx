@@ -594,7 +594,7 @@ export default function AdminApplications() {
                   return (
                     <tr
                       key={a.id}
-                      className={`group even:bg-[#F7FBFF] hover:bg-skybrand-100/45 transition-colors ${
+                      className={`group even:bg-[#F7FBFF] hover:bg-skybrand-100/50 transition-colors ${
                         selectedRow?.id === a.id ? 'bg-skybrand-100/70' : 'bg-white'
                       }`}
                     >
@@ -730,7 +730,7 @@ export default function AdminApplications() {
       {/* Detail Slide-Over */}
       {selectedRow && (
         <div className="fixed inset-0 z-50 flex justify-end print-hide">
-          <div className="fixed inset-0 bg-[#182230]/38 backdrop-blur-sm" onClick={() => setSelectedRow(null)} />
+          <div className="fixed inset-0 bg-[#182230]/40 backdrop-blur-sm" onClick={() => setSelectedRow(null)} />
           <aside className="relative z-10 w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
             <div className="px-5 py-4 bg-[#1E293B] text-white flex items-center justify-between">
               <div>

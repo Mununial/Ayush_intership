@@ -537,7 +537,7 @@ export default function LearningRoadmapRoad() {
                 </p>
                 <p className="text-xs text-ink-muted leading-relaxed">{activeStop.lmsBenefit}</p>
               </div>
-              <div className="rounded-xl bg-[#1E293B]/92 text-white p-4 flex flex-col justify-between">
+              <div className="rounded-xl bg-[#1E293B]/90 text-white p-4 flex flex-col justify-between">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-skybrand-300 mb-1.5 flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Opportunity Unlocked
                 </p>

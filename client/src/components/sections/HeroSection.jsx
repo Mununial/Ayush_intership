@@ -82,7 +82,7 @@ export default function HeroSection({ company, onOpenEnquiry }) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: easeOutSmooth }}
-            className="inline-flex items-center gap-2 rounded-full border border-skybrand-400/45 bg-[#182230]/60 backdrop-blur-sm px-4 py-1.5 text-xs font-medium tracking-wide text-skybrand-200 mb-6"
+            className="inline-flex items-center gap-2 rounded-full border border-skybrand-400/50 bg-[#182230]/60 backdrop-blur-sm px-4 py-1.5 text-xs font-medium tracking-wide text-skybrand-200 mb-6"
           >
             <MapPin className="w-3.5 h-3.5 text-skybrand-300" />
             {company?.heroEyebrow || 'Baramunda, Bhubaneswar • IT Training & Internship'}
@@ -143,7 +143,7 @@ export default function HeroSection({ company, onOpenEnquiry }) {
             </button>
             <Link
               to="/login"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/35 bg-[#182230]/45 backdrop-blur-sm text-white px-4 sm:px-5 py-3 sm:py-3.5 text-sm sm:text-[15px] font-medium hover:border-skybrand-300 hover:text-skybrand-200 transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/35 bg-[#182230]/50 backdrop-blur-sm text-white px-4 sm:px-5 py-3 sm:py-3.5 text-sm sm:text-[15px] font-medium hover:border-skybrand-300 hover:text-skybrand-200 transition-colors"
             >
               <GraduationCap className="w-4 h-4 text-skybrand-300" />
               Student Portal
@@ -153,7 +153,7 @@ export default function HeroSection({ company, onOpenEnquiry }) {
       </div>
 
       {/* Continuous smooth tech marquee strip at bottom edge — smoked glass */}
-      <div className="relative z-10 border-t border-white/15 bg-[#182230]/65 backdrop-blur-md py-3.5 overflow-hidden">
+      <div className="relative z-10 border-t border-white/15 bg-[#182230]/70 backdrop-blur-md py-3.5 overflow-hidden">
         <div className="hero-marquee-track">
           {marqueeList.map((item, idx) => (
             <span

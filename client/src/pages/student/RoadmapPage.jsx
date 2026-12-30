@@ -524,7 +524,7 @@ export default function RoadmapPage() {
 
       {/* Today's Questions Modal (zero horizontal clipping!) */}
       {showTodayModal && todayPlan && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/45 backdrop-blur-md backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/50 backdrop-blur-md">
           <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col border border-slate-200 shadow-2xl overflow-hidden">
             <div className="px-5 py-4 bg-[#1E293B] text-white flex items-start justify-between gap-3 border-b-4 border-skybrand-400">
               <div>
@@ -582,7 +582,7 @@ export default function RoadmapPage() {
 
       {/* Backlog Modal */}
       {showBacklogModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/45 backdrop-blur-md backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/50 backdrop-blur-md">
           <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col border border-slate-200 shadow-2xl overflow-hidden">
             <div className="px-5 py-4 bg-[#1E293B] text-white flex items-center justify-between">
               <h3 className="text-base font-bold">Backlog Questions ({backlog.length})</h3>

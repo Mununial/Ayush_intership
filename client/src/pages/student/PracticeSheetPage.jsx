@@ -113,7 +113,7 @@ function StreakDetailsModal({ details, activeDates = [], onClose }) {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/45 backdrop-blur-md backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/50 backdrop-blur-md">
       <div className="bg-white rounded-2xl w-full max-w-md border border-slate-200 shadow-2xl overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
           <div>
@@ -1008,7 +1008,7 @@ export default function PracticeSheetPage() {
 
       {/* Approach Guide Modal */}
       {articleProblem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/45 backdrop-blur-md backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/50 backdrop-blur-md">
           <div className="bg-white rounded-2xl w-full max-w-lg border border-slate-200 shadow-2xl overflow-hidden">
             <div className="bg-[#1E293B] text-white px-5 py-4 flex items-start justify-between gap-3 border-b-4 border-skybrand-400">
               <div>
@@ -1060,7 +1060,7 @@ export default function PracticeSheetPage() {
 
       {/* Personal Notes Modal */}
       {notesProblem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/45 backdrop-blur-md backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/50 backdrop-blur-md">
           <div className="bg-white rounded-2xl w-full max-w-lg border border-slate-200 shadow-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-[#1E293B]">Notes: {notesProblem.title}</h3>

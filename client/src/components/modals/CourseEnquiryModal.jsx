@@ -96,7 +96,7 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-[#182230]/45 backdrop-blur-md backdrop-blur-sm"
+            className="absolute inset-0 bg-[#182230]/50 backdrop-blur-md"
           />
           <motion.div
             initial={{ opacity: 0, y: 18, scale: 0.98 }}

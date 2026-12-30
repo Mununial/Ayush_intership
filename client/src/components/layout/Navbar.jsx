@@ -120,7 +120,7 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
           className={`transition-all duration-300 ${
             scrolled
               ? 'bg-white text-[#1E293B] shadow-nav border-b border-slate-200/80'
-              : 'bg-[#182230]/45 text-white backdrop-blur-lg border-b border-white/15'
+              : 'bg-[#182230]/50 text-white backdrop-blur-lg border-b border-white/15'
           }`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">

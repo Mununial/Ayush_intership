@@ -65,7 +65,7 @@ export default function ContactSection({ company, courses = [] }) {
 
         <div className="grid lg:grid-cols-12 gap-8 items-stretch">
           {/* Contact Details — Smoked light-black blurred glass */}
-          <div className="lg:col-span-5 bg-[#1E293B]/92 backdrop-blur-md text-white rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-6 border border-white/10 border-b-4 border-b-skybrand-400 shadow-xl">
+          <div className="lg:col-span-5 bg-[#1E293B]/90 backdrop-blur-md text-white rounded-2xl p-7 sm:p-8 flex flex-col justify-between gap-6 border border-white/10 border-b-4 border-b-skybrand-400 shadow-xl">
             <div>
               <h3 className="text-xl font-bold">Ayush Technologies</h3>
               <p className="text-xs text-skybrand-300 mt-1 uppercase tracking-widest font-medium">
