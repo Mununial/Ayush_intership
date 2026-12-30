@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import { api } from '../lib/api.js';
 import Navbar from '../components/layout/Navbar.jsx';
 import HeroSection from '../components/sections/HeroSection.jsx';
-import AboutSection from '../components/sections/AboutSection.jsx';
 import TrainingSection from '../components/sections/TrainingSection.jsx';
 import InternshipSection from '../components/sections/InternshipSection.jsx';
 import WhyChooseUsSection from '../components/sections/WhyChooseUsSection.jsx';
@@ -53,18 +52,10 @@ export default function HomePage() {
         {/* 2. Hero Section */}
         <HeroSection
           company={site.company}
-          stats={site.stats}
           onOpenEnquiry={() => openCourseEnquiry(null, 'course')}
         />
 
-        {/* 3. About Ayush Technologies */}
-        <AboutSection
-          company={site.company}
-          trainers={site.trainers || []}
-          infrastructure={site.infrastructure || []}
-        />
-
-        {/* 4. Training Programs */}
+        {/* 3. Training Programs (Courses first right after Hero) */}
         {loading && courses.length === 0 ? (
           <section id="training" className="py-20 bg-[#F8FAFC] text-center text-sm text-ink-muted">
             Loading training programs...

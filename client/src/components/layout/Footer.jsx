@@ -34,7 +34,6 @@ export default function Footer({ company, courses = [] }) {
             <ul className="space-y-2.5 text-sm text-slate-300">
               {[
                 ['Home', '#home'],
-                ['About Us', '#about'],
                 ['Training Programs', '#training'],
                 ['Internship Programs', '#internships'],
                 ['Why Choose Us', '#why-us'],

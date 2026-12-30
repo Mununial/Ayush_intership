@@ -18,7 +18,6 @@ import BrandLogo from '../common/BrandLogo.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 
 const NAV_LINKS = [
-  { label: 'About', href: '#about' },
   { label: 'Training', href: '#training', hasMega: true },
   { label: 'Internships', href: '#internships' },
   { label: 'Why Us', href: '#why-us' },

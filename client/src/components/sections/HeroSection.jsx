@@ -4,9 +4,9 @@ import { motion } from 'framer-motion';
 import { ArrowRight, GraduationCap, MapPin } from 'lucide-react';
 import { easeOutSmooth } from '../../lib/motion.js';
 
-export default function HeroSection({ company, stats = [], onOpenEnquiry }) {
+export default function HeroSection({ company, onOpenEnquiry }) {
   return (
-    <section id="home" className="relative min-h-[92vh] flex flex-col justify-between bg-[#0A0A0A] overflow-hidden">
+    <section id="home" className="relative min-h-[84vh] flex items-center bg-[#0A0A0A] overflow-hidden">
       {/* Full-bleed photography with crisp dark readability scrim */}
       <div className="absolute inset-0">
         <img
@@ -29,7 +29,7 @@ export default function HeroSection({ company, stats = [], onOpenEnquiry }) {
       </div>
 
       {/* Main hero content */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 pt-36 sm:pt-44 pb-16">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 pt-36 sm:pt-40 pb-20">
         <div className="max-w-3xl">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
@@ -91,37 +91,6 @@ export default function HeroSection({ company, stats = [], onOpenEnquiry }) {
               Student Portal
             </Link>
           </motion.div>
-        </div>
-      </div>
-
-      {/* Bottom transition strip — Approved Institute Achievements (NO placement metrics!) */}
-      <div className="relative z-10 bg-white border-t border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-7">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:divide-x divide-slate-200">
-            {(stats.length
-              ? stats
-              : [
-                  { label: 'Students Trained', value: '500+', note: 'Training & internship cohorts' },
-                  { label: 'Founded', value: '2022', note: 'Bhubaneswar, Odisha' },
-                  { label: 'Tech Experts', value: '15+', note: 'Practicing engineers & trainers' },
-                  { label: 'Core Tracks', value: '7+', note: 'Structured curriculum' },
-                ]
-            ).map((stat, idx) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.25 + idx * 0.06, ease: easeOutSmooth }}
-                className={idx > 0 ? 'lg:pl-6' : ''}
-              >
-                <p className="text-3xl sm:text-4xl font-extrabold text-[#0A0A0A] tracking-tight">
-                  {stat.value}
-                </p>
-                <p className="text-sm font-semibold text-skybrand-600 mt-1">{stat.label}</p>
-                <p className="text-xs text-ink-muted mt-0.5">{stat.note}</p>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </div>
     </section>
