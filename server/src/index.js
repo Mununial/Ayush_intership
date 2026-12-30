@@ -6,8 +6,9 @@ import rateLimit from 'express-rate-limit';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
-import { env } from './config/env.js';
+import { env, useMySQL } from './config/env.js';
 import { store, storeMode } from './db/store.js';
+import { initMySQLSchemaAndSeed } from './db/initDb.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import publicRoutes from './routes/public.js';
 import authRoutes from './routes/auth.js';
@@ -93,7 +94,10 @@ app.listen(env.port, async () => {
   try {
     await store.ping();
     console.log(`[server] Database connection verified (${storeMode}).`);
+    if (useMySQL) {
+      await initMySQLSchemaAndSeed();
+    }
   } catch (err) {
-    console.error(`[server] Database connection failed (${storeMode}):`, err.message);
+    console.error(`[server] Database initialization failed (${storeMode}):`, err.message);
   }
 });
