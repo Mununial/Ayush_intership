@@ -30,8 +30,10 @@ const SPLIT_ROWS = [
     title: 'Structured Guidance Over Passive Lectures',
     body: 'Instead of rushing through slides, sessions focus on writing, debugging, and understanding why systems work — backed by clear code examples and regular practice exercises.',
     points: ['Dedicated offline & hybrid batches', 'Live code walkthroughs', 'Module-wise syllabus checklists'],
-    image: '/images/training-lab.jpg',
-    alt: 'Mentor guiding students during a practical IT training session',
+    image: '/images/insta/lab-session.jpg',
+    alt: 'Students practicing code in the Ayush Technologies computer lab during internship training',
+    caption: 'Real session at Ayush Technologies — @ayush_technologies',
+    aspectClass: 'aspect-[16/9]',
     reverse: false,
   },
   {
@@ -39,8 +41,10 @@ const SPLIT_ROWS = [
     title: 'Learn From Developers Who Ship Real Systems',
     body: 'Our trainers actively work on software architecture, web platforms, APIs, databases, and applied AI — bringing clear engineering habits directly into the classroom.',
     points: ['Architecture & clean coding habits', 'Code review feedback', 'Clear academic & technical mentoring'],
-    image: '/images/mentor-session.jpg',
-    alt: 'Interactive mentoring discussion with laptops and architecture notes',
+    image: '/images/insta/award-girls.jpg',
+    alt: 'Ayush Technologies mentors recognizing students with certificates in front of the smartboard',
+    caption: 'Mentor recognition & certificate session — @ayush_technologies',
+    aspectClass: 'aspect-[4/3]',
     reverse: true,
   },
   {
@@ -48,8 +52,10 @@ const SPLIT_ROWS = [
     title: 'Bridge Theory With Structured Engineering Practice',
     body: 'Our internship tracks emphasize teamwork, Git basics, API integration, and documented progress inside the student portal so learners build genuine confidence.',
     points: ['Domain-specific learning tracks', 'Documented learning history', 'Internship completion certificate'],
-    image: '/images/internship-collab.jpg',
-    alt: 'Interns collaborating together on laptops during a technical session',
+    image: '/images/insta/group-certificates.jpg',
+    alt: 'Ayush Technologies internship batch students holding completion and winner certificates',
+    caption: 'Internship cohort moments — @ayush_technologies',
+    aspectClass: 'aspect-[4/3]',
     reverse: false,
   },
 ];
@@ -127,13 +133,26 @@ export default function WhyChooseUsSection() {
                 </ul>
               </div>
               <div className={`lg:col-span-6 ${row.reverse ? 'lg:order-1' : ''}`}>
-                <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-card">
+                <figure className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-card">
                   <img
                     src={row.image}
                     alt={row.alt}
-                    className="w-full h-[280px] sm:h-[340px] object-cover"
+                    className={`w-full ${row.aspectClass || 'aspect-[4/3]'} object-cover object-top`}
                   />
-                </div>
+                  {row.caption && (
+                    <figcaption className="px-4 py-2.5 bg-white border-t border-slate-100 flex items-center justify-between text-[11px] text-ink-muted">
+                      <span>{row.caption}</span>
+                      <a
+                        href="https://www.instagram.com/ayush_technologies/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-skybrand-600 hover:underline shrink-0 ml-2"
+                      >
+                        Instagram ↗
+                      </a>
+                    </figcaption>
+                  )}
+                </figure>
               </div>
             </motion.div>
           ))}

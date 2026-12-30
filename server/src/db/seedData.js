@@ -21,7 +21,7 @@ export const initialSiteSettings = {
     mapsUrl: 'https://maps.app.goo.gl/nV2UCb6P7jcDq5yS7?g_st=ac',
     website: 'https://ayushtechnologies.in/',
     linkedinUrl: 'https://www.linkedin.com/company/ayush-technologies/',
-    instagramUrl: '',
+    instagramUrl: 'https://www.instagram.com/ayush_technologies/',
     youtubeUrl: '',
     facebookUrl: '',
   },

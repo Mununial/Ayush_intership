@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, ExternalLink, ArrowUpRight } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ExternalLink, ArrowUpRight, Instagram } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo.jsx';
 
 export default function Footer({ company, courses = [] }) {
@@ -16,16 +16,27 @@ export default function Footer({ company, courses = [] }) {
             <p className="text-sm text-slate-300 leading-relaxed">
               {company?.tagline || 'Innovate. Integrate. Elevate.'} Practical IT training, structured internship mentorship, and a personalized digital learning portal in Bhubaneswar.
             </p>
-            {company?.linkedinUrl && (
+            <div className="flex flex-wrap items-center gap-4">
               <a
-                href={company.linkedinUrl}
+                href={company?.instagramUrl || 'https://www.instagram.com/ayush_technologies/'}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-skybrand-300 hover:text-white transition-colors"
               >
-                LinkedIn Company Page <ArrowUpRight className="w-3.5 h-3.5" />
+                <Instagram className="w-3.5 h-3.5" />
+                @ayush_technologies
               </a>
-            )}
+              {company?.linkedinUrl && (
+                <a
+                  href={company.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-skybrand-300 hover:text-white transition-colors"
+                >
+                  LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              )}
+            </div>
           </div>
 
           {/* Navigation — strictly approved sections only */}
