@@ -18,6 +18,10 @@ import {
   ArrowRight,
   X,
   StickyNote,
+  Users,
+  Trophy,
+  Info,
+  Clock,
 } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useToast } from '../../components/common/Toast.jsx';
@@ -82,7 +86,112 @@ function DonutRing({ percent, solved, total }) {
   );
 }
 
-function StreakCalendar({ activeDates = [], streak = 0 }) {
+function StreakDetailsModal({ details, activeDates = [], onClose }) {
+  const [cursor, setCursor] = useState(() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  });
+  const activeSet = useMemo(() => new Set(activeDates), [activeDates]);
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const year = cursor.getFullYear();
+  const month = cursor.getMonth();
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const label = cursor.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
+  const cells = [];
+  for (let i = 0; i < firstDay; i++) cells.push(null);
+  for (let d = 1; d <= daysInMonth; d++) {
+    const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    cells.push({ day: d, key, active: activeSet.has(key), isToday: key === todayKey });
+  }
+
+  const kpis = [
+    { label: 'Current Streak', value: `${details?.currentStreak || 0} days`, sub: 'Consecutive solving days' },
+    { label: 'Best Streak', value: `${details?.bestStreak || 0} days`, sub: 'All-time longest run' },
+    { label: 'This Month', value: `${details?.thisMonth || 0} days`, sub: new Date().toLocaleDateString('en-IN', { month: 'long', year: 'numeric' }) },
+    { label: 'Best Month', value: `${details?.bestMonth || 0} days`, sub: 'Highest monthly count' },
+  ];
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+      <div className="bg-white rounded-2xl w-full max-w-md border border-slate-200 shadow-2xl overflow-hidden">
+        <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h3 className="text-base font-bold text-[#0A0A0A]">Solving Streak Details</h3>
+            <p className="text-xs text-ink-muted">Counts days with at least 1 solved problem or lesson</p>
+          </div>
+          <button type="button" onClick={onClose} className="p-1.5 rounded-lg hover:bg-slate-100" aria-label="Close">
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        <div className="p-5 space-y-4">
+          <div className="grid grid-cols-2 gap-3">
+            {kpis.map((k) => (
+              <div key={k.label} className="rounded-xl bg-skybrand-50/80 border border-skybrand-200 p-3">
+                <p className="text-[11px] font-semibold text-ink-subtle">{k.label}</p>
+                <p className="text-lg font-extrabold text-skybrand-700 leading-tight mt-0.5">{k.value}</p>
+                <p className="text-[10px] text-ink-muted mt-0.5">{k.sub}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-xl bg-[#0A0A0A] text-white p-3.5 flex items-center justify-between">
+            <div>
+              <p className="text-[11px] text-skybrand-300 font-semibold">Total Active Solving Days</p>
+              <p className="text-2xl font-extrabold">{details?.totalActive || 0} days</p>
+            </div>
+            <Trophy className="w-7 h-7 text-skybrand-300" />
+          </div>
+
+          <div className="space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-[#0A0A0A]">{label}</span>
+              <div className="flex items-center gap-1">
+                <button type="button" onClick={() => setCursor(new Date(year, month - 1, 1))} className="p-1 rounded hover:bg-slate-100">
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button type="button" onClick={() => setCursor(new Date(year, month + 1, 1))} className="p-1 rounded hover:bg-slate-100">
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+            <div className="grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-ink-subtle">
+              {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((d) => <span key={d}>{d}</span>)}
+            </div>
+            <div className="grid grid-cols-7 gap-1 text-center">
+              {cells.map((c, idx) =>
+                c ? (
+                  <div
+                    key={c.key}
+                    className={`h-7 rounded-md text-[11px] flex items-center justify-center font-medium ${
+                      c.active
+                        ? 'bg-skybrand-400 text-[#0A0A0A] font-bold'
+                        : c.isToday
+                        ? 'border-2 border-[#0A0A0A] text-[#0A0A0A] font-bold'
+                        : 'text-ink-muted'
+                    }`}
+                  >
+                    {c.day}
+                  </div>
+                ) : (
+                  <div key={`me-${idx}`} />
+                )
+              )}
+            </div>
+          </div>
+
+          <p className="text-[11px] text-ink-muted flex items-center gap-1.5 pt-1 border-t border-slate-100">
+            <Info className="w-3.5 h-3.5 text-skybrand-600 shrink-0" />
+            Filled sky-blue dates indicate verified solved problems or completed lessons.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StreakCalendar({ activeDates = [], streak = 0, onViewDetails }) {
   const [cursor, setCursor] = useState(() => {
     const now = new Date();
     return new Date(now.getFullYear(), now.getMonth(), 1);
@@ -111,11 +220,22 @@ function StreakCalendar({ activeDates = [], streak = 0 }) {
           <div className="w-8 h-8 rounded-full bg-skybrand-100 text-skybrand-600 flex items-center justify-center shrink-0">
             <Flame className="w-4 h-4" />
           </div>
-          <div className="flex items-baseline gap-1.5 whitespace-nowrap">
-            <p className="text-base font-extrabold text-[#0A0A0A] leading-none">
-              {streak} day{streak === 1 ? '' : 's'}
-            </p>
-            <p className="text-xs font-medium text-ink-subtle">streak</p>
+          <div className="flex items-center justify-between gap-2 flex-1 min-w-0">
+            <div className="flex items-baseline gap-1.5 whitespace-nowrap">
+              <p className="text-base font-extrabold text-[#0A0A0A] leading-none">
+                {streak} day{streak === 1 ? '' : 's'}
+              </p>
+              <p className="text-xs font-medium text-ink-subtle">solving streak</p>
+            </div>
+            {onViewDetails && (
+              <button
+                type="button"
+                onClick={onViewDetails}
+                className="text-[11px] font-semibold text-skybrand-600 hover:underline whitespace-nowrap"
+              >
+                View Details
+              </button>
+            )}
           </div>
         </div>
         <div className="flex items-center justify-between bg-slate-50 rounded-lg px-2 py-1">
@@ -184,6 +304,10 @@ export default function PracticeSheetPage() {
   const [articleProblem, setArticleProblem] = useState(null);
   const [notesProblem, setNotesProblem] = useState(null);
   const [notesDraft, setNotesDraft] = useState('');
+  const [paceMode, setPaceMode] = useState('beginner'); // beginner | fast
+  const [showLeaderboard, setShowLeaderboard] = useState(false);
+  const [leaderboard, setLeaderboard] = useState([]);
+  const [showStreakModal, setShowStreakModal] = useState(false);
 
   // Live stopwatch per problem
   const [runningId, setRunningId] = useState(null);
@@ -285,10 +409,24 @@ export default function PracticeSheetPage() {
     }
   };
 
-  const topics = useMemo(
-    () => Array.from(new Set((data?.problems || []).map((p) => p.topic))),
-    [data]
-  );
+  const openLeaderboard = async () => {
+    const next = !showLeaderboard;
+    setShowLeaderboard(next);
+    if (next && data?.sheet?.id) {
+      try {
+        const res = await api.get(`/student/leaderboard?sheet_id=${data.sheet.id}`);
+        setLeaderboard(res.leaderboard || []);
+      } catch {
+        notify('Could not load batch leaderboard.', 'error');
+      }
+    }
+  };
+
+  // Natural numeric sort so "Day 2" always appears before "Day 10"!
+  const topics = useMemo(() => {
+    const list = Array.from(new Set((data?.problems || []).map((p) => p.topic)));
+    return list.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+  }, [data]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -325,7 +463,7 @@ export default function PracticeSheetPage() {
     return <div className="py-20 text-center text-sm text-ink-muted">Loading practice sheet...</div>;
   }
 
-  const { sheet, stats, potd, streak, activeDates, hasRoadmap } = data;
+  const { sheet, stats, potd, streak, activeDates, streakDetails, hasRoadmap } = data;
   const allByTopic = new Map();
   for (const p of data.problems || []) {
     if (!allByTopic.has(p.topic)) allByTopic.set(p.topic, []);
@@ -365,6 +503,17 @@ export default function PracticeSheetPage() {
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={openLeaderboard}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    showLeaderboard
+                      ? 'bg-[#0A0A0A] text-white border-[#0A0A0A]'
+                      : 'border-slate-300 bg-white text-[#0A0A0A] hover:border-skybrand-500 hover:text-skybrand-700'
+                  }`}
+                >
+                  <Users className="w-3.5 h-3.5" /> Study Group
+                </button>
                 <Link
                   to="/student/saved"
                   className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0A0A0A] hover:border-skybrand-500 hover:text-skybrand-700 transition-colors"
@@ -400,12 +549,81 @@ export default function PracticeSheetPage() {
           </span>
         </Link>
 
+        {/* Inline Batch Leaderboard / Study Group Panel */}
+        {showLeaderboard && (
+          <div className="bg-white rounded-2xl border border-skybrand-300 overflow-hidden shadow-sm">
+            <div className="px-5 py-3.5 bg-[#0A0A0A] text-white flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Trophy className="w-4 h-4 text-skybrand-300" />
+                <h2 className="text-sm font-bold">Ayush Batch Leaderboard — {sheet.title}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowLeaderboard(false)}
+                className="p-1 rounded hover:bg-white/10"
+                aria-label="Close leaderboard"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs min-w-[560px]">
+                <thead className="bg-skybrand-50 text-[11px] uppercase tracking-wider text-ink-subtle border-b border-slate-200">
+                  <tr>
+                    <th className="px-4 py-2.5 text-center w-14">Rank</th>
+                    <th className="px-4 py-2.5">Learner</th>
+                    <th className="px-4 py-2.5">Progress</th>
+                    <th className="px-4 py-2.5 text-center">Topics Done</th>
+                    <th className="px-4 py-2.5 text-center">Time</th>
+                    <th className="px-4 py-2.5 text-center">Active Days</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {leaderboard.map((row) => (
+                    <tr key={row.student_id} className={row.is_me ? 'bg-skybrand-50/70' : 'hover:bg-slate-50'}>
+                      <td className="px-4 py-3 text-center font-extrabold text-[#0A0A0A]">#{row.rank}</td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-7 h-7 rounded-full bg-[#0A0A0A] text-skybrand-300 text-[11px] font-bold flex items-center justify-center shrink-0">
+                            {row.initials}
+                          </span>
+                          <span className="font-semibold text-[#0A0A0A]">{row.display_name}</span>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-2">
+                          <div className="w-24 h-2 rounded-full bg-slate-100 overflow-hidden">
+                            <div className="h-full rounded-full bg-skybrand-500" style={{ width: `${row.percent}%` }} />
+                          </div>
+                          <span className="font-semibold text-[#0A0A0A] tabular-nums">
+                            {row.solved}/{row.total} ({row.percent}%)
+                          </span>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-center font-medium">{row.topics_completed}</td>
+                      <td className="px-4 py-3 text-center text-ink-muted">{row.total_minutes}m</td>
+                      <td className="px-4 py-3 text-center font-semibold text-skybrand-700">{row.active_days}</td>
+                    </tr>
+                  ))}
+                  {leaderboard.length === 0 && (
+                    <tr>
+                      <td colSpan={6} className="py-8 text-center text-ink-muted">No cohort activity yet.</td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
         {/* Filter Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 bg-white rounded-xl border border-slate-200 p-3">
           <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
             <div className="relative flex-1 min-w-[180px] max-w-xs">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
+                id="sheet-search"
+                name="sheet-search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search problem or topic..."
@@ -453,6 +671,22 @@ export default function PracticeSheetPage() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <div className="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 text-[11px]" title="Adaptive target timer">
+              <button
+                type="button"
+                onClick={() => setPaceMode('beginner')}
+                className={`px-2 py-1 rounded-md font-semibold transition-colors ${paceMode === 'beginner' ? 'bg-[#0A0A0A] text-white' : 'text-ink-muted hover:text-[#0A0A0A]'}`}
+              >
+                Beginner
+              </button>
+              <button
+                type="button"
+                onClick={() => setPaceMode('fast')}
+                className={`px-2 py-1 rounded-md font-semibold transition-colors ${paceMode === 'fast' ? 'bg-[#0A0A0A] text-white' : 'text-ink-muted hover:text-[#0A0A0A]'}`}
+              >
+                Fast Track
+              </button>
+            </div>
             <span className="text-xs font-semibold text-ink-muted">{filtered.length} problems</span>
             <button
               type="button"
@@ -465,6 +699,17 @@ export default function PracticeSheetPage() {
             </button>
           </div>
         </div>
+
+        {search.trim() && (
+          <div className="px-4 py-2 rounded-lg bg-skybrand-50 border border-skybrand-200 text-xs font-medium text-[#0A0A0A] flex items-center justify-between">
+            <span>
+              Showing <strong>{filtered.length}</strong> match{filtered.length === 1 ? '' : 'es'} for &ldquo;{search.trim()}&rdquo;
+            </span>
+            <button type="button" onClick={() => setSearch('')} className="text-skybrand-700 font-bold hover:underline">
+              Clear
+            </button>
+          </div>
+        )}
 
         {/* Multi-open Topic Accordions */}
         <div className="space-y-3">
@@ -599,8 +844,12 @@ export default function PracticeSheetPage() {
 
                                 <td className="px-3 py-3 text-center">
                                   <div className="flex flex-col items-center gap-1">
-                                    <span className="font-mono text-[11px] font-semibold text-[#0A0A0A]">
+                                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#0A0A0A]">
                                       {formatTimer(timers[p.id] || 0)}
+                                    </span>
+                                    <span className="inline-flex items-center gap-0.5 text-[10px] text-ink-subtle">
+                                      <Clock className="w-2.5 h-2.5 text-skybrand-600" />
+                                      Target: {paceMode === 'fast' ? Math.max(10, Math.round((p.duration_minutes || 30) * 0.55)) : p.duration_minutes || 30}m
                                     </span>
                                     <div className="flex items-center gap-1">
                                       <button
@@ -746,8 +995,16 @@ export default function PracticeSheetPage() {
         )}
 
         {/* Monthly Streak Calendar */}
-        <StreakCalendar activeDates={activeDates} streak={streak} />
+        <StreakCalendar activeDates={activeDates} streak={streak} onViewDetails={() => setShowStreakModal(true)} />
       </aside>
+
+      {showStreakModal && (
+        <StreakDetailsModal
+          details={streakDetails}
+          activeDates={activeDates}
+          onClose={() => setShowStreakModal(false)}
+        />
+      )}
 
       {/* Approach Guide Modal */}
       {articleProblem && (

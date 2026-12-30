@@ -772,11 +772,16 @@ export const mysqlStore = {
     const [res] = await getPool().execute('DELETE FROM practice_problems WHERE id = ?', [Number(id)]);
     return res.affectedRows > 0;
   },
-  async listStudentPracticeProgress(studentId) {
-    const [rows] = await getPool().execute(
-      'SELECT * FROM student_practice_progress WHERE student_id = ?',
-      [Number(studentId)]
-    );
+  async listStudentPracticeProgress(studentId = null) {
+    let rows;
+    if (studentId) {
+      [rows] = await getPool().execute(
+        'SELECT * FROM student_practice_progress WHERE student_id = ?',
+        [Number(studentId)]
+      );
+    } else {
+      [rows] = await getPool().query('SELECT * FROM student_practice_progress');
+    }
     return rows.map((r) => ({
       ...r,
       is_solved: Boolean(r.is_solved),

@@ -1023,8 +1023,9 @@ export const localStore = {
     save();
     return true;
   },
-  async listStudentPracticeProgress(studentId) {
-    return (db().student_practice_progress || []).filter((p) => p.student_id === Number(studentId));
+  async listStudentPracticeProgress(studentId = null) {
+    const all = db().student_practice_progress || [];
+    return studentId ? all.filter((p) => p.student_id === Number(studentId)) : all;
   },
   async upsertPracticeProgress({ student_id, problem_id, is_solved, is_saved, time_spent_seconds, notes }) {
     const d = db();

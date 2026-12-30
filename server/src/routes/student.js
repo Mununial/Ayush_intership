@@ -357,7 +357,7 @@ router.get(
   })
 );
 
-// Helper: compute streak & active dates from solved practice problems + completed lessons
+// Helper: compute unambiguous solving streak & full consistency metrics
 function computeStreakAndDates(practiceProgress, lessonProgress) {
   const dateSet = new Set();
   for (const p of practiceProgress) {
@@ -367,15 +367,54 @@ function computeStreakAndDates(practiceProgress, lessonProgress) {
     if (l.status === 'completed' && l.completed_at) dateSet.add(new Date(l.completed_at).toISOString().slice(0, 10));
   }
 
-  let streak = 0;
+  const activeDates = Array.from(dateSet).sort();
+
+  // Current streak (allowing today or yesterday as latest day)
+  let currentStreak = 0;
   const cursor = new Date();
   const todayKey = cursor.toISOString().slice(0, 10);
   if (!dateSet.has(todayKey)) cursor.setDate(cursor.getDate() - 1);
   while (dateSet.has(cursor.toISOString().slice(0, 10))) {
-    streak += 1;
+    currentStreak += 1;
     cursor.setDate(cursor.getDate() - 1);
   }
-  return { streak, activeDates: Array.from(dateSet).sort() };
+
+  // Best consecutive streak
+  let bestStreak = 0;
+  let run = 0;
+  let prevTime = null;
+  for (const dk of activeDates) {
+    const t = new Date(`${dk}T00:00:00Z`).getTime();
+    if (prevTime !== null && Math.round((t - prevTime) / 86400000) === 1) {
+      run += 1;
+    } else {
+      run = 1;
+    }
+    if (run > bestStreak) bestStreak = run;
+    prevTime = t;
+  }
+
+  // Monthly active day counts
+  const currentMonthKey = todayKey.slice(0, 7);
+  const monthCounts = new Map();
+  for (const dk of activeDates) {
+    const mk = dk.slice(0, 7);
+    monthCounts.set(mk, (monthCounts.get(mk) || 0) + 1);
+  }
+  const thisMonth = monthCounts.get(currentMonthKey) || 0;
+  const bestMonth = monthCounts.size ? Math.max(...monthCounts.values()) : 0;
+
+  return {
+    streak: currentStreak,
+    activeDates,
+    streakDetails: {
+      currentStreak,
+      bestStreak,
+      thisMonth,
+      bestMonth,
+      totalActive: activeDates.length,
+    },
+  };
 }
 
 function summarizeDifficulty(problems, progressMap) {
@@ -440,7 +479,7 @@ router.get(
       store.getStudentRoadmap(req.user.id),
     ]);
     const progressMap = new Map(progress.map((p) => [p.problem_id, p]));
-    const { streak, activeDates } = computeStreakAndDates(progress, lessonProgress);
+    const { streak, activeDates, streakDetails } = computeStreakAndDates(progress, lessonProgress);
 
     const enriched = problems.map((p) => ({
       ...p,
@@ -466,6 +505,7 @@ router.get(
       potd,
       streak,
       activeDates,
+      streakDetails,
       hasRoadmap: Boolean(roadmap),
     });
   })
@@ -543,18 +583,96 @@ router.get(
   })
 );
 
+// Safe Cohort Batch Leaderboard (NO emails, phones, or private data exposed)
+router.get(
+  '/leaderboard',
+  asyncHandler(async (req, res) => {
+    const [students, problems, allProgress] = await Promise.all([
+      store.listStudents(),
+      store.listPracticeProblems(),
+      store.listStudentPracticeProgress(null),
+    ]);
+    const topicByProblem = new Map(problems.map((p) => [p.id, `${p.sheet_id}:${p.topic}`]));
+    const topicTotals = new Map();
+    for (const p of problems) {
+      const k = `${p.sheet_id}:${p.topic}`;
+      topicTotals.set(k, (topicTotals.get(k) || 0) + 1);
+    }
+
+    const sheetFilter = req.query.sheet_id ? Number(req.query.sheet_id) : null;
+    const problemIdsInSheet = sheetFilter
+      ? new Set(problems.filter((p) => p.sheet_id === sheetFilter).map((p) => p.id))
+      : null;
+
+    const totalPool = problemIdsInSheet ? problemIdsInSheet.size : problems.length;
+
+    const entries = students
+      .filter((s) => s.is_active)
+      .map((s) => {
+        const rows = allProgress.filter(
+          (p) => p.student_id === s.id && (!problemIdsInSheet || problemIdsInSheet.has(p.problem_id))
+        );
+        const solvedRows = rows.filter((p) => p.is_solved);
+        const activeDateSet = new Set(
+          solvedRows.filter((p) => p.solved_at).map((p) => new Date(p.solved_at).toISOString().slice(0, 10))
+        );
+        const topicSolvedCount = new Map();
+        for (const r of solvedRows) {
+          const tk = topicByProblem.get(r.problem_id);
+          if (tk) topicSolvedCount.set(tk, (topicSolvedCount.get(tk) || 0) + 1);
+        }
+        let topicsCompleted = 0;
+        for (const [tk, cnt] of topicSolvedCount.entries()) {
+          if (cnt >= (topicTotals.get(tk) || 999)) topicsCompleted += 1;
+        }
+        const totalMinutes = Math.round(
+          rows.reduce((sum, r) => sum + Number(r.time_spent_seconds || 0), 0) / 60
+        );
+        const parts = String(s.full_name || 'Student').trim().split(/\s+/);
+        const displayName =
+          parts.length > 1 ? `${parts[0]} ${parts[parts.length - 1][0]}.` : parts[0];
+        const initials = parts
+          .slice(0, 2)
+          .map((w) => w[0])
+          .join('')
+          .toUpperCase();
+
+        return {
+          student_id: s.id,
+          display_name: s.id === req.user.id ? `${displayName} (You)` : displayName,
+          initials: initials || 'S',
+          solved: solvedRows.length,
+          total: totalPool,
+          percent: totalPool ? Math.round((solvedRows.length / totalPool) * 100) : 0,
+          topics_completed: topicsCompleted,
+          total_minutes: totalMinutes,
+          active_days: activeDateSet.size,
+          is_me: s.id === req.user.id,
+        };
+      });
+
+    entries.sort((a, b) => b.solved - a.solved || b.active_days - a.active_days || a.display_name.localeCompare(b.display_name));
+    res.json({
+      leaderboard: entries.map((e, i) => ({ rank: i + 1, ...e })),
+      totalStudents: entries.length,
+    });
+  })
+);
+
 // --- Personalized Day-Wise Target / Roadmap Planner ---
 router.get(
   '/roadmap',
   asyncHandler(async (req, res) => {
-    const [roadmap, sheets, problems, progress] = await Promise.all([
+    const [roadmap, sheets, problems, progress, lessonProgress] = await Promise.all([
       store.getStudentRoadmap(req.user.id),
       store.listPracticeSheets(),
       store.listPracticeProblems(),
       store.listStudentPracticeProgress(req.user.id),
+      store.listStudentProgress(req.user.id),
     ]);
+    const { streak, activeDates, streakDetails } = computeStreakAndDates(progress, lessonProgress);
     if (!roadmap) {
-      return res.json({ roadmap: null, days: [], sheets });
+      return res.json({ roadmap: null, days: [], backlogProblems: [], sheets, streak, activeDates, streakDetails });
     }
     const progressMap = new Map(progress.map((p) => [p.problem_id, p]));
     const sheetMap = new Map(sheets.map((s) => [s.id, s]));
@@ -569,27 +687,57 @@ router.get(
       }));
 
     const start = new Date(roadmap.start_date);
+    const todayKey = new Date().toISOString().slice(0, 10);
     const perDay = Math.max(1, Number(roadmap.daily_target || 3));
     const days = [];
+    const backlogProblems = [];
     let cursor = 0;
     let dayNum = 1;
     while (cursor < selectedProblems.length && dayNum <= Number(roadmap.duration_days || 60)) {
       const slice = selectedProblems.slice(cursor, cursor + perDay);
       const dt = new Date(start);
       dt.setDate(start.getDate() + (dayNum - 1));
+      const dateKey = dt.toISOString().slice(0, 10);
       const solved = slice.filter((p) => p.progress.is_solved).length;
+      const estimatedMinutes = slice.reduce((sum, p) => sum + Number(p.duration_minutes || 25), 0);
+      const topics = Array.from(
+        new Set(slice.map((p) => (p.topic.includes(':') ? p.topic.split(':')[1].trim() : p.topic)))
+      );
+      let dayStatus = 'upcoming';
+      if (solved === slice.length && slice.length > 0) dayStatus = 'completed';
+      else if (dateKey === todayKey) dayStatus = 'today';
+      else if (dateKey < todayKey) {
+        dayStatus = 'backlog';
+        for (const bp of slice) {
+          if (!bp.progress.is_solved) backlogProblems.push({ ...bp, due_date: dateKey, day_number_plan: dayNum });
+        }
+      }
+
       days.push({
         day: dayNum,
-        date: dt.toISOString().slice(0, 10),
+        date: dateKey,
         solved,
         total: slice.length,
+        estimated_minutes: estimatedMinutes,
+        topics,
+        status: dayStatus,
+        is_sunday: dt.getDay() === 0,
         problems: slice,
       });
       cursor += perDay;
       dayNum += 1;
     }
 
-    res.json({ roadmap, days, sheets, stats: summarizeDifficulty(selectedProblems, progressMap) });
+    res.json({
+      roadmap,
+      days,
+      backlogProblems,
+      sheets,
+      streak,
+      activeDates,
+      streakDetails,
+      stats: summarizeDifficulty(selectedProblems, progressMap),
+    });
   })
 );
 

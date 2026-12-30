@@ -182,6 +182,83 @@ export async function initMySQLSchemaAndSeed() {
         }
       }
       console.log(`[db:init] Seeded ${initialPracticeSheets.length} practice sheets.`);
+    } else {
+      // Idempotent upgrade: sync DSA Sheet to latest 34-day / 190-problem catalog without breaking student progress FKs
+      const dsaSeed = initialPracticeSheets.find((s) => s.slug === 'dsa-sheet');
+      const [[dsaRow]] = await conn.execute('SELECT id FROM practice_sheets WHERE slug = ? LIMIT 1', ['dsa-sheet']);
+      if (dsaSeed && dsaRow) {
+        const [existingDsa] = await conn.execute(
+          'SELECT id, title, practice_url, is_active FROM practice_problems WHERE sheet_id = ?',
+          [dsaRow.id]
+        );
+        const activeCount = existingDsa.filter((r) => r.is_active).length;
+        if (activeCount < dsaSeed.problems.length) {
+          const matchedIds = new Set();
+          const normTitle = (t) => String(t || '').trim().toLowerCase().replace(/\s+/g, ' ');
+          const normUrl = (u) => String(u || '').trim().toLowerCase().replace(/\/description\/?$/, '/').replace(/\/+$/, '');
+
+          await conn.execute('UPDATE practice_sheets SET description = ? WHERE id = ?', [
+            dsaSeed.description,
+            dsaRow.id,
+          ]);
+
+          let order = 1;
+          for (const p of dsaSeed.problems) {
+            const pTitle = normTitle(p.title);
+            const pUrl = normUrl(p.practice_url);
+            const existing = existingDsa.find(
+              (r) =>
+                !matchedIds.has(r.id) &&
+                (normTitle(r.title) === pTitle || (pUrl && normUrl(r.practice_url) === pUrl))
+            );
+            if (existing) {
+              matchedIds.add(existing.id);
+              await conn.execute(
+                `UPDATE practice_problems
+                 SET topic = ?, day_number = ?, title = ?, difficulty = ?, practice_url = ?, platform = ?, duration_minutes = ?, tags_json = ?, sort_order = ?, is_active = 1
+                 WHERE id = ?`,
+                [
+                  p.topic,
+                  p.day_number || 1,
+                  p.title,
+                  p.difficulty || 'Easy',
+                  p.practice_url || '',
+                  p.platform || 'LeetCode',
+                  p.duration_minutes || 30,
+                  JSON.stringify(p.tags || []),
+                  order++,
+                  existing.id,
+                ]
+              );
+            } else {
+              await conn.execute(
+                `INSERT INTO practice_problems (sheet_id, topic, day_number, title, difficulty, practice_url, platform, article_content, duration_minutes, tags_json, sort_order, is_active)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
+                [
+                  dsaRow.id,
+                  p.topic,
+                  p.day_number || 1,
+                  p.title,
+                  p.difficulty || 'Easy',
+                  p.practice_url || '',
+                  p.platform || 'LeetCode',
+                  p.article_content || '',
+                  p.duration_minutes || 30,
+                  JSON.stringify(p.tags || []),
+                  order++,
+                ]
+              );
+            }
+          }
+          // Soft-deactivate superseded legacy rows so student progress FK rows remain intact and count stays exact
+          for (const old of existingDsa) {
+            if (!matchedIds.has(old.id) && old.is_active) {
+              await conn.execute('UPDATE practice_problems SET is_active = 0 WHERE id = ?', [old.id]);
+            }
+          }
+          console.log(`[db:init] Synced DSA Sheet to ${dsaSeed.problems.length} problems across 34 days.`);
+        }
+      }
     }
 
     // Ensure admin user if SEED_ADMIN_PASSWORD is configured (never overwrites existing password!)
