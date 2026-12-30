@@ -37,14 +37,14 @@ export const env = {
     password: process.env.DB_PASSWORD || '',
     ssl: process.env.DB_SSL === 'true',
   },
-  companyEmail: process.env.COMPANY_EMAIL || 'hr@ayushtechnologies.in',
+  companyEmail: process.env.COMPANY_EMAIL || 'ayushtechbbsr@gmail.com',
   smtp: {
     host: process.env.SMTP_HOST || '',
     port: Number(process.env.SMTP_PORT || 465),
     secure: process.env.SMTP_SECURE !== 'false',
     user: process.env.SMTP_USER || '',
     password: process.env.SMTP_PASSWORD || '',
-    from: process.env.SMTP_FROM || `"Ayush Technologies" <${process.env.COMPANY_EMAIL || 'hr@ayushtechnologies.in'}>`,
+    from: process.env.SMTP_FROM || `"Ayush Technologies" <${process.env.COMPANY_EMAIL || 'ayushtechbbsr@gmail.com'}>`,
   },
   seed: {
     adminName: process.env.SEED_ADMIN_NAME || 'Ayush Admin',

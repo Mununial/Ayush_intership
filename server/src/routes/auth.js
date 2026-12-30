@@ -7,6 +7,7 @@ import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
 import { AUTH_COOKIE, clearAuthCookie, requireAuth, setAuthCookie, signToken } from '../middleware/auth.js';
 import { asyncHandler, stripSensitiveUser } from '../utils/helpers.js';
+import { sendWelcomeEmail } from '../config/mailer.js';
 
 const router = express.Router();
 
@@ -39,6 +40,7 @@ router.post(
     });
     const token = signToken(user);
     setAuthCookie(res, token);
+    sendWelcomeEmail(user).catch((err) => console.error('[mailer] Welcome email error:', err.message));
     res.status(201).json({
       message: 'Account created successfully.',
       token,

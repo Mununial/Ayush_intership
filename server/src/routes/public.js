@@ -108,9 +108,12 @@ router.post(
 
     res.status(201).json({
       message: emailResult.sent
-        ? 'Thank you! Your enquiry has been submitted and sent to Ayush Technologies.'
+        ? emailResult.thankYouSent
+          ? 'Thank you! Your enquiry has been submitted and a confirmation email has been sent to you.'
+          : 'Thank you! Your enquiry has been submitted and sent to Ayush Technologies.'
         : 'Thank you! Your enquiry has been saved successfully. Our team will reach out shortly.',
       enquiry: { id: enquiry.id, email_sent: Boolean(enquiry.email_sent) },
+      thank_you_sent: Boolean(emailResult.thankYouSent),
       smtp_configured: emailResult.reason !== 'smtp_not_configured',
     });
   })
@@ -161,9 +164,12 @@ router.post(
 
     res.status(201).json({
       message: emailResult.sent
-        ? 'Application submitted and delivered to Ayush Technologies.'
+        ? emailResult.thankYouSent
+          ? 'Application submitted! We have also sent a confirmation email to you.'
+          : 'Application submitted and delivered to Ayush Technologies.'
         : 'Application received and recorded successfully. Our team will contact you soon.',
       application: { id: application.id, email_sent: Boolean(application.email_sent) },
+      thank_you_sent: Boolean(emailResult.thankYouSent),
       smtp_configured: emailResult.reason !== 'smtp_not_configured',
     });
   })
