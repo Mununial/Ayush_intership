@@ -33,7 +33,7 @@ export default function DownloadableNotesPage() {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-[#0A0A0A]">Downloadable Notes &amp; Resources</h1>
+          <h1 className="text-2xl font-bold text-[#0C4A6E]">Downloadable Notes &amp; Resources</h1>
           <p className="text-sm text-ink-muted mt-1">
             Cheat sheets, PDF notes, and official documentation curated by Ayush Technologies mentors.
           </p>
@@ -47,15 +47,15 @@ export default function DownloadableNotesPage() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search notes..."
-              className="w-full rounded-lg border border-slate-300 pl-9 pr-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-skybrand-400"
+              className="w-full rounded-lg border border-skybrand-300/80 pl-9 pr-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-skybrand-400"
             />
           </div>
-          <div className="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 shrink-0">
+          <div className="inline-flex rounded-lg border border-skybrand-300/80 bg-white p-0.5 shrink-0">
             <button
               type="button"
               onClick={() => setView('grid')}
               aria-label="Grid view"
-              className={`p-1.5 rounded-md ${view === 'grid' ? 'bg-[#0A0A0A] text-white' : 'text-ink-muted hover:text-[#0A0A0A]'}`}
+              className={`p-1.5 rounded-md ${view === 'grid' ? 'bg-skybrand-500 text-white' : 'text-ink-muted hover:text-skybrand-700'}`}
             >
               <LayoutGrid className="w-4 h-4" />
             </button>
@@ -63,7 +63,7 @@ export default function DownloadableNotesPage() {
               type="button"
               onClick={() => setView('list')}
               aria-label="List view"
-              className={`p-1.5 rounded-md ${view === 'list' ? 'bg-[#0A0A0A] text-white' : 'text-ink-muted hover:text-[#0A0A0A]'}`}
+              className={`p-1.5 rounded-md ${view === 'list' ? 'bg-skybrand-500 text-white' : 'text-ink-muted hover:text-skybrand-700'}`}
             >
               <List className="w-4 h-4" />
             </button>
@@ -83,12 +83,12 @@ export default function DownloadableNotesPage() {
                 onClick={() => setSubjectFilter(sub)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                   active
-                    ? 'bg-[#0A0A0A] text-white border-[#0A0A0A]'
-                    : 'bg-white text-ink-soft border-slate-300 hover:border-skybrand-500'
+                    ? 'bg-skybrand-500 text-white border-skybrand-500'
+                    : 'bg-white text-ink-soft border-skybrand-300/80 hover:border-skybrand-500'
                 }`}
               >
                 {sub !== 'All' && (
-                  <TechIcon name={sub} className={`w-3.5 h-3.5 ${active ? 'text-skybrand-300' : 'text-skybrand-600'}`} />
+                  <TechIcon name={sub} className={`w-3.5 h-3.5 ${active ? 'text-skybrand-100' : 'text-skybrand-600'}`} />
                 )}
                 {sub}
               </button>
@@ -102,19 +102,19 @@ export default function DownloadableNotesPage() {
           {filtered.map((res) => (
             <div
               key={res.id}
-              className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between hover:border-skybrand-400 transition-all"
+              className="bg-white rounded-2xl border border-skybrand-200/80 p-5 flex flex-col justify-between hover:border-skybrand-400 transition-all"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
                   <span className="w-10 h-10 rounded-xl bg-skybrand-100 text-skybrand-600 flex items-center justify-center">
                     <FileText className="w-5 h-5" />
                   </span>
-                  <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-slate-100 text-[#0A0A0A]">
+                  <span className="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-slate-100 text-[#0C4A6E]">
                     {res.resource_type}
                   </span>
                 </div>
                 <p className="text-[11px] font-semibold text-skybrand-600">{res.subject_title}</p>
-                <h2 className="text-base font-bold text-[#0A0A0A] mt-1">{res.title}</h2>
+                <h2 className="text-base font-bold text-[#0C4A6E] mt-1">{res.title}</h2>
                 <p className="text-xs text-ink-muted mt-1.5 leading-relaxed">{res.description}</p>
               </div>
 
@@ -122,7 +122,7 @@ export default function DownloadableNotesPage() {
                 {res.file_stored_name ? (
                   <a
                     href={api.downloadUrl(`/student/resources/${res.id}/download`)}
-                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0A0A0A] text-white py-2 text-xs font-semibold hover:bg-skybrand-600"
+                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-skybrand-500 text-white py-2 text-xs font-semibold hover:bg-skybrand-600"
                   >
                     <Download className="w-3.5 h-3.5" /> Download File
                   </a>
@@ -132,7 +132,7 @@ export default function DownloadableNotesPage() {
                       href={res.external_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 text-[#0A0A0A] py-2 text-xs font-semibold hover:border-skybrand-500"
+                      className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg border border-skybrand-300/80 text-[#0C4A6E] py-2 text-xs font-semibold hover:border-skybrand-500"
                     >
                       Open Resource <ExternalLink className="w-3.5 h-3.5" />
                     </a>
@@ -143,7 +143,7 @@ export default function DownloadableNotesPage() {
           ))}
         </div>
       ) : (
-        <div className="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+        <div className="bg-white rounded-2xl border border-skybrand-200/80 divide-y divide-slate-100 overflow-hidden">
           {filtered.map((res) => (
             <div key={res.id} className="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-skybrand-50/40">
               <div className="flex items-start gap-3 min-w-0">
@@ -152,8 +152,8 @@ export default function DownloadableNotesPage() {
                 </span>
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="text-sm font-bold text-[#0A0A0A]">{res.title}</h2>
-                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-[#0A0A0A]">
+                    <h2 className="text-sm font-bold text-[#0C4A6E]">{res.title}</h2>
+                    <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 text-[#0C4A6E]">
                       {res.resource_type}
                     </span>
                   </div>
@@ -165,7 +165,7 @@ export default function DownloadableNotesPage() {
               {res.file_stored_name ? (
                 <a
                   href={api.downloadUrl(`/student/resources/${res.id}/download`)}
-                  className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0A0A0A] text-white px-4 py-2 text-xs font-semibold hover:bg-skybrand-600"
+                  className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-lg bg-skybrand-500 text-white px-4 py-2 text-xs font-semibold hover:bg-skybrand-600"
                 >
                   <Download className="w-3.5 h-3.5" /> Download
                 </a>
@@ -175,7 +175,7 @@ export default function DownloadableNotesPage() {
                     href={res.external_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 text-[#0A0A0A] px-4 py-2 text-xs font-semibold hover:border-skybrand-500"
+                    className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-lg border border-skybrand-300/80 text-[#0C4A6E] px-4 py-2 text-xs font-semibold hover:border-skybrand-500"
                   >
                     Open <ExternalLink className="w-3.5 h-3.5" />
                   </a>

@@ -96,20 +96,20 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-skybrand-900/35 backdrop-blur-sm"
           />
           <motion.div
             initial={{ opacity: 0, y: 18, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.22 }}
-            className="relative z-10 w-full max-w-2xl max-h-[90vh] bg-white rounded-2xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden"
+            className="relative z-10 w-full max-w-2xl max-h-[90vh] bg-white rounded-2xl shadow-2xl border border-skybrand-200/80 flex flex-col overflow-hidden"
             role="dialog"
             aria-modal="true"
           >
-            <div className="bg-[#0A0A0A] text-white px-6 py-5 flex items-start justify-between gap-4 border-b-4 border-skybrand-400">
+            <div className="bg-skybrand-500 text-white px-6 py-5 flex items-start justify-between gap-4 border-b-4 border-skybrand-400">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-skybrand-300">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-skybrand-100">
                   {isCallback ? 'Quick Callback' : 'Course Registration / Enquiry'}
                 </p>
                 <h3 className="text-xl font-bold mt-0.5">
@@ -136,14 +136,14 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
                 <div
                   className={`flex items-start gap-2.5 rounded-xl p-3.5 text-sm border ${
                     feedback.type === 'success'
-                      ? 'bg-skybrand-50 border-skybrand-300 text-[#0A0A0A]'
-                      : 'bg-[#0A0A0A] border-white/20 text-white'
+                      ? 'bg-skybrand-50 border-skybrand-300 text-[#0C4A6E]'
+                      : 'bg-skybrand-600 border-white/20 text-white'
                   }`}
                 >
                   {feedback.type === 'success' ? (
                     <CheckCircle2 className="w-4 h-4 text-skybrand-600 shrink-0 mt-0.5" />
                   ) : (
-                    <AlertCircle className="w-4 h-4 text-skybrand-300 shrink-0 mt-0.5" />
+                    <AlertCircle className="w-4 h-4 text-skybrand-100 shrink-0 mt-0.5" />
                   )}
                   <span>{feedback.text}</span>
                 </div>
@@ -153,13 +153,13 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
                 <div className="py-6 text-center space-y-3">
                   <p className="text-sm text-ink-muted">
                     Our counselling desk at Baramunda, Bhubaneswar will contact you at{' '}
-                    <span className="font-semibold text-[#0A0A0A]">{form.mobile}</span> or{' '}
-                    <span className="font-semibold text-[#0A0A0A]">{form.email}</span>.
+                    <span className="font-semibold text-[#0C4A6E]">{form.mobile}</span> or{' '}
+                    <span className="font-semibold text-[#0C4A6E]">{form.email}</span>.
                   </p>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-6 py-2.5 rounded-lg bg-[#0A0A0A] text-white text-sm font-semibold hover:bg-skybrand-600 transition-colors"
+                    className="px-6 py-2.5 rounded-lg bg-skybrand-500 text-white text-sm font-semibold hover:bg-skybrand-600 transition-colors"
                   >
                     Done
                   </button>
@@ -167,14 +167,14 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
               ) : (
                 <>
                   <div>
-                    <label className="block text-xs font-semibold text-[#0A0A0A] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0C4A6E] mb-1.5">
                       Selected Course
                     </label>
                     <select
                       name="course_id"
                       value={form.course_id}
                       onChange={handleChange}
-                      className="w-full rounded-lg border border-slate-300 bg-skybrand-50/50 px-3.5 py-2.5 text-sm text-[#0A0A0A] focus:outline-none focus:ring-2 focus:ring-skybrand-400"
+                      className="w-full rounded-lg border border-skybrand-300/80 bg-skybrand-50/50 px-3.5 py-2.5 text-sm text-[#0C4A6E] focus:outline-none focus:ring-2 focus:ring-skybrand-400"
                     >
                       <option value="">General Training Enquiry</option>
                       {courses.map((c) => (
@@ -187,7 +187,7 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#0A0A0A] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#0C4A6E] mb-1.5">
                         Full Name *
                       </label>
                       <input
@@ -196,11 +196,11 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
                         value={form.full_name}
                         onChange={handleChange}
                         placeholder="Enter your full name"
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
+                        className="w-full rounded-lg border border-skybrand-300/80 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#0A0A0A] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#0C4A6E] mb-1.5">
                         Email Address *
                       </label>
                       <input
@@ -210,14 +210,14 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
                         value={form.email}
                         onChange={handleChange}
                         placeholder="you@example.com"
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
+                        className="w-full rounded-lg border border-skybrand-300/80 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
                       />
                     </div>
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold text-[#0A0A0A] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#0C4A6E] mb-1.5">
                         Mobile Number *
                       </label>
                       <input
@@ -227,11 +227,11 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
                         value={form.mobile}
                         onChange={handleChange}
                         placeholder="+91 9XXXXXXXXX"
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
+                        className="w-full rounded-lg border border-skybrand-300/80 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-[#0A0A0A] mb-1.5">
+                      <label className="block text-xs font-semibold text-[#0C4A6E] mb-1.5">
                         Current Year / Semester {!isCallback && '*'}
                       </label>
                       <input
@@ -240,7 +240,7 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
                         value={form.current_year_semester}
                         onChange={handleChange}
                         placeholder="e.g., 3rd Year / 6th Sem"
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
+                        className="w-full rounded-lg border border-skybrand-300/80 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
                       />
                     </div>
                   </div>
@@ -248,7 +248,7 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
                   {!isCallback && (
                     <>
                       <div>
-                        <label className="block text-xs font-semibold text-[#0A0A0A] mb-1.5">
+                        <label className="block text-xs font-semibold text-[#0C4A6E] mb-1.5">
                           College Name *
                         </label>
                         <input
@@ -257,11 +257,11 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
                           value={form.college_name}
                           onChange={handleChange}
                           placeholder="Your college or university name"
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
+                          className="w-full rounded-lg border border-skybrand-300/80 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-semibold text-[#0A0A0A] mb-1.5">
+                        <label className="block text-xs font-semibold text-[#0C4A6E] mb-1.5">
                           Address *
                         </label>
                         <input
@@ -270,14 +270,14 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
                           value={form.address}
                           onChange={handleChange}
                           placeholder="City, locality, or full address"
-                          className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
+                          className="w-full rounded-lg border border-skybrand-300/80 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
                         />
                       </div>
                     </>
                   )}
 
                   <div>
-                    <label className="block text-xs font-semibold text-[#0A0A0A] mb-1.5">
+                    <label className="block text-xs font-semibold text-[#0C4A6E] mb-1.5">
                       Message (Optional)
                     </label>
                     <textarea
@@ -286,7 +286,7 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
                       value={form.message}
                       onChange={handleChange}
                       placeholder="Preferred batch timing, mode, or any questions..."
-                      className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400 resize-none"
+                      className="w-full rounded-lg border border-skybrand-300/80 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400 resize-none"
                     />
                   </div>
 
@@ -294,7 +294,7 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
                     <button
                       type="button"
                       onClick={scrollToContact}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 text-sm font-medium text-[#0A0A0A] hover:border-skybrand-500 hover:text-skybrand-600 transition-colors"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-skybrand-300/80 text-sm font-medium text-[#0C4A6E] hover:border-skybrand-500 hover:text-skybrand-600 transition-colors"
                     >
                       <Phone className="w-4 h-4" />
                       Contact Us ({company?.phone || '+91 99389 14282'})
@@ -302,7 +302,7 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-[#0A0A0A] text-white text-sm font-semibold hover:bg-skybrand-600 disabled:opacity-60 transition-colors"
+                      className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg bg-skybrand-500 text-white text-sm font-semibold hover:bg-skybrand-600 disabled:opacity-60 transition-colors"
                     >
                       <Send className="w-4 h-4" />
                       {submitting ? 'Submitting...' : 'Submit Enquiry'}

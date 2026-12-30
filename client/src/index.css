@@ -10,11 +10,11 @@
   }
 
   body {
-    @apply bg-white text-[#111827] overflow-x-hidden;
+    @apply bg-white text-[#0C4A6E] overflow-x-hidden;
   }
 }
 
-/* Signature QSpiders-inspired subtle flood-fill hover card in strictly Sky Blue + Black + White */
+/* Signature subtle flood-fill hover card in strictly Light Sky Blue + White */
 .flood-card {
   position: relative;
   overflow: hidden;
@@ -29,7 +29,7 @@
   width: 56px;
   height: 56px;
   border-radius: 9999px;
-  background-color: #0a0a0a;
+  background-color: #0ea5e9;
   transform: translate(-50%, 0) scale(0);
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: -1;

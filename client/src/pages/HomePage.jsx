@@ -40,7 +40,7 @@ export default function HomePage() {
     setEnquiryModal({ open: true, course, mode });
 
   return (
-    <div className="min-h-screen bg-white text-[#111827]">
+    <div className="min-h-screen bg-white text-[#0C4A6E]">
       {/* 1. Navbar */}
       <Navbar
         company={site.company}
@@ -57,7 +57,7 @@ export default function HomePage() {
 
         {/* 3. Training Programs (Courses first right after Hero) */}
         {loading && courses.length === 0 ? (
-          <section id="training" className="py-20 bg-[#F8FAFC] text-center text-sm text-ink-muted">
+          <section id="training" className="py-20 bg-[#F4FAFF] text-center text-sm text-ink-muted">
             Loading training programs...
           </section>
         ) : (

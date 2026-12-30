@@ -313,11 +313,11 @@ export default function AdminApplications() {
     <div className="space-y-4 min-w-0">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 print-hide">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#0A0A0A] text-skybrand-300 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-skybrand-100 text-skybrand-600 flex items-center justify-center shrink-0">
             <FileSpreadsheet className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#0A0A0A] leading-tight">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0C4A6E] leading-tight">
               Internship Applications Sheet (Excel View)
             </h2>
             <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
@@ -334,7 +334,7 @@ export default function AdminApplications() {
             type="button"
             onClick={() => load(true)}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-[#0A0A0A] hover:border-skybrand-500 hover:bg-skybrand-50 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-skybrand-300/80 bg-white text-xs font-semibold text-[#0C4A6E] hover:border-skybrand-500 hover:bg-skybrand-50 transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
             Refresh
@@ -342,7 +342,7 @@ export default function AdminApplications() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-[#0A0A0A] hover:border-skybrand-500 hover:bg-skybrand-50 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-skybrand-300/80 bg-white text-xs font-semibold text-[#0C4A6E] hover:border-skybrand-500 hover:bg-skybrand-50 transition-colors"
           >
             <Printer className="w-3.5 h-3.5" />
             Print
@@ -350,9 +350,9 @@ export default function AdminApplications() {
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-skybrand-600 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-skybrand-500 text-white text-xs font-semibold hover:bg-skybrand-600 transition-colors"
           >
-            <Download className="w-3.5 h-3.5 text-skybrand-300" />
+            <Download className="w-3.5 h-3.5 text-skybrand-100" />
             Export Excel / CSV
           </button>
         </div>
@@ -377,13 +377,13 @@ export default function AdminApplications() {
               onClick={k.onClick}
               className={`rounded-xl border px-3 py-2 text-left transition-all ${
                 k.active
-                  ? 'bg-[#0A0A0A] border-[#0A0A0A] text-white'
+                  ? 'bg-skybrand-600 border-skybrand-500 text-white'
                   : k.highlight
-                  ? 'bg-skybrand-100 border-skybrand-400 text-[#0A0A0A]'
-                  : 'bg-white border-slate-200 text-[#0A0A0A] hover:border-skybrand-400'
+                  ? 'bg-skybrand-100 border-skybrand-400 text-[#0C4A6E]'
+                  : 'bg-white border-skybrand-200/80 text-[#0C4A6E] hover:border-skybrand-400'
               }`}
             >
-              <p className={`text-[10px] font-semibold uppercase tracking-wider ${k.active ? 'text-skybrand-300' : 'text-ink-subtle'}`}>
+              <p className={`text-[10px] font-semibold uppercase tracking-wider ${k.active ? 'text-skybrand-100' : 'text-ink-subtle'}`}>
                 {k.label}
               </p>
               <p className="text-xl font-extrabold leading-tight mt-0.5 tabular-nums">{k.value}</p>
@@ -393,7 +393,7 @@ export default function AdminApplications() {
       </div>
 
       {/* Filters */}
-      <div className="bg-white rounded-xl border border-slate-300 p-3 space-y-2.5 print-hide">
+      <div className="bg-white rounded-xl border border-skybrand-300/80 p-3 space-y-2.5 print-hide">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[200px]">
             <Search className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2" />
@@ -404,7 +404,7 @@ export default function AdminApplications() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, phone, email, domain, college, branch, Ref ID..."
-              className="w-full rounded-lg border border-slate-300 pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:border-skybrand-500 focus:ring-2 focus:ring-skybrand-200"
+              className="w-full rounded-lg border border-skybrand-300/80 pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:border-skybrand-500 focus:ring-2 focus:ring-skybrand-200"
             />
           </div>
 
@@ -412,7 +412,7 @@ export default function AdminApplications() {
             aria-label="Filter by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:border-skybrand-500"
+            className="rounded-lg border border-skybrand-300/80 bg-white px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:border-skybrand-500"
           >
             <option value="all">All Status</option>
             {STATUS_OPTIONS.map((st) => (
@@ -426,7 +426,7 @@ export default function AdminApplications() {
             aria-label="Filter by domain"
             value={domainFilter}
             onChange={(e) => setDomainFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium max-w-[190px] focus:outline-none focus:border-skybrand-500"
+            className="rounded-lg border border-skybrand-300/80 bg-white px-2.5 py-1.5 text-xs font-medium max-w-[190px] focus:outline-none focus:border-skybrand-500"
           >
             <option value="all">All Domains</option>
             {domainOptions.map((d) => (
@@ -439,7 +439,7 @@ export default function AdminApplications() {
           <button
             type="button"
             onClick={() => setCompact((c) => !c)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 text-xs font-medium text-[#0A0A0A] hover:bg-skybrand-50"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-skybrand-300/80 bg-slate-50 text-xs font-medium text-[#0C4A6E] hover:bg-skybrand-50"
           >
             <AlignJustify className="w-3.5 h-3.5 text-skybrand-600" />
             {compact ? 'Compact' : 'Normal'}
@@ -475,7 +475,7 @@ export default function AdminApplications() {
               onClick={() => setDatePreset(p.key)}
               className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors ${
                 datePreset === p.key
-                  ? 'bg-[#0A0A0A] text-white'
+                  ? 'bg-skybrand-500 text-white'
                   : 'bg-slate-100 text-ink-soft hover:bg-skybrand-50 hover:text-skybrand-700'
               }`}
             >
@@ -490,7 +490,7 @@ export default function AdminApplications() {
                 aria-label="From date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="rounded-md border border-slate-300 px-2 py-1 text-[11px]"
+                className="rounded-md border border-skybrand-300/80 px-2 py-1 text-[11px]"
               />
               <span className="text-[11px] text-ink-subtle">to</span>
               <input
@@ -498,7 +498,7 @@ export default function AdminApplications() {
                 aria-label="To date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="rounded-md border border-slate-300 px-2 py-1 text-[11px]"
+                className="rounded-md border border-skybrand-300/80 px-2 py-1 text-[11px]"
               />
             </div>
           )}
@@ -506,9 +506,9 @@ export default function AdminApplications() {
       </div>
 
       {/* Spreadsheet Container */}
-      <div className="bg-white rounded-xl border border-slate-300 shadow-sm overflow-hidden print-area">
-        <div className="hidden print:block px-4 py-3 border-b border-slate-300">
-          <h1 className="text-lg font-bold text-[#0A0A0A]">
+      <div className="bg-white rounded-xl border border-skybrand-300/80 shadow-sm overflow-hidden print-area">
+        <div className="hidden print:block px-4 py-3 border-b border-skybrand-300/80">
+          <h1 className="text-lg font-bold text-[#0C4A6E]">
             Ayush Technologies — Internship Applications Register
           </h1>
           <p className="text-xs text-slate-600">
@@ -517,14 +517,14 @@ export default function AdminApplications() {
         </div>
 
         {/* Formula Bar */}
-        <div className="flex items-center border-b border-slate-300 bg-[#F8FAFC] text-xs print-hide">
-          <div className="w-16 shrink-0 px-2.5 py-1.5 font-mono font-bold text-center bg-skybrand-50 text-[#0A0A0A] border-r border-slate-300">
+        <div className="flex items-center border-b border-skybrand-300/80 bg-[#F4FAFF] text-xs print-hide">
+          <div className="w-16 shrink-0 px-2.5 py-1.5 font-mono font-bold text-center bg-skybrand-50 text-[#0C4A6E] border-r border-skybrand-300/80">
             {activeCell.ref}
           </div>
-          <div className="px-2.5 py-1.5 font-serif italic font-bold text-skybrand-700 border-r border-slate-200 select-none">
+          <div className="px-2.5 py-1.5 font-serif italic font-bold text-skybrand-700 border-r border-skybrand-200/80 select-none">
             fx
           </div>
-          <div className="flex-1 px-3 py-1.5 text-[#0A0A0A] truncate" title={String(activeCell.value || '')}>
+          <div className="flex-1 px-3 py-1.5 text-[#0C4A6E] truncate" title={String(activeCell.value || '')}>
             {activeCell.value ? String(activeCell.value) : <span className="text-ink-subtle">Click any cell to inspect its full text here</span>}
           </div>
         </div>
@@ -533,34 +533,34 @@ export default function AdminApplications() {
           <table className="w-max min-w-full border-collapse text-left">
             <thead className="sticky top-0 z-20">
               <tr className="bg-skybrand-50 text-[10px] font-mono text-skybrand-700 select-none">
-                <th className="sticky left-0 z-30 w-10 bg-skybrand-100 border-r border-b border-slate-300 text-center py-0.5">#</th>
+                <th className="sticky left-0 z-30 w-10 bg-skybrand-100 border-r border-b border-skybrand-300/80 text-center py-0.5">#</th>
                 {COLUMNS.map((col, idx) => (
                   <th
                     key={`let-${col.key}`}
-                    className={`border-r border-b border-slate-300 text-center py-0.5 font-semibold ${col.width} ${col.key === 'actions' ? 'print-hide' : ''}`}
+                    className={`border-r border-b border-skybrand-300/80 text-center py-0.5 font-semibold ${col.width} ${col.key === 'actions' ? 'print-hide' : ''}`}
                   >
                     {columnLetter(idx)}
                   </th>
                 ))}
               </tr>
-              <tr className="bg-[#0A0A0A] text-white text-[11px] uppercase tracking-wider">
-                <th className="sticky left-0 z-30 w-10 bg-[#0A0A0A] border-r border-b border-slate-700 text-center py-2 font-semibold">Sl</th>
+              <tr className="bg-skybrand-500 text-white text-[11px] uppercase tracking-wider">
+                <th className="sticky left-0 z-30 w-10 bg-skybrand-600 border-r border-b border-skybrand-400/50 text-center py-2 font-semibold">Sl</th>
                 {COLUMNS.map((col) => {
                   const isSorted = sortKey === col.key;
                   return (
                     <th
                       key={col.key}
-                      className={`border-r border-b border-slate-700 px-2.5 py-2 font-semibold whitespace-nowrap ${col.width} ${col.key === 'actions' ? 'print-hide text-center' : ''}`}
+                      className={`border-r border-b border-skybrand-400/50 px-2.5 py-2 font-semibold whitespace-nowrap ${col.width} ${col.key === 'actions' ? 'print-hide text-center' : ''}`}
                     >
                       {col.sortable ? (
                         <button
                           type="button"
                           onClick={() => toggleSort(col.key)}
-                          className="inline-flex items-center gap-1 hover:text-skybrand-300 transition-colors"
+                          className="inline-flex items-center gap-1 hover:text-skybrand-100 transition-colors"
                         >
                           <span>{col.label}</span>
                           {isSorted ? (
-                            sortDir === 'asc' ? <ArrowUp className="w-3 h-3 text-skybrand-300" /> : <ArrowDown className="w-3 h-3 text-skybrand-300" />
+                            sortDir === 'asc' ? <ArrowUp className="w-3 h-3 text-skybrand-100" /> : <ArrowDown className="w-3 h-3 text-skybrand-100" />
                           ) : (
                             <ArrowUpDown className="w-3 h-3 opacity-45" />
                           )}
@@ -598,16 +598,16 @@ export default function AdminApplications() {
                         selectedRow?.id === a.id ? 'bg-skybrand-100/70' : 'bg-white'
                       }`}
                     >
-                      <td className="sticky left-0 z-10 w-10 bg-skybrand-50 group-hover:bg-skybrand-100 border-r border-b border-slate-300 text-center font-mono text-[11px] font-semibold text-ink-subtle tabular-nums select-none">
+                      <td className="sticky left-0 z-10 w-10 bg-skybrand-50 group-hover:bg-skybrand-100 border-r border-b border-skybrand-300/80 text-center font-mono text-[11px] font-semibold text-ink-subtle tabular-nums select-none">
                         {rowIdx + 1}
                       </td>
-                      <td onClick={() => selectCell(0, rowIdx, refId)} className={`${cellPad} border-r border-b border-slate-200 font-mono font-bold text-[#0A0A0A] whitespace-nowrap cursor-cell`}>{refId}</td>
-                      <td onClick={() => selectCell(1, rowIdx, formatIstDate(a.created_at))} className={`${cellPad} border-r border-b border-slate-200 font-medium text-[#0A0A0A] whitespace-nowrap tabular-nums cursor-cell`}>{formatIstDate(a.created_at)}</td>
-                      <td onClick={() => selectCell(2, rowIdx, formatIstTime(a.created_at))} className={`${cellPad} border-r border-b border-slate-200 text-ink-subtle whitespace-nowrap tabular-nums cursor-cell`}>{formatIstTime(a.created_at)}</td>
-                      <td onClick={() => selectCell(3, rowIdx, a.full_name)} className={`${cellPad} border-r border-b border-slate-200 font-semibold text-[#0A0A0A] max-w-[170px] truncate cursor-cell`} title={a.full_name}>{a.full_name}</td>
-                      <td onClick={() => selectCell(4, rowIdx, a.phone)} className={`${cellPad} border-r border-b border-slate-200 whitespace-nowrap cursor-cell`}>
+                      <td onClick={() => selectCell(0, rowIdx, refId)} className={`${cellPad} border-r border-b border-skybrand-200/80 font-mono font-bold text-[#0C4A6E] whitespace-nowrap cursor-cell`}>{refId}</td>
+                      <td onClick={() => selectCell(1, rowIdx, formatIstDate(a.created_at))} className={`${cellPad} border-r border-b border-skybrand-200/80 font-medium text-[#0C4A6E] whitespace-nowrap tabular-nums cursor-cell`}>{formatIstDate(a.created_at)}</td>
+                      <td onClick={() => selectCell(2, rowIdx, formatIstTime(a.created_at))} className={`${cellPad} border-r border-b border-skybrand-200/80 text-ink-subtle whitespace-nowrap tabular-nums cursor-cell`}>{formatIstTime(a.created_at)}</td>
+                      <td onClick={() => selectCell(3, rowIdx, a.full_name)} className={`${cellPad} border-r border-b border-skybrand-200/80 font-semibold text-[#0C4A6E] max-w-[170px] truncate cursor-cell`} title={a.full_name}>{a.full_name}</td>
+                      <td onClick={() => selectCell(4, rowIdx, a.phone)} className={`${cellPad} border-r border-b border-skybrand-200/80 whitespace-nowrap cursor-cell`}>
                         <div className="flex items-center justify-between gap-1.5">
-                          <a href={`tel:${a.phone}`} className="font-mono text-[#0A0A0A] hover:text-skybrand-700">{a.phone}</a>
+                          <a href={`tel:${a.phone}`} className="font-mono text-[#0C4A6E] hover:text-skybrand-700">{a.phone}</a>
                           <div className="flex items-center gap-0.5 print-hide opacity-60 group-hover:opacity-100">
                             <button type="button" onClick={(ev) => { ev.stopPropagation(); copyText(a.phone, 'Phone number'); }} className="p-0.5 rounded hover:bg-white" title="Copy phone"><Copy className="w-3 h-3" /></button>
                             {waUrl && (
@@ -618,27 +618,27 @@ export default function AdminApplications() {
                           </div>
                         </div>
                       </td>
-                      <td onClick={() => selectCell(5, rowIdx, a.email)} className={`${cellPad} border-r border-b border-slate-200 max-w-[205px] truncate cursor-cell`} title={a.email}>
+                      <td onClick={() => selectCell(5, rowIdx, a.email)} className={`${cellPad} border-r border-b border-skybrand-200/80 max-w-[205px] truncate cursor-cell`} title={a.email}>
                         <a href={`mailto:${a.email}`} className="text-skybrand-700 hover:underline">{a.email}</a>
                       </td>
-                      <td onClick={() => selectCell(6, rowIdx, a.preferred_domain)} className={`${cellPad} border-r border-b border-slate-200 font-semibold text-skybrand-700 max-w-[175px] truncate cursor-cell`} title={a.preferred_domain}>{a.preferred_domain}</td>
-                      <td onClick={() => selectCell(7, rowIdx, a.college)} className={`${cellPad} border-r border-b border-slate-200 text-ink-soft max-w-[180px] truncate cursor-cell`} title={a.college}>{a.college}</td>
-                      <td onClick={() => selectCell(8, rowIdx, a.branch)} className={`${cellPad} border-r border-b border-slate-200 text-ink-soft whitespace-nowrap cursor-cell`}>{a.branch}</td>
-                      <td onClick={() => selectCell(9, rowIdx, a.current_semester)} className={`${cellPad} border-r border-b border-slate-200 text-ink-soft whitespace-nowrap cursor-cell`}>{a.current_semester}</td>
-                      <td className={`${cellPad} border-r border-b border-slate-200 whitespace-nowrap`}>
+                      <td onClick={() => selectCell(6, rowIdx, a.preferred_domain)} className={`${cellPad} border-r border-b border-skybrand-200/80 font-semibold text-skybrand-700 max-w-[175px] truncate cursor-cell`} title={a.preferred_domain}>{a.preferred_domain}</td>
+                      <td onClick={() => selectCell(7, rowIdx, a.college)} className={`${cellPad} border-r border-b border-skybrand-200/80 text-ink-soft max-w-[180px] truncate cursor-cell`} title={a.college}>{a.college}</td>
+                      <td onClick={() => selectCell(8, rowIdx, a.branch)} className={`${cellPad} border-r border-b border-skybrand-200/80 text-ink-soft whitespace-nowrap cursor-cell`}>{a.branch}</td>
+                      <td onClick={() => selectCell(9, rowIdx, a.current_semester)} className={`${cellPad} border-r border-b border-skybrand-200/80 text-ink-soft whitespace-nowrap cursor-cell`}>{a.current_semester}</td>
+                      <td className={`${cellPad} border-r border-b border-skybrand-200/80 whitespace-nowrap`}>
                         {a.resume_stored_name ? (
                           <a
                             href={api.downloadUrl(`/admin/applications/${a.id}/resume`)}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#0A0A0A] text-white text-[10px] font-semibold hover:bg-skybrand-600"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-skybrand-500 text-white text-[10px] font-semibold hover:bg-skybrand-600"
                           >
-                            <Download className="w-3 h-3 text-skybrand-300" /> Resume
+                            <Download className="w-3 h-3 text-skybrand-100" /> Resume
                           </a>
                         ) : (
                           <span className="text-[11px] text-ink-subtle">No file</span>
                         )}
                       </td>
-                      <td onClick={() => selectCell(11, rowIdx, a.message || '—')} className={`${cellPad} border-r border-b border-slate-200 text-ink-muted max-w-[185px] truncate cursor-cell`} title={a.message || ''}>{a.message || '—'}</td>
-                      <td onClick={() => selectCell(12, rowIdx, a.email_sent ? 'Sent' : 'Not Sent')} className={`${cellPad} border-r border-b border-slate-200 text-center whitespace-nowrap cursor-cell`}>
+                      <td onClick={() => selectCell(11, rowIdx, a.message || '—')} className={`${cellPad} border-r border-b border-skybrand-200/80 text-ink-muted max-w-[185px] truncate cursor-cell`} title={a.message || ''}>{a.message || '—'}</td>
+                      <td onClick={() => selectCell(12, rowIdx, a.email_sent ? 'Sent' : 'Not Sent')} className={`${cellPad} border-r border-b border-skybrand-200/80 text-center whitespace-nowrap cursor-cell`}>
                         {a.email_sent ? (
                           <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-skybrand-700 bg-skybrand-100 px-1.5 py-0.5 rounded">
                             <Check className="w-2.5 h-2.5" /> Sent
@@ -647,22 +647,22 @@ export default function AdminApplications() {
                           <span className="text-[10px] text-ink-subtle">—</span>
                         )}
                       </td>
-                      <td className="px-1.5 py-1 border-r border-b border-slate-200 whitespace-nowrap">
+                      <td className="px-1.5 py-1 border-r border-b border-skybrand-200/80 whitespace-nowrap">
                         <select
                           aria-label={`Status for ${a.full_name}`}
                           value={a.status}
                           onChange={(ev) => updateStatus(a.id, ev.target.value)}
                           className={`w-full rounded-md border px-2 py-1 text-[11px] focus:outline-none cursor-pointer ${getStatusClass(a.status)}`}
                         >
-                          <option value="new" className="bg-white text-[#0A0A0A]">New</option>
-                          <option value="reviewing" className="bg-white text-[#0A0A0A]">Reviewing</option>
-                          <option value="shortlisted" className="bg-white text-[#0A0A0A]">Shortlisted</option>
-                          <option value="accepted" className="bg-white text-[#0A0A0A]">Accepted</option>
-                          <option value="rejected" className="bg-white text-[#0A0A0A]">Rejected</option>
+                          <option value="new" className="bg-white text-[#0C4A6E]">New</option>
+                          <option value="reviewing" className="bg-white text-[#0C4A6E]">Reviewing</option>
+                          <option value="shortlisted" className="bg-white text-[#0C4A6E]">Shortlisted</option>
+                          <option value="accepted" className="bg-white text-[#0C4A6E]">Accepted</option>
+                          <option value="rejected" className="bg-white text-[#0C4A6E]">Rejected</option>
                         </select>
                       </td>
                       <td
-                        className="px-1.5 py-1 border-r border-b border-slate-200 max-w-[210px] cursor-text"
+                        className="px-1.5 py-1 border-r border-b border-skybrand-200/80 max-w-[210px] cursor-text"
                         onClick={() => {
                           selectCell(14, rowIdx, a.admin_notes || '');
                           if (editingNoteId !== a.id) {
@@ -686,17 +686,17 @@ export default function AdminApplications() {
                             className="w-full rounded border border-skybrand-500 bg-white px-2 py-0.5 text-[12px] focus:outline-none focus:ring-2 focus:ring-skybrand-200"
                           />
                         ) : (
-                          <span className={`block truncate px-1.5 py-0.5 text-[12px] ${a.admin_notes ? 'text-[#0A0A0A]' : 'text-slate-400 italic'}`}>
+                          <span className={`block truncate px-1.5 py-0.5 text-[12px] ${a.admin_notes ? 'text-[#0C4A6E]' : 'text-slate-400 italic'}`}>
                             {savingNoteId === a.id ? 'Saving...' : a.admin_notes || '+ Add note'}
                           </span>
                         )}
                       </td>
-                      <td className="px-1.5 py-1 border-b border-slate-200 whitespace-nowrap print-hide">
+                      <td className="px-1.5 py-1 border-b border-skybrand-200/80 whitespace-nowrap print-hide">
                         <div className="flex items-center justify-center gap-1">
-                          <button type="button" onClick={() => setSelectedRow(a)} className="p-1.5 rounded hover:bg-skybrand-100 text-[#0A0A0A]" title="View details">
+                          <button type="button" onClick={() => setSelectedRow(a)} className="p-1.5 rounded hover:bg-skybrand-100 text-[#0C4A6E]" title="View details">
                             <Eye className="w-3.5 h-3.5" />
                           </button>
-                          <button type="button" onClick={() => remove(a.id)} className="p-1.5 rounded hover:bg-slate-200 text-[#0A0A0A]" title="Delete">
+                          <button type="button" onClick={() => remove(a.id)} className="p-1.5 rounded hover:bg-slate-200 text-[#0C4A6E]" title="Delete">
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -710,31 +710,31 @@ export default function AdminApplications() {
         </div>
 
         {/* Bottom Status Bar */}
-        <div className="bg-[#0A0A0A] text-white px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium border-t border-slate-700">
+        <div className="bg-skybrand-500 text-white px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium border-t border-skybrand-400/50">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 tabular-nums">
-            <span>Total: <strong className="text-skybrand-300">{applications.length}</strong></span>
+            <span>Total: <strong className="text-skybrand-100">{applications.length}</strong></span>
             <span>Showing: <strong className="text-white">{filteredStats.total}</strong></span>
-            <span className="text-slate-400">|</span>
-            <span>New: <strong className="text-skybrand-300">{filteredStats.new}</strong></span>
+            <span className="text-skybrand-200">|</span>
+            <span>New: <strong className="text-white">{filteredStats.new}</strong></span>
             <span>Reviewing: <strong className="text-white">{filteredStats.reviewing}</strong></span>
-            <span>Shortlisted: <strong className="text-skybrand-300">{filteredStats.shortlisted}</strong></span>
-            <span>Accepted: <strong className="text-skybrand-300">{filteredStats.accepted}</strong></span>
-            <span>Rejected: <strong className="text-slate-300">{filteredStats.rejected}</strong></span>
-            <span className="text-slate-400 hidden sm:inline">|</span>
-            <span className="hidden sm:inline">Resumes: <strong className="text-skybrand-300">{filteredStats.withResume}</strong></span>
+            <span>Shortlisted: <strong className="text-white">{filteredStats.shortlisted}</strong></span>
+            <span>Accepted: <strong className="text-white">{filteredStats.accepted}</strong></span>
+            <span>Rejected: <strong className="text-skybrand-100">{filteredStats.rejected}</strong></span>
+            <span className="text-skybrand-200 hidden sm:inline">|</span>
+            <span className="hidden sm:inline">Resumes: <strong className="text-white">{filteredStats.withResume}</strong></span>
           </div>
-          <span className="text-[10px] text-slate-400 print-hide">Sheet2 • Internship Applications</span>
+          <span className="text-[10px] text-skybrand-100 print-hide">Sheet2 • Internship Applications</span>
         </div>
       </div>
 
       {/* Detail Slide-Over */}
       {selectedRow && (
         <div className="fixed inset-0 z-50 flex justify-end print-hide">
-          <div className="fixed inset-0 bg-black/45" onClick={() => setSelectedRow(null)} />
+          <div className="fixed inset-0 bg-skybrand-900/30" onClick={() => setSelectedRow(null)} />
           <aside className="relative z-10 w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
-            <div className="px-5 py-4 bg-[#0A0A0A] text-white flex items-center justify-between">
+            <div className="px-5 py-4 bg-skybrand-500 text-white flex items-center justify-between">
               <div>
-                <p className="text-[10px] font-mono uppercase tracking-widest text-skybrand-300">
+                <p className="text-[10px] font-mono uppercase tracking-widest text-skybrand-100">
                   INT-{String(selectedRow.id).padStart(4, '0')}
                 </p>
                 <h3 className="text-lg font-bold leading-snug">{selectedRow.full_name}</h3>
@@ -746,18 +746,18 @@ export default function AdminApplications() {
 
             <div className="flex-1 overflow-y-auto p-5 space-y-4 text-sm">
               <div className="grid grid-cols-3 gap-2">
-                <a href={`tel:${selectedRow.phone}`} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0A0A0A] text-white py-2 text-xs font-semibold hover:bg-skybrand-600">
+                <a href={`tel:${selectedRow.phone}`} className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-skybrand-500 text-white py-2 text-xs font-semibold hover:bg-skybrand-600">
                   <Phone className="w-3.5 h-3.5" /> Call
                 </a>
                 <a
                   href={getWhatsAppUrl(selectedRow.phone, `Hello ${selectedRow.full_name}, regarding your ${selectedRow.preferred_domain} internship application at Ayush Technologies.`)}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-skybrand-100 text-[#0A0A0A] py-2 text-xs font-semibold hover:bg-skybrand-200"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-skybrand-100 text-[#0C4A6E] py-2 text-xs font-semibold hover:bg-skybrand-200"
                 >
                   <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
                 </a>
-                <a href={`mailto:${selectedRow.email}`} className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 text-[#0A0A0A] py-2 text-xs font-semibold hover:border-skybrand-500">
+                <a href={`mailto:${selectedRow.email}`} className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-skybrand-300/80 text-[#0C4A6E] py-2 text-xs font-semibold hover:border-skybrand-500">
                   <Mail className="w-3.5 h-3.5" /> Email
                 </a>
               </div>
@@ -771,7 +771,7 @@ export default function AdminApplications() {
                 </a>
               )}
 
-              <div className="rounded-xl border border-slate-200 divide-y divide-slate-100 text-xs">
+              <div className="rounded-xl border border-skybrand-200/80 divide-y divide-slate-100 text-xs">
                 {[
                   ['Applied On', `${formatIstDate(selectedRow.created_at)} • ${formatIstTime(selectedRow.created_at)} IST`],
                   ['Domain', selectedRow.preferred_domain],
@@ -784,14 +784,14 @@ export default function AdminApplications() {
                 ].map(([label, val]) => (
                   <div key={label} className="px-3.5 py-2.5 flex justify-between gap-4">
                     <span className="font-semibold text-ink-subtle shrink-0">{label}</span>
-                    <span className="text-right text-[#0A0A0A] font-medium break-words">{val}</span>
+                    <span className="text-right text-[#0C4A6E] font-medium break-words">{val}</span>
                   </div>
                 ))}
               </div>
 
               <div>
                 <p className="text-xs font-semibold text-ink-subtle uppercase tracking-wider mb-1.5">Applicant Message</p>
-                <div className="rounded-xl bg-skybrand-50/70 border border-skybrand-200 p-3.5 text-xs text-[#0A0A0A] whitespace-pre-wrap">
+                <div className="rounded-xl bg-skybrand-50/70 border border-skybrand-200 p-3.5 text-xs text-[#0C4A6E] whitespace-pre-wrap">
                   {selectedRow.message || 'No message provided.'}
                 </div>
               </div>
@@ -803,11 +803,11 @@ export default function AdminApplications() {
                   onChange={(ev) => updateStatus(selectedRow.id, ev.target.value)}
                   className={`w-full rounded-lg border px-3 py-2 text-xs ${getStatusClass(selectedRow.status)}`}
                 >
-                  <option value="new" className="bg-white text-[#0A0A0A]">New</option>
-                  <option value="reviewing" className="bg-white text-[#0A0A0A]">Reviewing</option>
-                  <option value="shortlisted" className="bg-white text-[#0A0A0A]">Shortlisted</option>
-                  <option value="accepted" className="bg-white text-[#0A0A0A]">Accepted</option>
-                  <option value="rejected" className="bg-white text-[#0A0A0A]">Rejected</option>
+                  <option value="new" className="bg-white text-[#0C4A6E]">New</option>
+                  <option value="reviewing" className="bg-white text-[#0C4A6E]">Reviewing</option>
+                  <option value="shortlisted" className="bg-white text-[#0C4A6E]">Shortlisted</option>
+                  <option value="accepted" className="bg-white text-[#0C4A6E]">Accepted</option>
+                  <option value="rejected" className="bg-white text-[#0C4A6E]">Rejected</option>
                 </select>
               </div>
 
@@ -819,16 +819,16 @@ export default function AdminApplications() {
                   key={`app-note-${selectedRow.id}`}
                   onBlur={(ev) => saveNote(selectedRow.id, ev.target.value)}
                   placeholder="Write review remarks..."
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:border-skybrand-500 focus:ring-2 focus:ring-skybrand-200"
+                  className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-xs focus:outline-none focus:border-skybrand-500 focus:ring-2 focus:ring-skybrand-200"
                 />
               </div>
             </div>
 
-            <div className="p-4 border-t border-slate-200 flex items-center justify-between">
-              <button type="button" onClick={() => remove(selectedRow.id)} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-[#0A0A0A] hover:bg-slate-100">
+            <div className="p-4 border-t border-skybrand-200/80 flex items-center justify-between">
+              <button type="button" onClick={() => remove(selectedRow.id)} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-skybrand-300/80 text-xs font-semibold text-[#0C4A6E] hover:bg-slate-100">
                 <Trash2 className="w-3.5 h-3.5" /> Delete
               </button>
-              <button type="button" onClick={() => setSelectedRow(null)} className="px-4 py-2 rounded-lg bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-skybrand-600">
+              <button type="button" onClick={() => setSelectedRow(null)} className="px-4 py-2 rounded-lg bg-skybrand-500 text-white text-xs font-semibold hover:bg-skybrand-600">
                 Done
               </button>
             </div>

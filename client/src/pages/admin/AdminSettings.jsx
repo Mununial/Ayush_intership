@@ -26,13 +26,13 @@ export default function AdminSettings() {
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <h2 className="text-2xl font-bold text-[#0A0A0A]">Site Settings</h2>
+        <h2 className="text-2xl font-bold text-[#0C4A6E]">Site Settings</h2>
         <p className="text-sm text-ink-muted">
           Update public hero text, campus address, phone, WhatsApp number, email display, and working hours.
         </p>
       </div>
 
-      <form onSubmit={saveCompany} className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+      <form onSubmit={saveCompany} className="bg-white rounded-2xl border border-skybrand-200/80 p-6 space-y-4">
         <div className="grid sm:grid-cols-2 gap-4">
           {[
             ['name', 'Company Name'],
@@ -49,7 +49,7 @@ export default function AdminSettings() {
               <input
                 value={company[key] || ''}
                 onChange={(e) => setCompany({ ...company, [key]: e.target.value })}
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm"
               />
             </div>
           ))}
@@ -60,7 +60,7 @@ export default function AdminSettings() {
           <input
             value={company.address || ''}
             onChange={(e) => setCompany({ ...company, address: e.target.value })}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm"
           />
         </div>
 
@@ -70,13 +70,13 @@ export default function AdminSettings() {
             rows={4}
             value={company.aboutSummary || ''}
             onChange={(e) => setCompany({ ...company, aboutSummary: e.target.value })}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm"
           />
         </div>
 
         <button
           type="submit"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-skybrand-600"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-skybrand-500 text-white text-xs font-semibold hover:bg-skybrand-600"
         >
           <Save className="w-3.5 h-3.5" /> Save Settings
         </button>

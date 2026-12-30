@@ -66,7 +66,7 @@ export default function TargetsAndHistory() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#0A0A0A]">Daily &amp; Weekly Targets</h1>
+        <h1 className="text-2xl font-bold text-[#0C4A6E]">Daily &amp; Weekly Targets</h1>
         <p className="text-sm text-ink-muted mt-1">
           Set consistent study goals and review your completed learning history.
         </p>
@@ -75,14 +75,14 @@ export default function TargetsAndHistory() {
       {/* Add Target */}
       <form
         onSubmit={addTarget}
-        className="bg-white rounded-2xl border border-slate-200 p-5 grid sm:grid-cols-12 gap-3 items-end"
+        className="bg-white rounded-2xl border border-skybrand-200/80 p-5 grid sm:grid-cols-12 gap-3 items-end"
       >
         <div className="sm:col-span-2">
           <label className="block text-xs font-semibold mb-1">Type</label>
           <select
             value={form.target_type}
             onChange={(e) => setForm({ ...form, target_type: e.target.value })}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"
+            className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm bg-white"
           >
             <option value="daily">Daily</option>
             <option value="weekly">Weekly</option>
@@ -95,7 +95,7 @@ export default function TargetsAndHistory() {
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
             placeholder="e.g., Complete 2 React lessons"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm"
           />
         </div>
         <div className="sm:col-span-2">
@@ -106,13 +106,13 @@ export default function TargetsAndHistory() {
             max={50}
             value={form.goal_count}
             onChange={(e) => setForm({ ...form, goal_count: e.target.value })}
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm"
           />
         </div>
         <div className="sm:col-span-3">
           <button
             type="submit"
-            className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0A0A0A] text-white py-2.5 text-sm font-semibold hover:bg-skybrand-600 transition-colors"
+            className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-skybrand-500 text-white py-2.5 text-sm font-semibold hover:bg-skybrand-600 transition-colors"
           >
             <Plus className="w-4 h-4" /> Add Target
           </button>
@@ -120,12 +120,12 @@ export default function TargetsAndHistory() {
       </form>
 
       <div className="grid lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 space-y-3">
-          <h2 className="text-base font-bold text-[#0A0A0A]">Your Targets ({targets.length})</h2>
+        <div className="lg:col-span-7 bg-white rounded-2xl border border-skybrand-200/80 p-6 space-y-3">
+          <h2 className="text-base font-bold text-[#0C4A6E]">Your Targets ({targets.length})</h2>
           {targets.map((t) => (
             <div
               key={t.id}
-              className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200"
+              className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-skybrand-200/80"
             >
               <button
                 type="button"
@@ -138,7 +138,7 @@ export default function TargetsAndHistory() {
                   <Circle className="w-5 h-5 text-slate-300 shrink-0" />
                 )}
                 <div className="min-w-0">
-                  <p className={`text-sm font-semibold truncate ${t.is_completed ? 'line-through text-ink-subtle' : 'text-[#0A0A0A]'}`}>
+                  <p className={`text-sm font-semibold truncate ${t.is_completed ? 'line-through text-ink-subtle' : 'text-[#0C4A6E]'}`}>
                     {t.title}
                   </p>
                   <p className="text-[11px] text-ink-subtle capitalize">
@@ -149,7 +149,7 @@ export default function TargetsAndHistory() {
               <button
                 type="button"
                 onClick={() => remove(t.id)}
-                className="p-2 rounded-lg text-slate-400 hover:text-[#0A0A0A] hover:bg-slate-100"
+                className="p-2 rounded-lg text-slate-400 hover:text-skybrand-700 hover:bg-slate-100"
                 aria-label="Delete target"
               >
                 <Trash2 className="w-4 h-4" />
@@ -159,15 +159,15 @@ export default function TargetsAndHistory() {
           {targets.length === 0 && <p className="text-xs text-ink-muted">No targets added yet.</p>}
         </div>
 
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-skybrand-200/80 p-6 space-y-4">
           <div className="flex items-center gap-2">
             <History className="w-4 h-4 text-skybrand-600" />
-            <h2 className="text-base font-bold text-[#0A0A0A]">Learning History</h2>
+            <h2 className="text-base font-bold text-[#0C4A6E]">Learning History</h2>
           </div>
           <div className="space-y-3 max-h-[460px] overflow-y-auto pr-1">
             {history.map((h) => (
               <div key={h.id} className="border-l-2 border-skybrand-400 pl-3 py-1">
-                <p className="text-xs font-medium text-[#0A0A0A]">{h.description}</p>
+                <p className="text-xs font-medium text-[#0C4A6E]">{h.description}</p>
                 <p className="text-[10px] text-ink-subtle mt-0.5">
                   {new Date(h.created_at).toLocaleString('en-IN')}
                 </p>

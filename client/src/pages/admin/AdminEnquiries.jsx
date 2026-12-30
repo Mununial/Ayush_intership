@@ -352,11 +352,11 @@ export default function AdminEnquiries() {
       {/* Header Row */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 print-hide">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#0A0A0A] text-skybrand-300 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-skybrand-100 text-skybrand-600 flex items-center justify-center shrink-0">
             <FileSpreadsheet className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#0A0A0A] leading-tight">
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0C4A6E] leading-tight">
               Enquiries Sheet (Excel View)
             </h2>
             <p className="text-xs sm:text-sm text-ink-muted mt-0.5">
@@ -375,7 +375,7 @@ export default function AdminEnquiries() {
             type="button"
             onClick={() => load(true)}
             disabled={refreshing}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-[#0A0A0A] hover:border-skybrand-500 hover:bg-skybrand-50 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-skybrand-300/80 bg-white text-xs font-semibold text-[#0C4A6E] hover:border-skybrand-500 hover:bg-skybrand-50 transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
             Refresh
@@ -383,7 +383,7 @@ export default function AdminEnquiries() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-[#0A0A0A] hover:border-skybrand-500 hover:bg-skybrand-50 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-skybrand-300/80 bg-white text-xs font-semibold text-[#0C4A6E] hover:border-skybrand-500 hover:bg-skybrand-50 transition-colors"
           >
             <Printer className="w-3.5 h-3.5" />
             Print
@@ -391,9 +391,9 @@ export default function AdminEnquiries() {
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-skybrand-600 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-skybrand-500 text-white text-xs font-semibold hover:bg-skybrand-600 transition-colors"
           >
-            <Download className="w-3.5 h-3.5 text-skybrand-300" />
+            <Download className="w-3.5 h-3.5 text-skybrand-100" />
             Export Excel / CSV
           </button>
         </div>
@@ -419,13 +419,13 @@ export default function AdminEnquiries() {
               onClick={k.onClick}
               className={`rounded-xl border px-3 py-2 text-left transition-all ${
                 k.active
-                  ? 'bg-[#0A0A0A] border-[#0A0A0A] text-white'
+                  ? 'bg-skybrand-600 border-skybrand-500 text-white'
                   : k.highlight
-                  ? 'bg-skybrand-100 border-skybrand-400 text-[#0A0A0A]'
-                  : 'bg-white border-slate-200 text-[#0A0A0A] hover:border-skybrand-400'
+                  ? 'bg-skybrand-100 border-skybrand-400 text-[#0C4A6E]'
+                  : 'bg-white border-skybrand-200/80 text-[#0C4A6E] hover:border-skybrand-400'
               }`}
             >
-              <p className={`text-[10px] font-semibold uppercase tracking-wider ${k.active ? 'text-skybrand-300' : 'text-ink-subtle'}`}>
+              <p className={`text-[10px] font-semibold uppercase tracking-wider ${k.active ? 'text-skybrand-100' : 'text-ink-subtle'}`}>
                 {k.label}
               </p>
               <p className="text-xl font-extrabold leading-tight mt-0.5 tabular-nums">{k.value}</p>
@@ -435,7 +435,7 @@ export default function AdminEnquiries() {
       </div>
 
       {/* Excel Filter Toolbar */}
-      <div className="bg-white rounded-xl border border-slate-300 p-3 space-y-2.5 print-hide">
+      <div className="bg-white rounded-xl border border-skybrand-300/80 p-3 space-y-2.5 print-hide">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative flex-1 min-w-[200px]">
             <Search className="w-4 h-4 text-ink-subtle absolute left-3 top-1/2 -translate-y-1/2" />
@@ -446,7 +446,7 @@ export default function AdminEnquiries() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search name, mobile, email, course, college, city, Ref ID..."
-              className="w-full rounded-lg border border-slate-300 pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:border-skybrand-500 focus:ring-2 focus:ring-skybrand-200"
+              className="w-full rounded-lg border border-skybrand-300/80 pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:border-skybrand-500 focus:ring-2 focus:ring-skybrand-200"
             />
           </div>
 
@@ -454,7 +454,7 @@ export default function AdminEnquiries() {
             aria-label="Filter by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:border-skybrand-500"
+            className="rounded-lg border border-skybrand-300/80 bg-white px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:border-skybrand-500"
           >
             <option value="all">All Status</option>
             {STATUS_OPTIONS.map((st) => (
@@ -468,7 +468,7 @@ export default function AdminEnquiries() {
             aria-label="Filter by enquiry type"
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:border-skybrand-500"
+            className="rounded-lg border border-skybrand-300/80 bg-white px-2.5 py-1.5 text-xs font-medium focus:outline-none focus:border-skybrand-500"
           >
             <option value="all">All Types</option>
             {TYPE_OPTIONS.map((t) => (
@@ -482,7 +482,7 @@ export default function AdminEnquiries() {
             aria-label="Filter by course"
             value={courseFilter}
             onChange={(e) => setCourseFilter(e.target.value)}
-            className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium max-w-[190px] focus:outline-none focus:border-skybrand-500"
+            className="rounded-lg border border-skybrand-300/80 bg-white px-2.5 py-1.5 text-xs font-medium max-w-[190px] focus:outline-none focus:border-skybrand-500"
           >
             <option value="all">All Courses</option>
             <option value="__general__">General / Callback</option>
@@ -496,7 +496,7 @@ export default function AdminEnquiries() {
           <button
             type="button"
             onClick={() => setCompact((c) => !c)}
-            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-slate-50 text-xs font-medium text-[#0A0A0A] hover:bg-skybrand-50"
+            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-skybrand-300/80 bg-slate-50 text-xs font-medium text-[#0C4A6E] hover:bg-skybrand-50"
             title="Toggle compact/comfortable row height"
           >
             <AlignJustify className="w-3.5 h-3.5 text-skybrand-600" />
@@ -534,7 +534,7 @@ export default function AdminEnquiries() {
               onClick={() => setDatePreset(p.key)}
               className={`px-2.5 py-1 rounded-md text-[11px] font-semibold transition-colors ${
                 datePreset === p.key
-                  ? 'bg-[#0A0A0A] text-white'
+                  ? 'bg-skybrand-500 text-white'
                   : 'bg-slate-100 text-ink-soft hover:bg-skybrand-50 hover:text-skybrand-700'
               }`}
             >
@@ -549,7 +549,7 @@ export default function AdminEnquiries() {
                 aria-label="From date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="rounded-md border border-slate-300 px-2 py-1 text-[11px]"
+                className="rounded-md border border-skybrand-300/80 px-2 py-1 text-[11px]"
               />
               <span className="text-[11px] text-ink-subtle">to</span>
               <input
@@ -557,24 +557,24 @@ export default function AdminEnquiries() {
                 aria-label="To date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="rounded-md border border-slate-300 px-2 py-1 text-[11px]"
+                className="rounded-md border border-skybrand-300/80 px-2 py-1 text-[11px]"
               />
             </div>
           )}
 
           <div className="ml-auto hidden md:flex items-center gap-1.5 text-[11px] text-ink-subtle">
             <SlidersHorizontal className="w-3.5 h-3.5 text-skybrand-600" />
-            Showing <strong className="text-[#0A0A0A]">{filteredRows.length}</strong> of{' '}
-            <strong className="text-[#0A0A0A]">{enquiries.length}</strong> rows
+            Showing <strong className="text-[#0C4A6E]">{filteredRows.length}</strong> of{' '}
+            <strong className="text-[#0C4A6E]">{enquiries.length}</strong> rows
           </div>
         </div>
       </div>
 
       {/* Excel Formula Bar + Spreadsheet Container */}
-      <div className="bg-white rounded-xl border border-slate-300 shadow-sm overflow-hidden print-area">
+      <div className="bg-white rounded-xl border border-skybrand-300/80 shadow-sm overflow-hidden print-area">
         {/* Print-only title */}
-        <div className="hidden print:block px-4 py-3 border-b border-slate-300">
-          <h1 className="text-lg font-bold text-[#0A0A0A]">
+        <div className="hidden print:block px-4 py-3 border-b border-skybrand-300/80">
+          <h1 className="text-lg font-bold text-[#0C4A6E]">
             Ayush Technologies — Student Enquiries Register
           </h1>
           <p className="text-xs text-slate-600">
@@ -583,14 +583,14 @@ export default function AdminEnquiries() {
         </div>
 
         {/* Formula Bar */}
-        <div className="flex items-center border-b border-slate-300 bg-[#F8FAFC] text-xs print-hide">
-          <div className="w-16 shrink-0 px-2.5 py-1.5 font-mono font-bold text-center bg-skybrand-50 text-[#0A0A0A] border-r border-slate-300">
+        <div className="flex items-center border-b border-skybrand-300/80 bg-[#F4FAFF] text-xs print-hide">
+          <div className="w-16 shrink-0 px-2.5 py-1.5 font-mono font-bold text-center bg-skybrand-50 text-[#0C4A6E] border-r border-skybrand-300/80">
             {activeCell.ref}
           </div>
-          <div className="px-2.5 py-1.5 font-serif italic font-bold text-skybrand-700 border-r border-slate-200 select-none">
+          <div className="px-2.5 py-1.5 font-serif italic font-bold text-skybrand-700 border-r border-skybrand-200/80 select-none">
             fx
           </div>
-          <div className="flex-1 px-3 py-1.5 text-[#0A0A0A] truncate" title={String(activeCell.value || '')}>
+          <div className="flex-1 px-3 py-1.5 text-[#0C4A6E] truncate" title={String(activeCell.value || '')}>
             {activeCell.value ? String(activeCell.value) : <span className="text-ink-subtle">Click any cell to inspect its full text here</span>}
           </div>
         </div>
@@ -601,13 +601,13 @@ export default function AdminEnquiries() {
             <thead className="sticky top-0 z-20">
               {/* Excel Column Letters Row */}
               <tr className="bg-skybrand-50 text-[10px] font-mono text-skybrand-700 select-none">
-                <th className="sticky left-0 z-30 w-10 bg-skybrand-100 border-r border-b border-slate-300 text-center py-0.5">
+                <th className="sticky left-0 z-30 w-10 bg-skybrand-100 border-r border-b border-skybrand-300/80 text-center py-0.5">
                   #
                 </th>
                 {COLUMNS.map((col, idx) => (
                   <th
                     key={`let-${col.key}`}
-                    className={`border-r border-b border-slate-300 text-center py-0.5 font-semibold ${col.width} ${col.key === 'actions' ? 'print-hide' : ''}`}
+                    className={`border-r border-b border-skybrand-300/80 text-center py-0.5 font-semibold ${col.width} ${col.key === 'actions' ? 'print-hide' : ''}`}
                   >
                     {columnLetter(idx)}
                   </th>
@@ -615,8 +615,8 @@ export default function AdminEnquiries() {
               </tr>
 
               {/* Actual Column Headers Row */}
-              <tr className="bg-[#0A0A0A] text-white text-[11px] uppercase tracking-wider">
-                <th className="sticky left-0 z-30 w-10 bg-[#0A0A0A] border-r border-b border-slate-700 text-center py-2 font-semibold">
+              <tr className="bg-skybrand-500 text-white text-[11px] uppercase tracking-wider">
+                <th className="sticky left-0 z-30 w-10 bg-skybrand-600 border-r border-b border-skybrand-400/50 text-center py-2 font-semibold">
                   Sl
                 </th>
                 {COLUMNS.map((col) => {
@@ -624,20 +624,20 @@ export default function AdminEnquiries() {
                   return (
                     <th
                       key={col.key}
-                      className={`border-r border-b border-slate-700 px-2.5 py-2 font-semibold whitespace-nowrap ${col.width} ${col.key === 'actions' ? 'print-hide text-center' : ''}`}
+                      className={`border-r border-b border-skybrand-400/50 px-2.5 py-2 font-semibold whitespace-nowrap ${col.width} ${col.key === 'actions' ? 'print-hide text-center' : ''}`}
                     >
                       {col.sortable ? (
                         <button
                           type="button"
                           onClick={() => toggleSort(col.key)}
-                          className="inline-flex items-center gap-1 hover:text-skybrand-300 transition-colors"
+                          className="inline-flex items-center gap-1 hover:text-skybrand-100 transition-colors"
                         >
                           <span>{col.label}</span>
                           {isSorted ? (
                             sortDir === 'asc' ? (
-                              <ArrowUp className="w-3 h-3 text-skybrand-300" />
+                              <ArrowUp className="w-3 h-3 text-skybrand-100" />
                             ) : (
-                              <ArrowDown className="w-3 h-3 text-skybrand-300" />
+                              <ArrowDown className="w-3 h-3 text-skybrand-100" />
                             )
                           ) : (
                             <ArrowUpDown className="w-3 h-3 opacity-45" />
@@ -682,14 +682,14 @@ export default function AdminEnquiries() {
                       }`}
                     >
                       {/* Sticky Row Gutter Number */}
-                      <td className="sticky left-0 z-10 w-10 bg-skybrand-50 group-hover:bg-skybrand-100 border-r border-b border-slate-300 text-center font-mono text-[11px] font-semibold text-ink-subtle tabular-nums select-none">
+                      <td className="sticky left-0 z-10 w-10 bg-skybrand-50 group-hover:bg-skybrand-100 border-r border-b border-skybrand-300/80 text-center font-mono text-[11px] font-semibold text-ink-subtle tabular-nums select-none">
                         {rowIdx + 1}
                       </td>
 
                       {/* A: Ref ID */}
                       <td
                         onClick={() => selectCell(0, rowIdx, refId)}
-                        className={`${cellPad} border-r border-b border-slate-200 font-mono font-bold text-[#0A0A0A] whitespace-nowrap cursor-cell`}
+                        className={`${cellPad} border-r border-b border-skybrand-200/80 font-mono font-bold text-[#0C4A6E] whitespace-nowrap cursor-cell`}
                       >
                         {refId}
                       </td>
@@ -697,7 +697,7 @@ export default function AdminEnquiries() {
                       {/* B: Date */}
                       <td
                         onClick={() => selectCell(1, rowIdx, formatIstDate(e.created_at))}
-                        className={`${cellPad} border-r border-b border-slate-200 font-medium text-[#0A0A0A] whitespace-nowrap tabular-nums cursor-cell`}
+                        className={`${cellPad} border-r border-b border-skybrand-200/80 font-medium text-[#0C4A6E] whitespace-nowrap tabular-nums cursor-cell`}
                       >
                         {formatIstDate(e.created_at)}
                       </td>
@@ -705,7 +705,7 @@ export default function AdminEnquiries() {
                       {/* C: Time */}
                       <td
                         onClick={() => selectCell(2, rowIdx, formatIstTime(e.created_at))}
-                        className={`${cellPad} border-r border-b border-slate-200 text-ink-subtle whitespace-nowrap tabular-nums cursor-cell`}
+                        className={`${cellPad} border-r border-b border-skybrand-200/80 text-ink-subtle whitespace-nowrap tabular-nums cursor-cell`}
                       >
                         {formatIstTime(e.created_at)}
                       </td>
@@ -713,7 +713,7 @@ export default function AdminEnquiries() {
                       {/* D: Full Name */}
                       <td
                         onClick={() => selectCell(3, rowIdx, e.full_name)}
-                        className={`${cellPad} border-r border-b border-slate-200 font-semibold text-[#0A0A0A] whitespace-nowrap cursor-cell max-w-[170px] truncate`}
+                        className={`${cellPad} border-r border-b border-skybrand-200/80 font-semibold text-[#0C4A6E] whitespace-nowrap cursor-cell max-w-[170px] truncate`}
                         title={e.full_name}
                       >
                         {e.full_name}
@@ -722,10 +722,10 @@ export default function AdminEnquiries() {
                       {/* E: Mobile */}
                       <td
                         onClick={() => selectCell(4, rowIdx, e.mobile)}
-                        className={`${cellPad} border-r border-b border-slate-200 whitespace-nowrap cursor-cell`}
+                        className={`${cellPad} border-r border-b border-skybrand-200/80 whitespace-nowrap cursor-cell`}
                       >
                         <div className="flex items-center justify-between gap-1.5">
-                          <a href={`tel:${e.mobile}`} className="font-mono text-[#0A0A0A] hover:text-skybrand-700">
+                          <a href={`tel:${e.mobile}`} className="font-mono text-[#0C4A6E] hover:text-skybrand-700">
                             {e.mobile}
                           </a>
                           <div className="flex items-center gap-0.5 print-hide opacity-60 group-hover:opacity-100">
@@ -759,7 +759,7 @@ export default function AdminEnquiries() {
                       {/* F: Email */}
                       <td
                         onClick={() => selectCell(5, rowIdx, e.email)}
-                        className={`${cellPad} border-r border-b border-slate-200 max-w-[205px] truncate cursor-cell`}
+                        className={`${cellPad} border-r border-b border-skybrand-200/80 max-w-[205px] truncate cursor-cell`}
                         title={e.email}
                       >
                         <a href={`mailto:${e.email}`} className="text-skybrand-700 hover:underline">
@@ -770,7 +770,7 @@ export default function AdminEnquiries() {
                       {/* G: Type */}
                       <td
                         onClick={() => selectCell(6, rowIdx, e.enquiry_type)}
-                        className={`${cellPad} border-r border-b border-slate-200 whitespace-nowrap cursor-cell`}
+                        className={`${cellPad} border-r border-b border-skybrand-200/80 whitespace-nowrap cursor-cell`}
                       >
                         <span className="inline-block px-2 py-0.5 rounded bg-skybrand-50 text-skybrand-700 border border-skybrand-200 capitalize text-[10px] font-bold">
                           {e.enquiry_type}
@@ -780,7 +780,7 @@ export default function AdminEnquiries() {
                       {/* H: Course */}
                       <td
                         onClick={() => selectCell(7, rowIdx, e.selected_course_title || 'General')}
-                        className={`${cellPad} border-r border-b border-slate-200 font-medium text-[#0A0A0A] max-w-[195px] truncate cursor-cell`}
+                        className={`${cellPad} border-r border-b border-skybrand-200/80 font-medium text-[#0C4A6E] max-w-[195px] truncate cursor-cell`}
                         title={e.selected_course_title || 'General'}
                       >
                         {e.selected_course_title || 'General'}
@@ -789,7 +789,7 @@ export default function AdminEnquiries() {
                       {/* I: College */}
                       <td
                         onClick={() => selectCell(8, rowIdx, e.college_name || '—')}
-                        className={`${cellPad} border-r border-b border-slate-200 text-ink-soft max-w-[175px] truncate cursor-cell`}
+                        className={`${cellPad} border-r border-b border-skybrand-200/80 text-ink-soft max-w-[175px] truncate cursor-cell`}
                         title={e.college_name || ''}
                       >
                         {e.college_name || '—'}
@@ -798,7 +798,7 @@ export default function AdminEnquiries() {
                       {/* J: Year / Sem */}
                       <td
                         onClick={() => selectCell(9, rowIdx, e.current_year_semester || '—')}
-                        className={`${cellPad} border-r border-b border-slate-200 text-ink-soft whitespace-nowrap cursor-cell`}
+                        className={`${cellPad} border-r border-b border-skybrand-200/80 text-ink-soft whitespace-nowrap cursor-cell`}
                       >
                         {e.current_year_semester || '—'}
                       </td>
@@ -806,7 +806,7 @@ export default function AdminEnquiries() {
                       {/* K: Address */}
                       <td
                         onClick={() => selectCell(10, rowIdx, e.address || '—')}
-                        className={`${cellPad} border-r border-b border-slate-200 text-ink-soft max-w-[165px] truncate cursor-cell`}
+                        className={`${cellPad} border-r border-b border-skybrand-200/80 text-ink-soft max-w-[165px] truncate cursor-cell`}
                         title={e.address || ''}
                       >
                         {e.address || '—'}
@@ -815,7 +815,7 @@ export default function AdminEnquiries() {
                       {/* L: Message */}
                       <td
                         onClick={() => selectCell(11, rowIdx, e.message || '—')}
-                        className={`${cellPad} border-r border-b border-slate-200 text-ink-muted max-w-[200px] truncate cursor-cell`}
+                        className={`${cellPad} border-r border-b border-skybrand-200/80 text-ink-muted max-w-[200px] truncate cursor-cell`}
                         title={e.message || ''}
                       >
                         {e.message || '—'}
@@ -824,7 +824,7 @@ export default function AdminEnquiries() {
                       {/* M: Email Sent */}
                       <td
                         onClick={() => selectCell(12, rowIdx, e.email_sent ? 'Sent' : 'Not Sent')}
-                        className={`${cellPad} border-r border-b border-slate-200 text-center whitespace-nowrap cursor-cell`}
+                        className={`${cellPad} border-r border-b border-skybrand-200/80 text-center whitespace-nowrap cursor-cell`}
                       >
                         {e.email_sent ? (
                           <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-skybrand-700 bg-skybrand-100 px-1.5 py-0.5 rounded">
@@ -836,23 +836,23 @@ export default function AdminEnquiries() {
                       </td>
 
                       {/* N: Inline Status Dropdown */}
-                      <td className="px-1.5 py-1 border-r border-b border-slate-200 whitespace-nowrap">
+                      <td className="px-1.5 py-1 border-r border-b border-skybrand-200/80 whitespace-nowrap">
                         <select
                           aria-label={`Status for ${e.full_name}`}
                           value={e.status}
                           onChange={(ev) => updateStatus(e.id, ev.target.value)}
                           className={`w-full rounded-md border px-2 py-1 text-[11px] focus:outline-none focus:ring-1 focus:ring-skybrand-400 cursor-pointer ${getStatusClass(e.status)}`}
                         >
-                          <option value="new" className="bg-white text-[#0A0A0A]">New</option>
-                          <option value="contacted" className="bg-white text-[#0A0A0A]">Contacted</option>
-                          <option value="enrolled" className="bg-white text-[#0A0A0A]">Enrolled</option>
-                          <option value="closed" className="bg-white text-[#0A0A0A]">Closed</option>
+                          <option value="new" className="bg-white text-[#0C4A6E]">New</option>
+                          <option value="contacted" className="bg-white text-[#0C4A6E]">Contacted</option>
+                          <option value="enrolled" className="bg-white text-[#0C4A6E]">Enrolled</option>
+                          <option value="closed" className="bg-white text-[#0C4A6E]">Closed</option>
                         </select>
                       </td>
 
                       {/* O: Inline Editable Admin Notes */}
                       <td
-                        className="px-1.5 py-1 border-r border-b border-slate-200 max-w-[210px] cursor-text"
+                        className="px-1.5 py-1 border-r border-b border-skybrand-200/80 max-w-[210px] cursor-text"
                         onClick={() => {
                           selectCell(14, rowIdx, e.admin_notes || '');
                           if (editingNoteId !== e.id) {
@@ -878,7 +878,7 @@ export default function AdminEnquiries() {
                         ) : (
                           <span
                             className={`block truncate px-1.5 py-0.5 text-[12px] ${
-                              e.admin_notes ? 'text-[#0A0A0A]' : 'text-slate-400 italic'
+                              e.admin_notes ? 'text-[#0C4A6E]' : 'text-slate-400 italic'
                             }`}
                             title={e.admin_notes || 'Click to add note'}
                           >
@@ -888,12 +888,12 @@ export default function AdminEnquiries() {
                       </td>
 
                       {/* P: Actions */}
-                      <td className="px-1.5 py-1 border-b border-slate-200 whitespace-nowrap print-hide">
+                      <td className="px-1.5 py-1 border-b border-skybrand-200/80 whitespace-nowrap print-hide">
                         <div className="flex items-center justify-center gap-1">
                           <button
                             type="button"
                             onClick={() => setSelectedRow(e)}
-                            className="p-1.5 rounded hover:bg-skybrand-100 text-[#0A0A0A]"
+                            className="p-1.5 rounded hover:bg-skybrand-100 text-[#0C4A6E]"
                             title="View full enquiry"
                             aria-label="View enquiry details"
                           >
@@ -902,7 +902,7 @@ export default function AdminEnquiries() {
                           <button
                             type="button"
                             onClick={() => remove(e.id)}
-                            className="p-1.5 rounded hover:bg-slate-200 text-[#0A0A0A]"
+                            className="p-1.5 rounded hover:bg-slate-200 text-[#0C4A6E]"
                             title="Delete enquiry"
                             aria-label="Delete enquiry"
                           >
@@ -919,33 +919,33 @@ export default function AdminEnquiries() {
         </div>
 
         {/* Bottom Excel Status & Totals Bar */}
-        <div className="bg-[#0A0A0A] text-white px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium border-t border-slate-700">
+        <div className="bg-skybrand-500 text-white px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium border-t border-skybrand-400/50">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 tabular-nums">
             <span>
-              Total: <strong className="text-skybrand-300">{enquiries.length}</strong>
+              Total: <strong className="text-skybrand-100">{enquiries.length}</strong>
             </span>
             <span>
               Showing: <strong className="text-white">{filteredStats.total}</strong>
             </span>
-            <span className="text-slate-400">|</span>
+            <span className="text-skybrand-200">|</span>
             <span>
-              New: <strong className="text-skybrand-300">{filteredStats.new}</strong>
+              New: <strong className="text-white">{filteredStats.new}</strong>
             </span>
             <span>
               Contacted: <strong className="text-white">{filteredStats.contacted}</strong>
             </span>
             <span>
-              Enrolled: <strong className="text-skybrand-300">{filteredStats.enrolled}</strong>
+              Enrolled: <strong className="text-white">{filteredStats.enrolled}</strong>
             </span>
             <span>
-              Closed: <strong className="text-slate-300">{filteredStats.closed}</strong>
+              Closed: <strong className="text-skybrand-100">{filteredStats.closed}</strong>
             </span>
-            <span className="text-slate-400 hidden sm:inline">|</span>
+            <span className="text-skybrand-200 hidden sm:inline">|</span>
             <span className="hidden sm:inline">
-              Mail Delivered: <strong className="text-skybrand-300">{filteredStats.emailed}</strong>
+              Mail Delivered: <strong className="text-white">{filteredStats.emailed}</strong>
             </span>
           </div>
-          <span className="text-[10px] text-slate-400 print-hide">
+          <span className="text-[10px] text-skybrand-100 print-hide">
             Sheet1 • Course &amp; Contact Enquiries
           </span>
         </div>
@@ -954,11 +954,11 @@ export default function AdminEnquiries() {
       {/* Full Enquiry Detail Slide-Over Drawer */}
       {selectedRow && (
         <div className="fixed inset-0 z-50 flex justify-end print-hide">
-          <div className="fixed inset-0 bg-black/45" onClick={() => setSelectedRow(null)} />
+          <div className="fixed inset-0 bg-skybrand-900/30" onClick={() => setSelectedRow(null)} />
           <aside className="relative z-10 w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
-            <div className="px-5 py-4 bg-[#0A0A0A] text-white flex items-center justify-between">
+            <div className="px-5 py-4 bg-skybrand-500 text-white flex items-center justify-between">
               <div>
-                <p className="text-[10px] font-mono uppercase tracking-widest text-skybrand-300">
+                <p className="text-[10px] font-mono uppercase tracking-widest text-skybrand-100">
                   ENQ-{String(selectedRow.id).padStart(4, '0')}
                 </p>
                 <h3 className="text-lg font-bold leading-snug">{selectedRow.full_name}</h3>
@@ -978,7 +978,7 @@ export default function AdminEnquiries() {
               <div className="grid grid-cols-3 gap-2">
                 <a
                   href={`tel:${selectedRow.mobile}`}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0A0A0A] text-white py-2 text-xs font-semibold hover:bg-skybrand-600"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-skybrand-500 text-white py-2 text-xs font-semibold hover:bg-skybrand-600"
                 >
                   <Phone className="w-3.5 h-3.5" /> Call
                 </a>
@@ -989,19 +989,19 @@ export default function AdminEnquiries() {
                   )}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-skybrand-100 text-[#0A0A0A] py-2 text-xs font-semibold hover:bg-skybrand-200"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-skybrand-100 text-[#0C4A6E] py-2 text-xs font-semibold hover:bg-skybrand-200"
                 >
                   <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
                 </a>
                 <a
                   href={`mailto:${selectedRow.email}`}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 text-[#0A0A0A] py-2 text-xs font-semibold hover:border-skybrand-500"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-skybrand-300/80 text-[#0C4A6E] py-2 text-xs font-semibold hover:border-skybrand-500"
                 >
                   <Mail className="w-3.5 h-3.5" /> Email
                 </a>
               </div>
 
-              <div className="rounded-xl border border-slate-200 divide-y divide-slate-100 text-xs">
+              <div className="rounded-xl border border-skybrand-200/80 divide-y divide-slate-100 text-xs">
                 {[
                   ['Submitted On', `${formatIstDate(selectedRow.created_at)} • ${formatIstTime(selectedRow.created_at)} IST`],
                   ['Enquiry Type', selectedRow.enquiry_type],
@@ -1015,7 +1015,7 @@ export default function AdminEnquiries() {
                 ].map(([label, val]) => (
                   <div key={label} className="px-3.5 py-2.5 flex justify-between gap-4">
                     <span className="font-semibold text-ink-subtle shrink-0">{label}</span>
-                    <span className="text-right text-[#0A0A0A] font-medium capitalize break-words">
+                    <span className="text-right text-[#0C4A6E] font-medium capitalize break-words">
                       {val}
                     </span>
                   </div>
@@ -1026,7 +1026,7 @@ export default function AdminEnquiries() {
                 <p className="text-xs font-semibold text-ink-subtle uppercase tracking-wider mb-1.5">
                   Message
                 </p>
-                <div className="rounded-xl bg-skybrand-50/70 border border-skybrand-200 p-3.5 text-xs text-[#0A0A0A] whitespace-pre-wrap leading-relaxed">
+                <div className="rounded-xl bg-skybrand-50/70 border border-skybrand-200 p-3.5 text-xs text-[#0C4A6E] whitespace-pre-wrap leading-relaxed">
                   {selectedRow.message || 'No message provided.'}
                 </div>
               </div>
@@ -1040,10 +1040,10 @@ export default function AdminEnquiries() {
                   onChange={(ev) => updateStatus(selectedRow.id, ev.target.value)}
                   className={`w-full rounded-lg border px-3 py-2 text-xs ${getStatusClass(selectedRow.status)}`}
                 >
-                  <option value="new" className="bg-white text-[#0A0A0A]">New</option>
-                  <option value="contacted" className="bg-white text-[#0A0A0A]">Contacted</option>
-                  <option value="enrolled" className="bg-white text-[#0A0A0A]">Enrolled</option>
-                  <option value="closed" className="bg-white text-[#0A0A0A]">Closed</option>
+                  <option value="new" className="bg-white text-[#0C4A6E]">New</option>
+                  <option value="contacted" className="bg-white text-[#0C4A6E]">Contacted</option>
+                  <option value="enrolled" className="bg-white text-[#0C4A6E]">Enrolled</option>
+                  <option value="closed" className="bg-white text-[#0C4A6E]">Closed</option>
                 </select>
               </div>
 
@@ -1057,24 +1057,24 @@ export default function AdminEnquiries() {
                   key={`note-${selectedRow.id}`}
                   onBlur={(ev) => saveNote(selectedRow.id, ev.target.value)}
                   placeholder="Write callback summary, batch preference, or follow-up date..."
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:border-skybrand-500 focus:ring-2 focus:ring-skybrand-200"
+                  className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-xs focus:outline-none focus:border-skybrand-500 focus:ring-2 focus:ring-skybrand-200"
                 />
                 <p className="text-[11px] text-ink-subtle mt-1">Auto-saves when you click outside.</p>
               </div>
             </div>
 
-            <div className="p-4 border-t border-slate-200 flex items-center justify-between">
+            <div className="p-4 border-t border-skybrand-200/80 flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => remove(selectedRow.id)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-[#0A0A0A] hover:bg-slate-100"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-skybrand-300/80 text-xs font-semibold text-[#0C4A6E] hover:bg-slate-100"
               >
                 <Trash2 className="w-3.5 h-3.5" /> Delete
               </button>
               <button
                 type="button"
                 onClick={() => setSelectedRow(null)}
-                className="px-4 py-2 rounded-lg bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-skybrand-600"
+                className="px-4 py-2 rounded-lg bg-skybrand-500 text-white text-xs font-semibold hover:bg-skybrand-600"
               >
                 Done
               </button>

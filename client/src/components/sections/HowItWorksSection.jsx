@@ -71,7 +71,7 @@ export default function HowItWorksSection() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-skybrand-600">
               How It Works
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0A0A0A] mt-2 text-balance">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0C4A6E] mt-2 text-balance">
               Simple 4-Step Path From Enquiry to Learning
             </h2>
           </motion.div>
@@ -86,7 +86,7 @@ export default function HowItWorksSection() {
                   initial="hidden"
                   whileInView="visible"
                   viewport={viewportOnce}
-                  className="rounded-2xl border border-slate-200 bg-white p-6 hover:border-skybrand-400 hover:shadow-card-hover transition-all"
+                  className="rounded-2xl border border-skybrand-200/80 bg-white p-6 hover:border-skybrand-400 hover:shadow-card-hover transition-all"
                 >
                   <div className="flex items-center justify-between mb-5">
                     <div className="w-11 h-11 rounded-xl bg-skybrand-100 text-skybrand-600 flex items-center justify-center">
@@ -96,7 +96,7 @@ export default function HowItWorksSection() {
                       {step.number}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-[#0A0A0A]">{step.title}</h3>
+                  <h3 className="text-base font-bold text-[#0C4A6E]">{step.title}</h3>
                   <p className="text-xs sm:text-[13px] text-ink-muted mt-2 leading-relaxed">
                     {step.desc}
                   </p>
@@ -112,7 +112,7 @@ export default function HowItWorksSection() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-skybrand-600">
               Common Questions
             </p>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#0A0A0A] mt-1">
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#0C4A6E] mt-1">
               Frequently Asked Questions
             </h3>
           </div>
@@ -123,7 +123,7 @@ export default function HowItWorksSection() {
                 <div
                   key={faq.q}
                   className={`rounded-xl border transition-colors ${
-                    isOpen ? 'border-skybrand-400 bg-skybrand-50/40' : 'border-slate-200 bg-white'
+                    isOpen ? 'border-skybrand-400 bg-skybrand-50/40' : 'border-skybrand-200/80 bg-white'
                   }`}
                 >
                   <button
@@ -132,7 +132,7 @@ export default function HowItWorksSection() {
                     className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left"
                     aria-expanded={isOpen}
                   >
-                    <span className="text-sm sm:text-[15px] font-semibold text-[#0A0A0A]">
+                    <span className="text-sm sm:text-[15px] font-semibold text-[#0C4A6E]">
                       {faq.q}
                     </span>
                     <ChevronDown

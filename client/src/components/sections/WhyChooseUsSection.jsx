@@ -62,7 +62,7 @@ const SPLIT_ROWS = [
 
 export default function WhyChooseUsSection() {
   return (
-    <section id="why-us" className="py-20 sm:py-24 bg-[#F8FAFC] border-y border-slate-200/80">
+    <section id="why-us" className="py-20 sm:py-24 bg-[#F4FAFF] border-y border-skybrand-200/80/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
         {/* Heading + QSpiders-inspired signature flood-fill hover cards */}
         <div>
@@ -76,7 +76,7 @@ export default function WhyChooseUsSection() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-skybrand-600">
               Why Choose Us
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0A0A0A] mt-2">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0C4A6E] mt-2">
               Designed for Serious Learners &amp; Clear Fundamentals
             </h2>
           </motion.div>
@@ -87,15 +87,15 @@ export default function WhyChooseUsSection() {
               return (
                 <div
                   key={pillar.title}
-                  className="flood-card group bg-white rounded-2xl border border-slate-200 border-b-4 border-b-skybrand-400 p-8 text-center shadow-card transition-colors duration-300"
+                  className="flood-card group bg-white rounded-2xl border border-skybrand-200/80 border-b-4 border-b-skybrand-400 p-8 text-center shadow-card transition-colors duration-300"
                 >
-                  <div className="w-14 h-14 mx-auto rounded-full bg-skybrand-100 text-skybrand-600 flex items-center justify-center mb-5 group-hover:bg-skybrand-400 group-hover:text-[#0A0A0A] transition-colors duration-300">
+                  <div className="w-14 h-14 mx-auto rounded-full bg-skybrand-100 text-skybrand-600 flex items-center justify-center mb-5 group-hover:bg-white group-hover:text-skybrand-500 transition-colors duration-300">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-lg font-bold text-[#0A0A0A] group-hover:text-white transition-colors duration-300">
+                  <h3 className="text-lg font-bold text-[#0C4A6E] group-hover:text-white transition-colors duration-300">
                     {pillar.title}
                   </h3>
-                  <p className="text-sm text-ink-muted mt-3 leading-relaxed group-hover:text-slate-200 transition-colors duration-300">
+                  <p className="text-sm text-ink-muted mt-3 leading-relaxed group-hover:text-skybrand-50 transition-colors duration-300">
                     {pillar.description}
                   </p>
                 </div>
@@ -119,13 +119,13 @@ export default function WhyChooseUsSection() {
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-skybrand-600">
                   {row.eyebrow}
                 </p>
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#0A0A0A] leading-tight">
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#0C4A6E] leading-tight">
                   {row.title}
                 </h3>
                 <p className="text-sm sm:text-base text-ink-muted leading-relaxed">{row.body}</p>
                 <ul className="space-y-2 pt-2">
                   {row.points.map((pt) => (
-                    <li key={pt} className="flex items-center gap-2.5 text-sm font-medium text-[#0A0A0A]">
+                    <li key={pt} className="flex items-center gap-2.5 text-sm font-medium text-[#0C4A6E]">
                       <CheckCircle2 className="w-4 h-4 text-skybrand-500 shrink-0" />
                       {pt}
                     </li>
@@ -133,7 +133,7 @@ export default function WhyChooseUsSection() {
                 </ul>
               </div>
               <div className={`lg:col-span-6 ${row.reverse ? 'lg:order-1' : ''}`}>
-                <figure className="rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-card">
+                <figure className="rounded-2xl overflow-hidden border border-skybrand-200/80 bg-white shadow-card">
                   <img
                     src={row.image}
                     alt={row.alt}
@@ -148,7 +148,7 @@ export default function WhyChooseUsSection() {
                         rel="noopener noreferrer"
                         aria-label="Open on Instagram"
                         title="Instagram"
-                        className="w-7 h-7 rounded-full border border-slate-200 flex items-center justify-center text-skybrand-600 hover:bg-[#0A0A0A] hover:text-skybrand-300 hover:border-[#0A0A0A] transition-colors shrink-0 ml-2"
+                        className="w-7 h-7 rounded-full border border-skybrand-200/80 flex items-center justify-center text-skybrand-600 hover:bg-skybrand-500 hover:text-white hover:border-skybrand-500 transition-colors shrink-0 ml-2"
                       >
                         <Instagram className="w-3.5 h-3.5" />
                       </a>

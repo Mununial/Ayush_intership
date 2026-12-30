@@ -22,7 +22,7 @@ export default function SubjectsCatalog() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[#0A0A0A]">Subject-Wise Learning Workspaces</h1>
+        <h1 className="text-2xl font-bold text-[#0C4A6E]">Subject-Wise Learning Workspaces</h1>
         <p className="text-sm text-ink-muted mt-1">
           Select any subject to open its module tree, lessons, code examples, practice prompts, notes, and assignments.
         </p>
@@ -32,18 +32,18 @@ export default function SubjectsCatalog() {
         {subjects.map((sub) => (
             <div
               key={sub.id}
-              className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-skybrand-400 hover:shadow-card-hover transition-all"
+              className="bg-white rounded-2xl border border-skybrand-200/80 p-6 flex flex-col justify-between hover:border-skybrand-400 hover:shadow-card-hover transition-all"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="w-11 h-11 rounded-xl bg-[#0A0A0A] text-skybrand-300 flex items-center justify-center">
+                  <div className="w-11 h-11 rounded-xl bg-skybrand-100 text-skybrand-600 flex items-center justify-center">
                     <TechIcon name={sub.title} className="w-5 h-5" />
                   </div>
                   <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-skybrand-100 text-skybrand-700">
                     {sub.progressPercent}% Complete
                   </span>
                 </div>
-                <h2 className="text-lg font-bold text-[#0A0A0A]">{sub.title}</h2>
+                <h2 className="text-lg font-bold text-[#0C4A6E]">{sub.title}</h2>
                 <p className="text-xs text-ink-muted mt-2 leading-relaxed">{sub.description}</p>
               </div>
 
@@ -62,7 +62,7 @@ export default function SubjectsCatalog() {
                 </div>
                 <Link
                   to={`/student/subjects/${sub.slug}`}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#0A0A0A] text-white py-2.5 text-xs font-semibold hover:bg-skybrand-600 transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-skybrand-500 text-white py-2.5 text-xs font-semibold hover:bg-skybrand-600 transition-colors"
                 >
                   Open Learning Workspace <ArrowRight className="w-3.5 h-3.5" />
                 </Link>

@@ -19,7 +19,7 @@ export default function InternshipSection({ internships = [], onApply }) {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-skybrand-600">
               Internship Programs
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0A0A0A] mt-2">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0C4A6E] mt-2">
               Domain-Focused Internships With Mentor Guidance
             </h2>
             <p className="text-sm sm:text-base text-ink-muted mt-3">
@@ -29,7 +29,7 @@ export default function InternshipSection({ internships = [], onApply }) {
           <button
             type="button"
             onClick={() => onApply(null)}
-            className="self-start md:self-auto inline-flex items-center gap-2 rounded-lg border border-[#0A0A0A] px-5 py-2.5 text-sm font-semibold text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-white transition-colors"
+            className="self-start md:self-auto inline-flex items-center gap-2 rounded-lg border border-skybrand-500 px-5 py-2.5 text-sm font-semibold text-[#0C4A6E] hover:bg-skybrand-600 hover:text-white transition-colors"
           >
             Open Application Form <ArrowRight className="w-4 h-4" />
           </button>
@@ -46,12 +46,12 @@ export default function InternshipSection({ internships = [], onApply }) {
             <motion.article
               key={item.id}
               variants={fadeUp}
-              className="group rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between hover:border-skybrand-400 hover:shadow-card-hover transition-all duration-200"
+              className="group rounded-2xl border border-skybrand-200/80 bg-white overflow-hidden flex flex-col justify-between hover:border-skybrand-400 hover:shadow-card-hover transition-all duration-200"
             >
               <div className="p-6 flex-1 flex flex-col">
                 <div className="flex items-center justify-between gap-2 mb-3.5">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-10 h-10 rounded-xl bg-[#0A0A0A] text-skybrand-300 flex items-center justify-center shrink-0 group-hover:bg-skybrand-500 group-hover:text-white transition-colors">
+                    <span className="w-10 h-10 rounded-xl bg-skybrand-100 text-skybrand-600 flex items-center justify-center shrink-0 group-hover:bg-skybrand-500 group-hover:text-white transition-colors">
                       <TechIcon name={`${item.domain} ${item.title}`} className="w-5 h-5" />
                     </span>
                     <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-skybrand-50 text-skybrand-700 border border-skybrand-200 truncate">
@@ -64,7 +64,7 @@ export default function InternshipSection({ internships = [], onApply }) {
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-[#0A0A0A] leading-snug">{item.title}</h3>
+                <h3 className="text-lg font-bold text-[#0C4A6E] leading-snug">{item.title}</h3>
                 <p className="text-xs sm:text-[13px] text-ink-muted mt-2.5 leading-relaxed">
                   {item.description}
                 </p>
@@ -73,7 +73,7 @@ export default function InternshipSection({ internships = [], onApply }) {
                   <p className="flex items-start gap-2">
                     <GraduationCap className="w-4 h-4 text-skybrand-600 shrink-0 mt-0.5" />
                     <span>
-                      <strong className="text-[#0A0A0A]">Eligibility:</strong> {item.eligibility}
+                      <strong className="text-[#0C4A6E]">Eligibility:</strong> {item.eligibility}
                     </span>
                   </p>
                   <p className="flex items-start gap-2">
@@ -91,7 +91,7 @@ export default function InternshipSection({ internships = [], onApply }) {
                       {item.skills.map((skill) => (
                         <span
                           key={skill}
-                          className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 text-[#111827]"
+                          className="text-[11px] font-medium px-2.5 py-1 rounded-md bg-slate-100 text-[#0C4A6E]"
                         >
                           {skill}
                         </span>
@@ -108,7 +108,7 @@ export default function InternshipSection({ internships = [], onApply }) {
                 <button
                   type="button"
                   onClick={() => onApply(item)}
-                  className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-[#0A0A0A] text-white px-4 py-2 text-xs font-semibold hover:bg-skybrand-600 transition-colors"
+                  className="shrink-0 inline-flex items-center gap-1.5 rounded-lg bg-skybrand-500 text-white px-4 py-2 text-xs font-semibold hover:bg-skybrand-600 transition-colors"
                 >
                   Apply Now <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -126,7 +126,7 @@ export default function InternshipSection({ internships = [], onApply }) {
                 <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white text-skybrand-700 border border-skybrand-200">
                   Custom Domain
                 </span>
-                <h3 className="text-lg font-bold text-[#0A0A0A] leading-snug">
+                <h3 className="text-lg font-bold text-[#0C4A6E] leading-snug">
                   Looking for Another Internship Track?
                 </h3>
                 <p className="text-xs sm:text-[13px] text-ink-muted leading-relaxed">
