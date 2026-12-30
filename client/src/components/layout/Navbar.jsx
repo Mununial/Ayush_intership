@@ -76,51 +76,51 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
   return (
     <>
       <header className="fixed top-0 inset-x-0 z-50 transition-all duration-300">
-        {/* Top utility bar (desktop) — Light Sky Blue */}
+        {/* Top utility bar (desktop) */}
         <div
           className={`hidden md:block text-[11px] transition-all duration-300 ${
             scrolled
               ? 'h-0 overflow-hidden opacity-0 border-0'
-              : 'h-8 opacity-100 bg-skybrand-500 text-white border-b border-skybrand-400'
+              : 'h-8 opacity-100 bg-[#182230]/75 text-white/90 backdrop-blur-md border-b border-white/10'
           }`}
         >
           <div className="max-w-7xl mx-auto px-6 h-full flex items-center justify-between">
             <div className="flex items-center gap-5">
               <a
                 href={`tel:${(company?.phone || '+919938914282').replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-1.5 hover:text-skybrand-100 transition-colors font-medium"
+                className="inline-flex items-center gap-1.5 hover:text-skybrand-300 transition-colors"
               >
-                <Phone className="w-3 h-3 text-skybrand-100" />
+                <Phone className="w-3 h-3 text-skybrand-300" />
                 {company?.phone || '+91 99389 14282'}
               </a>
               <a
                 href={`mailto:${company?.email || 'hr@ayushtechnologies.in'}`}
-                className="inline-flex items-center gap-1.5 hover:text-skybrand-100 transition-colors font-medium"
+                className="inline-flex items-center gap-1.5 hover:text-skybrand-300 transition-colors"
               >
-                <Mail className="w-3 h-3 text-skybrand-100" />
+                <Mail className="w-3 h-3 text-skybrand-300" />
                 {company?.email || 'hr@ayushtechnologies.in'}
               </a>
             </div>
-            <div className="flex items-center gap-5 font-medium">
+            <div className="flex items-center gap-5">
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="w-3 h-3 text-skybrand-100" />
+                <MapPin className="w-3 h-3 text-skybrand-300" />
                 Baramunda, Bhubaneswar
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="w-3 h-3 text-skybrand-100" />
+                <Clock className="w-3 h-3 text-skybrand-300" />
                 {company?.hours || 'Mon – Sat, 10:00 AM – 7:00 PM'}
               </span>
             </div>
           </div>
         </div>
 
-        {/* Main navigation bar — Clean White + Sky Blue */}
+        {/* Main navigation bar */}
         <div
           ref={megaRef}
           className={`transition-all duration-300 ${
             scrolled
-              ? 'bg-white text-[#0C4A6E] shadow-nav border-b border-skybrand-200/80'
-              : 'bg-white/90 text-[#0C4A6E] backdrop-blur-md border-b border-skybrand-200/70'
+              ? 'bg-white text-[#1E293B] shadow-nav border-b border-slate-200/80'
+              : 'bg-[#182230]/45 text-white backdrop-blur-lg border-b border-white/15'
           }`}
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
@@ -132,7 +132,7 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
               }}
               aria-label="Ayush Technologies Home"
             >
-              <BrandLogo variant="light" />
+              <BrandLogo variant={scrolled ? 'light' : 'dark'} />
             </a>
 
             {/* Desktop Nav */}
@@ -147,7 +147,11 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                     <button
                       type="button"
                       onClick={() => scrollToSection('#training')}
-                      className="inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-medium text-[#0C4A6E] hover:text-skybrand-600 hover:bg-skybrand-50 transition-colors"
+                      className={`inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                        scrolled
+                          ? 'text-[#1E293B] hover:text-skybrand-600 hover:bg-skybrand-50'
+                          : 'text-white/95 hover:text-skybrand-300 hover:bg-white/10'
+                      }`}
                       aria-expanded={megaOpen}
                     >
                       {item.label}
@@ -166,7 +170,11 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                       e.preventDefault();
                       scrollToSection(item.href);
                     }}
-                    className="px-3.5 py-2 rounded-lg text-sm font-medium text-[#0C4A6E] hover:text-skybrand-600 hover:bg-skybrand-50 transition-colors"
+                    className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      scrolled
+                        ? 'text-[#1E293B] hover:text-skybrand-600 hover:bg-skybrand-50'
+                        : 'text-white/95 hover:text-skybrand-300 hover:bg-white/10'
+                    }`}
                   >
                     {item.label}
                   </a>
@@ -179,7 +187,11 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
               {user ? (
                 <Link
                   to={dashboardPath}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-skybrand-500 text-white hover:bg-skybrand-600 transition-all shadow-sm"
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+                    scrolled
+                      ? 'bg-[#1E293B] text-white hover:bg-skybrand-600'
+                      : 'bg-skybrand-400 text-[#1E293B] hover:bg-skybrand-300'
+                  }`}
                 >
                   {user.role === 'admin' ? (
                     <ShieldCheck className="w-4 h-4" />
@@ -192,13 +204,21 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                 <>
                   <Link
                     to="/login"
-                    className="px-4 py-2 rounded-lg text-sm font-medium transition-colors border border-skybrand-300 text-[#0C4A6E] bg-white hover:bg-skybrand-50 hover:text-skybrand-600"
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors border ${
+                      scrolled
+                        ? 'border-slate-300 text-[#1E293B] hover:border-skybrand-500 hover:text-skybrand-600'
+                        : 'border-white/30 text-white hover:bg-white/10'
+                    }`}
                   >
                     Login
                   </Link>
                   <Link
                     to="/register"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-skybrand-500 text-white hover:bg-skybrand-600 shadow-sm"
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+                      scrolled
+                        ? 'bg-[#1E293B] text-white hover:bg-skybrand-600'
+                        : 'bg-skybrand-400 text-[#1E293B] hover:bg-skybrand-300'
+                    }`}
                   >
                     Register
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -211,7 +231,11 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-lg transition-colors text-[#0C4A6E] hover:bg-skybrand-50"
+              className={`lg:hidden p-2 rounded-lg transition-colors ${
+                scrolled
+                  ? 'text-[#1E293B] hover:bg-slate-100'
+                  : 'text-white hover:bg-white/10'
+              }`}
               aria-label="Open menu"
             >
               <Menu className="w-6 h-6" />
@@ -230,8 +254,8 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                   onMouseLeave={() => setMegaOpen(false)}
                   className="pointer-events-auto w-full max-w-[920px]"
                 >
-                  <div className="bg-white text-[#0C4A6E] rounded-2xl shadow-2xl border border-skybrand-200 overflow-hidden grid grid-cols-12">
-                    <div className="col-span-5 min-w-0 bg-skybrand-50/70 border-r border-skybrand-200/80 p-3 max-h-[380px] overflow-y-auto">
+                  <div className="bg-white text-[#1E293B] rounded-2xl shadow-2xl border border-slate-200 overflow-hidden grid grid-cols-12">
+                    <div className="col-span-5 min-w-0 bg-skybrand-50/70 border-r border-slate-200/80 p-3 max-h-[380px] overflow-y-auto">
                       <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle px-3 py-1.5">
                         Training Categories
                       </p>
@@ -245,18 +269,18 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                             onClick={() => setActiveCat(cat)}
                             className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg text-left text-sm leading-snug transition-colors ${
                               isActive
-                                ? 'bg-skybrand-500 text-white font-medium'
+                                ? 'bg-[#1E293B] text-white font-medium'
                                 : 'text-ink-soft hover:bg-white'
                             }`}
                           >
                             <span className="flex items-center gap-2.5 min-w-0">
                               <TechIcon
                                 name={cat}
-                                className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-skybrand-600'}`}
+                                className={`w-4 h-4 shrink-0 ${isActive ? 'text-skybrand-300' : 'text-skybrand-600'}`}
                               />
                               <span>{cat}</span>
                             </span>
-                            <ChevronRight className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : 'text-skybrand-400'}`} />
+                            <ChevronRight className={`w-4 h-4 shrink-0 ${isActive ? 'text-skybrand-300' : 'text-slate-400'}`} />
                           </button>
                         );
                       })}
@@ -270,11 +294,11 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                         {filteredMegaCourses.map((course) => (
                           <div
                             key={course.id}
-                            className="p-3.5 rounded-xl border border-skybrand-100 hover:border-skybrand-400 hover:bg-skybrand-50/40 transition-all"
+                            className="p-3.5 rounded-xl border border-slate-200 hover:border-skybrand-400 hover:bg-skybrand-50/40 transition-all"
                           >
                             <div className="flex items-start justify-between gap-3">
                               <div>
-                                <h4 className="font-semibold text-sm text-[#0C4A6E]">{course.title}</h4>
+                                <h4 className="font-semibold text-sm text-[#1E293B]">{course.title}</h4>
                                 <p className="text-xs text-ink-muted mt-1 line-clamp-2">
                                   {course.short_description}
                                 </p>
@@ -290,7 +314,7 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                                   setMegaOpen(false);
                                   onSelectCourse?.(course);
                                 }}
-                                className="text-xs font-semibold text-white bg-skybrand-500 hover:bg-skybrand-600 px-3 py-1.5 rounded-md transition-colors"
+                                className="text-xs font-semibold text-white bg-[#1E293B] hover:bg-skybrand-600 px-3 py-1.5 rounded-md transition-colors"
                               >
                                 Select Course
                               </button>
@@ -306,12 +330,12 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                         ))}
                       </div>
                     </div>
-                    <div className="pt-4 mt-4 border-t border-skybrand-100 flex items-center justify-between text-xs text-ink-muted">
+                    <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs text-ink-muted">
                       <span>Classroom &amp; hybrid cohorts in Bhubaneswar</span>
                       <button
                         type="button"
                         onClick={() => scrollToSection('#training')}
-                        className="font-semibold text-[#0C4A6E] hover:text-skybrand-600 inline-flex items-center gap-1"
+                        className="font-semibold text-[#1E293B] hover:text-skybrand-600 inline-flex items-center gap-1"
                       >
                         Browse all programs <ArrowRight className="w-3.5 h-3.5" />
                       </button>
@@ -334,7 +358,7 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 z-[90] bg-skybrand-900/30 backdrop-blur-sm lg:hidden"
+              className="fixed inset-0 z-[90] bg-[#182230]/40 backdrop-blur-sm backdrop-blur-sm lg:hidden"
             />
             <motion.aside
               initial={{ x: '-100%' }}
@@ -343,12 +367,12 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               className="fixed inset-y-0 left-0 z-[95] w-[85vw] max-w-[320px] bg-white shadow-2xl flex flex-col lg:hidden"
             >
-              <div className="px-5 h-[70px] border-b border-skybrand-200/80 flex items-center justify-between">
+              <div className="px-5 h-[70px] border-b border-slate-200 flex items-center justify-between">
                 <BrandLogo variant="light" compact />
                 <button
                   type="button"
                   onClick={() => setMobileOpen(false)}
-                  className="p-2 rounded-lg text-[#0C4A6E] hover:bg-slate-100"
+                  className="p-2 rounded-lg text-[#1E293B] hover:bg-slate-100"
                   aria-label="Close menu"
                 >
                   <X className="w-5 h-5" />
@@ -361,7 +385,7 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                       <button
                         type="button"
                         onClick={() => setMobileTrainingOpen((o) => !o)}
-                        className="w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium text-[#0C4A6E] hover:bg-skybrand-50 rounded-lg"
+                        className="w-full flex items-center justify-between px-3 py-2.5 text-sm font-medium text-[#1E293B] hover:bg-skybrand-50 rounded-lg"
                       >
                         <span>Training Programs</span>
                         <ChevronDown
@@ -382,7 +406,7 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                               key={cat}
                               type="button"
                               onClick={() => scrollToSection('#training')}
-                              className="flex items-center gap-2 w-full text-left px-3 py-1.5 text-xs text-ink-muted hover:text-skybrand-700 rounded-md"
+                              className="flex items-center gap-2 w-full text-left px-3 py-1.5 text-xs text-ink-muted hover:text-[#1E293B] rounded-md"
                             >
                               <TechIcon name={cat} className="w-3.5 h-3.5 text-skybrand-600 shrink-0" />
                               <span>{cat}</span>
@@ -396,19 +420,19 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                       key={item.label}
                       type="button"
                       onClick={() => scrollToSection(item.href)}
-                      className="block w-full text-left px-3 py-2.5 text-sm font-medium text-[#0C4A6E] hover:bg-skybrand-50 rounded-lg"
+                      className="block w-full text-left px-3 py-2.5 text-sm font-medium text-[#1E293B] hover:bg-skybrand-50 rounded-lg"
                     >
                       {item.label}
                     </button>
                   )
                 )}
               </div>
-              <div className="p-4 border-t border-skybrand-200/80 space-y-2.5 bg-skybrand-50/50">
+              <div className="p-4 border-t border-slate-200 space-y-2.5 bg-skybrand-50/50">
                 {user ? (
                   <Link
                     to={dashboardPath}
                     onClick={() => setMobileOpen(false)}
-                    className="block w-full text-center py-2.5 rounded-lg bg-skybrand-500 text-white text-sm font-semibold hover:bg-skybrand-600"
+                    className="block w-full text-center py-2.5 rounded-lg bg-[#1E293B] text-white text-sm font-semibold"
                   >
                     Go to {user.role === 'admin' ? 'Admin Panel' : 'Student Portal'}
                   </Link>
@@ -417,14 +441,14 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                     <Link
                       to="/login"
                       onClick={() => setMobileOpen(false)}
-                      className="block w-full text-center py-2.5 rounded-lg border border-skybrand-300 bg-white text-[#0C4A6E] text-sm font-medium"
+                      className="block w-full text-center py-2.5 rounded-lg border border-slate-300 bg-white text-[#1E293B] text-sm font-medium"
                     >
                       Student / Admin Login
                     </Link>
                     <Link
                       to="/register"
                       onClick={() => setMobileOpen(false)}
-                      className="block w-full text-center py-2.5 rounded-lg bg-skybrand-500 text-white text-sm font-semibold hover:bg-skybrand-600"
+                      className="block w-full text-center py-2.5 rounded-lg bg-[#1E293B] text-white text-sm font-semibold"
                     >
                       Create Student Account
                     </Link>

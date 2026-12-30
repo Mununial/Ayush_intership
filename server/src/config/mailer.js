@@ -44,8 +44,8 @@ function buildTableRows(rows) {
     .map(
       ([label, value]) => `
         <tr>
-          <td style="padding:10px 14px;border-bottom:1px solid #e0f2fe;font-weight:600;color:#0c4a6e;width:36%;font-size:13px;">${escapeHtml(label)}</td>
-          <td style="padding:10px 14px;border-bottom:1px solid #e0f2fe;color:#33658a;font-size:13px;">${escapeHtml(value)}</td>
+          <td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;font-weight:600;color:#1e293b;width:36%;font-size:13px;">${escapeHtml(label)}</td>
+          <td style="padding:10px 14px;border-bottom:1px solid #e5e7eb;color:#374151;font-size:13px;">${escapeHtml(value)}</td>
         </tr>`
     )
     .join('');
@@ -55,16 +55,16 @@ function wrapEmail(title, subtitle, bodyHtml) {
   return `
   <div style="font-family:Poppins,Arial,sans-serif;background:#f0f9ff;padding:28px 16px;">
     <div style="max-width:620px;margin:0 auto;background:#ffffff;border:1px solid #bae6fd;border-radius:14px;overflow:hidden;">
-      <div style="background:#0ea5e9;padding:24px 26px;border-bottom:4px solid #7dd3fc;">
-        <div style="color:#e0f2fe;font-size:11px;letter-spacing:2px;font-weight:600;text-transform:uppercase;">Ayush Technologies • Bhubaneswar</div>
+      <div style="background:#1e293b;padding:24px 26px;border-bottom:4px solid #38bdf8;">
+        <div style="color:#7dd3fc;font-size:11px;letter-spacing:2px;font-weight:600;text-transform:uppercase;">Ayush Technologies • Bhubaneswar</div>
         <h2 style="color:#ffffff;margin:6px 0 0;font-size:20px;font-weight:700;">${escapeHtml(title)}</h2>
-        <p style="color:#f0f9ff;margin:4px 0 0;font-size:13px;">${escapeHtml(subtitle)}</p>
+        <p style="color:#d1d5db;margin:4px 0 0;font-size:13px;">${escapeHtml(subtitle)}</p>
       </div>
-      <div style="padding:24px 26px;color:#0c4a6e;font-size:14px;line-height:1.6;">
+      <div style="padding:24px 26px;color:#1e293b;font-size:14px;line-height:1.6;">
         ${bodyHtml}
       </div>
-      <div style="background:#f0f9ff;padding:16px 26px;font-size:11px;color:#33658a;border-top:1px solid #bae6fd;line-height:1.6;">
-        <strong style="color:#0c4a6e;">Ayush Technologies</strong><br/>
+      <div style="background:#f8fafc;padding:16px 26px;font-size:11px;color:#4b5563;border-top:1px solid #e5e7eb;line-height:1.6;">
+        <strong style="color:#1e293b;">Ayush Technologies</strong><br/>
         BDA Market Complex, Block-A, Baramunda, Bhubaneswar, Odisha 751003<br/>
         Phone / WhatsApp: +91 99389 14282 • Mon – Sat, 10:00 AM – 7:00 PM<br/>
         <a href="https://internship.ayushtechnologies.in/" style="color:#0284c7;text-decoration:none;font-weight:600;">internship.ayushtechnologies.in</a>
@@ -77,9 +77,9 @@ function wrapEmail(title, subtitle, bodyHtml) {
 
 function getContactButtonsHtml() {
   return `
-    <div style="margin-top:22px;padding-top:18px;border-top:1px solid #e0f2fe;">
-      <a href="https://internship.ayushtechnologies.in/login" style="display:inline-block;background:#0ea5e9;color:#ffffff;text-decoration:none;font-size:13px;font-weight:600;padding:10px 18px;border-radius:8px;margin-right:8px;">Open Student Portal</a>
-      <a href="https://wa.me/919938914282?text=Hello%20Ayush%20Technologies%2C%20I%20just%20submitted%20my%20enquiry." style="display:inline-block;background:#e0f2fe;color:#0c4a6e;text-decoration:none;font-size:13px;font-weight:700;padding:10px 18px;border-radius:8px;border:1px solid #7dd3fc;">Chat on WhatsApp</a>
+    <div style="margin-top:22px;padding-top:18px;border-top:1px solid #e5e7eb;">
+      <a href="https://internship.ayushtechnologies.in/login" style="display:inline-block;background:#1e293b;color:#ffffff;text-decoration:none;font-size:13px;font-weight:600;padding:10px 18px;border-radius:8px;margin-right:8px;">Open Student Portal</a>
+      <a href="https://wa.me/919938914282?text=Hello%20Ayush%20Technologies%2C%20I%20just%20submitted%20my%20enquiry." style="display:inline-block;background:#38bdf8;color:#1e293b;text-decoration:none;font-size:13px;font-weight:700;padding:10px 18px;border-radius:8px;">Chat on WhatsApp</a>
     </div>`;
 }
 

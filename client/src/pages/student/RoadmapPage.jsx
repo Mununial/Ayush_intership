@@ -146,7 +146,7 @@ export default function RoadmapPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0C4A6E]">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1E293B]">
             Your Personalized <span className="text-skybrand-500">Day-Wise Roadmap</span>
           </h1>
           <p className="text-sm text-ink-muted mt-1">
@@ -155,7 +155,7 @@ export default function RoadmapPage() {
         </div>
         <Link
           to="/student/sheets/dsa-sheet"
-          className="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-[#0C4A6E] border border-skybrand-300/80 bg-white rounded-lg px-3.5 py-2 hover:border-skybrand-500"
+          className="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-semibold text-[#1E293B] border border-slate-300 bg-white rounded-lg px-3.5 py-2 hover:border-skybrand-500"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Back to DSA Sheet
         </Link>
@@ -163,7 +163,7 @@ export default function RoadmapPage() {
 
       {/* Active Plan Control Bar */}
       {data.roadmap && (
-        <div className="bg-white rounded-2xl border border-skybrand-200/80 p-5 space-y-4">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-xl bg-skybrand-100 text-skybrand-700 flex items-center justify-center shrink-0">
@@ -171,7 +171,7 @@ export default function RoadmapPage() {
               </div>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-base font-bold text-[#0C4A6E] truncate">{data.roadmap.title}</h2>
+                  <h2 className="text-base font-bold text-[#1E293B] truncate">{data.roadmap.title}</h2>
                   <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-skybrand-100 text-skybrand-700">
                     Active
                   </span>
@@ -186,7 +186,7 @@ export default function RoadmapPage() {
             <button
               type="button"
               onClick={() => setShowEditor((o) => !o)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-skybrand-300/80 bg-white px-3.5 py-2 text-xs font-semibold text-[#0C4A6E] hover:border-skybrand-500 hover:bg-skybrand-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-[#1E293B] hover:border-skybrand-500 hover:bg-skybrand-50"
             >
               <SlidersHorizontal className="w-3.5 h-3.5" />
               {showEditor ? 'Hide Editor' : 'Edit / Create New Plan'}
@@ -204,7 +204,7 @@ export default function RoadmapPage() {
             {(data.roadmap.sheet_slugs || []).map((slug) => {
               const sh = (data.sheets || []).find((s) => s.slug === slug);
               return (
-                <span key={slug} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-[#0C4A6E] text-[11px] font-medium">
+                <span key={slug} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-[#1E293B] text-[11px] font-medium">
                   <TechIcon name={sh?.title || slug} className="w-3.5 h-3.5 text-skybrand-600" />
                   {sh?.title || slug}
                 </span>
@@ -218,7 +218,7 @@ export default function RoadmapPage() {
       {showEditor && (
         <form onSubmit={generate} className="bg-white rounded-2xl border border-skybrand-300 p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-base font-bold text-[#0C4A6E]">
+            <h3 className="text-base font-bold text-[#1E293B]">
               {data.roadmap ? 'Update / Regenerate Roadmap Plan' : 'Build Your Day-Wise Plan'}
             </h3>
             {data.roadmap && (
@@ -236,7 +236,7 @@ export default function RoadmapPage() {
                 name="rm-title"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
-                className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
               />
             </div>
             <div>
@@ -246,7 +246,7 @@ export default function RoadmapPage() {
                 name="rm-days"
                 value={durationDays}
                 onChange={(e) => setDurationDays(e.target.value)}
-                className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm bg-white"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"
               >
                 {[14, 21, 30, 45, 60, 90, 120].map((d) => (
                   <option key={d} value={d}>{d} Days</option>
@@ -260,7 +260,7 @@ export default function RoadmapPage() {
                 name="rm-target"
                 value={dailyTarget}
                 onChange={(e) => setDailyTarget(e.target.value)}
-                className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm bg-white"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white"
               >
                 {[1, 2, 3, 4, 5, 6, 8].map((n) => (
                   <option key={n} value={n}>{n} problems / day</option>
@@ -281,11 +281,11 @@ export default function RoadmapPage() {
                     onClick={() => toggleSlug(sh.slug)}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                       active
-                        ? 'bg-skybrand-500 text-white border-skybrand-500'
-                        : 'bg-white text-ink-soft border-skybrand-300/80 hover:border-skybrand-500'
+                        ? 'bg-[#1E293B] text-white border-[#1E293B]'
+                        : 'bg-white text-ink-soft border-slate-300 hover:border-skybrand-500'
                     }`}
                   >
-                    <TechIcon name={sh.title} className={`w-3.5 h-3.5 ${active ? 'text-skybrand-100' : 'text-skybrand-600'}`} />
+                    <TechIcon name={sh.title} className={`w-3.5 h-3.5 ${active ? 'text-skybrand-300' : 'text-skybrand-600'}`} />
                     {sh.title}
                   </button>
                 );
@@ -299,9 +299,9 @@ export default function RoadmapPage() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-lg bg-skybrand-500 text-white px-5 py-2.5 text-xs font-semibold hover:bg-skybrand-600 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-[#1E293B] text-white px-5 py-2.5 text-xs font-semibold hover:bg-skybrand-600 disabled:opacity-60"
           >
-            <Sparkles className="w-4 h-4 text-skybrand-100" />
+            <Sparkles className="w-4 h-4 text-skybrand-300" />
             {saving ? 'Generating...' : data.roadmap ? 'Save & Regenerate Plan' : 'Generate Day-Wise Plan'}
           </button>
         </form>
@@ -312,7 +312,7 @@ export default function RoadmapPage() {
         <div className="bg-white rounded-2xl border border-skybrand-300 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
           <div className="flex-1 min-w-0 space-y-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-bold text-[#0C4A6E]">
+              <span className="text-sm font-bold text-[#1E293B]">
                 Today&rsquo;s Goal — Day {todayPlan.day}
               </span>
               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-skybrand-100 text-skybrand-700 text-[11px] font-bold">
@@ -335,20 +335,20 @@ export default function RoadmapPage() {
           <button
             type="button"
             onClick={() => setShowTodayModal(true)}
-            className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-lg bg-skybrand-500 text-white px-5 py-2.5 text-xs font-semibold hover:bg-skybrand-600 transition-colors"
+            className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#1E293B] text-white px-5 py-2.5 text-xs font-semibold hover:bg-skybrand-600 transition-colors"
           >
-            Start Today&rsquo;s Goal <ChevronRight className="w-4 h-4 text-skybrand-100" />
+            Start Today&rsquo;s Goal <ChevronRight className="w-4 h-4 text-skybrand-300" />
           </button>
         </div>
       )}
 
       {/* Backlog Catch-up Banner */}
       {backlog.length > 0 && (
-        <div className="rounded-2xl border-2 border-skybrand-500 bg-skybrand-50/60 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="rounded-2xl border-2 border-[#1E293B] bg-skybrand-50/60 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-[#0C4A6E] shrink-0 mt-0.5" />
+            <AlertCircle className="w-5 h-5 text-[#1E293B] shrink-0 mt-0.5" />
             <div>
-              <h3 className="text-sm font-bold text-[#0C4A6E]">
+              <h3 className="text-sm font-bold text-[#1E293B]">
                 Backlog Catch-Up ({backlog.length} pending question{backlog.length === 1 ? '' : 's'})
               </h3>
               <p className="text-xs text-ink-muted">
@@ -359,7 +359,7 @@ export default function RoadmapPage() {
           <button
             type="button"
             onClick={() => setShowBacklogModal(true)}
-            className="shrink-0 px-4 py-2 rounded-lg border border-skybrand-500 bg-white text-xs font-semibold text-[#0C4A6E] hover:bg-skybrand-600 hover:text-white transition-colors"
+            className="shrink-0 px-4 py-2 rounded-lg border border-[#1E293B] bg-white text-xs font-semibold text-[#1E293B] hover:bg-[#1E293B] hover:text-white transition-colors"
           >
             View All ({backlog.length})
           </button>
@@ -368,7 +368,7 @@ export default function RoadmapPage() {
 
       {/* Weekly Schedule Accordion */}
       {upcomingWindow.length > 0 && (
-        <div className="bg-white rounded-2xl border border-skybrand-200/80 overflow-hidden">
+        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
           <button
             type="button"
             onClick={() => setWeekOpen((o) => !o)}
@@ -387,24 +387,24 @@ export default function RoadmapPage() {
                 const pct = d.total ? Math.round((d.solved / d.total) * 100) : 0;
                 const badgeClass =
                   d.status === 'completed'
-                    ? 'bg-skybrand-100 text-skybrand-600'
+                    ? 'bg-[#1E293B] text-skybrand-300'
                     : d.status === 'today'
-                    ? 'bg-skybrand-400 text-[#0C4A6E]'
+                    ? 'bg-skybrand-400 text-[#1E293B]'
                     : d.status === 'backlog'
-                    ? 'bg-white border border-skybrand-500 text-[#0C4A6E]'
+                    ? 'bg-white border border-[#1E293B] text-[#1E293B]'
                     : 'bg-skybrand-50 text-skybrand-700 border border-skybrand-200';
                 return (
                   <div
                     key={d.day}
                     className={`rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center gap-3 ${
-                      d.status === 'today' ? 'border-skybrand-400 bg-skybrand-50/40' : 'border-skybrand-200/80 bg-white'
+                      d.status === 'today' ? 'border-skybrand-400 bg-skybrand-50/40' : 'border-slate-200 bg-white'
                     }`}
                   >
                     <div className="sm:w-36 shrink-0">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-ink-subtle">
                         {fmtShortDate(d.date)}
                       </p>
-                      <p className="text-sm font-extrabold text-[#0C4A6E] flex items-center gap-1.5">
+                      <p className="text-sm font-extrabold text-[#1E293B] flex items-center gap-1.5">
                         Day {d.day}
                         {d.is_sunday && (
                           <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-ink-muted">
@@ -414,7 +414,7 @@ export default function RoadmapPage() {
                       </p>
                     </div>
                     <div className="flex-1 min-w-0 space-y-1.5">
-                      <p className="text-xs font-semibold text-[#0C4A6E] truncate">
+                      <p className="text-xs font-semibold text-[#1E293B] truncate">
                         {(d.topics || []).join(', ')}
                       </p>
                       <div className="flex items-center gap-3">
@@ -439,19 +439,19 @@ export default function RoadmapPage() {
 
       {/* Monthly Roadmap Timeline Calendar */}
       {days.length > 0 && (
-        <div className="bg-white rounded-2xl border border-skybrand-200/80 p-5 space-y-4">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-xs font-bold uppercase tracking-wider text-skybrand-700">
                 Roadmap Timeline
               </h2>
-              <p className="text-sm font-bold text-[#0C4A6E] mt-0.5">{calLabel}</p>
+              <p className="text-sm font-bold text-[#1E293B] mt-0.5">{calLabel}</p>
             </div>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => setCalCursor(new Date(calYear, calMonth - 1, 1))}
-                className="p-1.5 rounded-lg border border-skybrand-200/80 hover:bg-skybrand-50"
+                className="p-1.5 rounded-lg border border-slate-200 hover:bg-skybrand-50"
                 aria-label="Previous month"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -459,7 +459,7 @@ export default function RoadmapPage() {
               <button
                 type="button"
                 onClick={() => setCalCursor(new Date(calYear, calMonth + 1, 1))}
-                className="p-1.5 rounded-lg border border-skybrand-200/80 hover:bg-skybrand-50"
+                className="p-1.5 rounded-lg border border-slate-200 hover:bg-skybrand-50"
                 aria-label="Next month"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -479,27 +479,27 @@ export default function RoadmapPage() {
                       key={c.key}
                       className={`min-h-[78px] rounded-xl border p-2 flex flex-col justify-between text-xs ${
                         c.isToday
-                          ? 'border-2 border-skybrand-500 bg-skybrand-50/70'
+                          ? 'border-2 border-[#1E293B] bg-skybrand-50/70'
                           : c.plan?.status === 'completed'
                           ? 'border-skybrand-400 bg-skybrand-50/40'
                           : c.plan
-                          ? 'border-skybrand-200/80 bg-white'
+                          ? 'border-slate-200 bg-white'
                           : 'border-slate-100 bg-slate-50/50'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1">
-                        <span className={`font-bold ${c.isToday ? 'text-[#0C4A6E]' : 'text-ink-soft'}`}>
+                        <span className={`font-bold ${c.isToday ? 'text-[#1E293B]' : 'text-ink-soft'}`}>
                           {c.day}
                         </span>
                         {c.plan && (
-                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-skybrand-100 text-skybrand-600">
+                          <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#1E293B] text-skybrand-300">
                             D{c.plan.day}
                           </span>
                         )}
                       </div>
                       {c.plan ? (
                         <div className="space-y-0.5 mt-1">
-                          <p className="text-[10px] font-semibold text-[#0C4A6E] truncate">
+                          <p className="text-[10px] font-semibold text-[#1E293B] truncate">
                             {c.plan.topics?.[0] || 'Practice'}
                           </p>
                           <p className="text-[10px] text-ink-subtle">
@@ -524,11 +524,11 @@ export default function RoadmapPage() {
 
       {/* Today's Questions Modal (zero horizontal clipping!) */}
       {showTodayModal && todayPlan && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-skybrand-900/35 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col border border-skybrand-200/80 shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 bg-skybrand-500 text-white flex items-start justify-between gap-3 border-b-4 border-skybrand-400">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/45 backdrop-blur-md backdrop-blur-sm">
+          <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col border border-slate-200 shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 bg-[#1E293B] text-white flex items-start justify-between gap-3 border-b-4 border-skybrand-400">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-skybrand-100">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-skybrand-300">
                   Day {todayPlan.day} • {fmtShortDate(todayPlan.date)}
                 </p>
                 <h3 className="text-lg font-bold mt-0.5">Today&rsquo;s Questions</h3>
@@ -550,11 +550,11 @@ export default function RoadmapPage() {
                       onClick={() => toggleProblem(p)}
                       className="flex items-start gap-3 text-left flex-1 min-w-0"
                     >
-                      <span className={`mt-0.5 w-5 h-5 rounded-full border shrink-0 flex items-center justify-center ${solved ? 'bg-skybrand-500 border-skybrand-500 text-white' : 'border-skybrand-300/80'}`}>
+                      <span className={`mt-0.5 w-5 h-5 rounded-full border shrink-0 flex items-center justify-center ${solved ? 'bg-skybrand-500 border-skybrand-500 text-white' : 'border-slate-300'}`}>
                         {solved && <Check className="w-3 h-3 stroke-[3]" />}
                       </span>
                       <div className="min-w-0">
-                        <p className={`text-sm font-semibold ${solved ? 'line-through text-ink-subtle' : 'text-[#0C4A6E]'}`}>
+                        <p className={`text-sm font-semibold ${solved ? 'line-through text-ink-subtle' : 'text-[#1E293B]'}`}>
                           {p.title}
                         </p>
                         <p className="text-[11px] text-ink-muted">
@@ -567,7 +567,7 @@ export default function RoadmapPage() {
                         href={p.practice_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="shrink-0 inline-flex items-center gap-1 rounded-full border border-skybrand-300 px-3 py-1 text-[11px] font-semibold text-[#0C4A6E] hover:bg-skybrand-600 hover:text-white"
+                        className="shrink-0 inline-flex items-center gap-1 rounded-full border border-skybrand-300 px-3 py-1 text-[11px] font-semibold text-[#1E293B] hover:bg-[#1E293B] hover:text-white"
                       >
                         {p.platform || 'Solve'} <ExternalLink className="w-3 h-3" />
                       </a>
@@ -582,9 +582,9 @@ export default function RoadmapPage() {
 
       {/* Backlog Modal */}
       {showBacklogModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-skybrand-900/35 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col border border-skybrand-200/80 shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 bg-skybrand-500 text-white flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/45 backdrop-blur-md backdrop-blur-sm">
+          <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col border border-slate-200 shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 bg-[#1E293B] text-white flex items-center justify-between">
               <h3 className="text-base font-bold">Backlog Questions ({backlog.length})</h3>
               <button type="button" onClick={() => setShowBacklogModal(false)} className="p-1.5 rounded hover:bg-white/10">
                 <X className="w-4 h-4" />
@@ -594,9 +594,9 @@ export default function RoadmapPage() {
               {backlog.map((p) => (
                 <div key={p.id} className="py-3 flex items-start justify-between gap-3">
                   <button type="button" onClick={() => toggleProblem(p)} className="flex items-start gap-3 text-left flex-1 min-w-0">
-                    <span className="mt-0.5 w-5 h-5 rounded-full border border-skybrand-300/80 shrink-0" />
+                    <span className="mt-0.5 w-5 h-5 rounded-full border border-slate-300 shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-sm font-semibold text-[#0C4A6E]">{p.title}</p>
+                      <p className="text-sm font-semibold text-[#1E293B]">{p.title}</p>
                       <p className="text-[11px] text-ink-muted">
                         Day {p.day_number_plan} ({p.due_date}) • {p.sheet_title} • {p.difficulty}
                       </p>
@@ -607,7 +607,7 @@ export default function RoadmapPage() {
                       href={p.practice_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="shrink-0 inline-flex items-center gap-1 rounded-full border border-skybrand-300 px-3 py-1 text-[11px] font-semibold text-[#0C4A6E] hover:bg-skybrand-600 hover:text-white"
+                      className="shrink-0 inline-flex items-center gap-1 rounded-full border border-skybrand-300 px-3 py-1 text-[11px] font-semibold text-[#1E293B] hover:bg-[#1E293B] hover:text-white"
                     >
                       Solve <ExternalLink className="w-3 h-3" />
                     </a>

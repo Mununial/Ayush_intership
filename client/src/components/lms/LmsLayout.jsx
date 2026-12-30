@@ -65,7 +65,7 @@ export default function LmsLayout() {
 
   const SidebarContent = ({ isMobile = false }) => (
     <div className="flex flex-col h-full">
-      <div className="h-[64px] px-4 border-b border-skybrand-200/80 flex items-center justify-between gap-2">
+      <div className="h-[64px] px-4 border-b border-slate-200 flex items-center justify-between gap-2">
         {(!collapsed || isMobile) && (
           <Link to="/" onClick={() => setDrawerOpen(false)}>
             <BrandLogo variant="light" compact />
@@ -84,7 +84,7 @@ export default function LmsLayout() {
           <button
             type="button"
             onClick={() => setCollapsed((c) => !c)}
-            className="p-1.5 rounded-lg text-slate-500 hover:bg-skybrand-50 hover:text-skybrand-700 mx-auto"
+            className="p-1.5 rounded-lg text-slate-500 hover:bg-skybrand-50 hover:text-[#1E293B] mx-auto"
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
@@ -105,7 +105,7 @@ export default function LmsLayout() {
             className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
               location.pathname.startsWith('/student/sheets')
                 ? 'bg-skybrand-100 text-skybrand-700'
-                : 'text-[#0C4A6E] hover:bg-skybrand-50'
+                : 'text-[#1E293B] hover:bg-skybrand-50'
             }`}
           >
             <span className="flex items-center gap-2.5 min-w-0">
@@ -127,7 +127,7 @@ export default function LmsLayout() {
                   className={({ isActive }) =>
                     `flex items-center gap-2 px-2.5 py-2 rounded-lg text-[13px] transition-colors ${
                       isActive
-                        ? 'bg-skybrand-500 text-white font-semibold'
+                        ? 'bg-[#1E293B] text-white font-semibold'
                         : 'text-ink-soft hover:bg-skybrand-50 hover:text-skybrand-700 font-medium'
                     }`
                   }
@@ -136,7 +136,7 @@ export default function LmsLayout() {
                     <>
                       <TechIcon
                         name={sh.label}
-                        className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-skybrand-100' : 'text-skybrand-600'}`}
+                        className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-skybrand-300' : 'text-skybrand-600'}`}
                       />
                       <span className="truncate">{sh.label}</span>
                     </>
@@ -168,7 +168,7 @@ export default function LmsLayout() {
                 className={({ isActive }) =>
                   `flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[13px] font-medium transition-colors ${
                     isActive
-                      ? 'bg-skybrand-500 text-white'
+                      ? 'bg-[#1E293B] text-white'
                       : 'text-ink-soft hover:bg-skybrand-50 hover:text-skybrand-700'
                   }`
                 }
@@ -176,13 +176,13 @@ export default function LmsLayout() {
                 {({ isActive }) => (
                   <>
                     <span className="flex items-center gap-2.5 min-w-0">
-                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-skybrand-100' : 'text-slate-400'}`} />
+                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-skybrand-300' : 'text-slate-400'}`} />
                       {(!collapsed || isMobile) && <span className="truncate">{item.label}</span>}
                     </span>
                     {(!collapsed || isMobile) && item.badge ? (
                       <span
                         className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
-                          isActive ? 'bg-skybrand-400 text-[#0C4A6E]' : 'bg-skybrand-100 text-skybrand-700'
+                          isActive ? 'bg-skybrand-400 text-[#1E293B]' : 'bg-skybrand-100 text-skybrand-700'
                         }`}
                       >
                         {item.badge}
@@ -206,10 +206,10 @@ export default function LmsLayout() {
         )}
       </nav>
 
-      <div className="p-2.5 border-t border-skybrand-200/80 space-y-1">
+      <div className="p-2.5 border-t border-slate-200 space-y-1">
         <Link
           to="/"
-          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-ink-muted hover:text-skybrand-700 hover:bg-slate-50"
+          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-ink-muted hover:text-[#1E293B] hover:bg-slate-50"
         >
           <ExternalLink className="w-4 h-4 shrink-0" />
           {(!collapsed || isMobile) && 'Public Website'}
@@ -217,7 +217,7 @@ export default function LmsLayout() {
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-ink-muted hover:text-skybrand-700 hover:bg-slate-100"
+          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-ink-muted hover:text-[#1E293B] hover:bg-slate-100"
         >
           <LogOut className="w-4 h-4 shrink-0" />
           {(!collapsed || isMobile) && 'Sign Out'}
@@ -227,10 +227,10 @@ export default function LmsLayout() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F4FAFF] flex">
+    <div className="min-h-screen bg-[#F8FAFC] flex">
       {/* Desktop Sidebar */}
       <aside
-        className={`hidden lg:block shrink-0 bg-white border-r border-skybrand-200/80 sticky top-0 h-screen transition-all duration-200 ${
+        className={`hidden lg:block shrink-0 bg-white border-r border-slate-200 sticky top-0 h-screen transition-all duration-200 ${
           collapsed ? 'w-[68px]' : 'w-60'
         }`}
       >
@@ -240,7 +240,7 @@ export default function LmsLayout() {
       {/* Mobile Drawer */}
       {drawerOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-skybrand-900/30" onClick={() => setDrawerOpen(false)} />
+          <div className="fixed inset-0 bg-[#182230]/40 backdrop-blur-sm" onClick={() => setDrawerOpen(false)} />
           <aside className="relative z-10 w-72 max-w-[85vw] bg-white h-full shadow-2xl">
             <SidebarContent isMobile />
           </aside>
@@ -249,7 +249,7 @@ export default function LmsLayout() {
 
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-[64px] bg-white border-b border-skybrand-200/80 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-30">
+        <header className="h-[64px] bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-30">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -282,7 +282,7 @@ export default function LmsLayout() {
           <div className="flex items-center gap-2.5 shrink-0">
             <Link
               to="/student/roadmap"
-              className="inline-flex items-center gap-1.5 rounded-full bg-skybrand-50 border border-skybrand-200 px-3 py-1.5 text-xs font-bold text-[#0C4A6E] hover:bg-skybrand-100 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-skybrand-50 border border-skybrand-200 px-3 py-1.5 text-xs font-bold text-[#1E293B] hover:bg-skybrand-100 transition-colors"
               title="Daily practice streak"
             >
               <Flame className="w-3.5 h-3.5 text-skybrand-500" />
@@ -290,7 +290,7 @@ export default function LmsLayout() {
             </Link>
             <Link
               to="/student/profile"
-              className="w-8 h-8 rounded-full bg-skybrand-100 text-skybrand-600 text-xs font-bold flex items-center justify-center shrink-0"
+              className="w-8 h-8 rounded-full bg-[#1E293B] text-skybrand-300 text-xs font-bold flex items-center justify-center shrink-0"
               title={user?.full_name}
             >
               {initials}

@@ -21,7 +21,7 @@ export default function AboutSection({ company, trainers = [], infrastructure = 
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-skybrand-600">
               About Ayush Technologies
             </p>
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#0C4A6E] leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#1E293B] leading-tight">
               A Software Company Built for Practical Engineering Education
             </h2>
             <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
@@ -31,7 +31,7 @@ export default function AboutSection({ company, trainers = [], infrastructure = 
 
             <div className="grid sm:grid-cols-2 gap-4 pt-2">
               <div className="rounded-xl bg-skybrand-50/80 border border-skybrand-100 p-4">
-                <div className="flex items-center gap-2 text-[#0C4A6E] font-semibold text-sm mb-1.5">
+                <div className="flex items-center gap-2 text-[#1E293B] font-semibold text-sm mb-1.5">
                   <Target className="w-4 h-4 text-skybrand-600" />
                   Our Mission
                 </div>
@@ -40,8 +40,8 @@ export default function AboutSection({ company, trainers = [], infrastructure = 
                     'Deliver practical, industry-aligned software education and structured internship mentorship where every learner builds strong technical fundamentals.'}
                 </p>
               </div>
-              <div className="rounded-xl bg-slate-50 border border-skybrand-200/80 p-4">
-                <div className="flex items-center gap-2 text-[#0C4A6E] font-semibold text-sm mb-1.5">
+              <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
+                <div className="flex items-center gap-2 text-[#1E293B] font-semibold text-sm mb-1.5">
                   <Compass className="w-4 h-4 text-skybrand-600" />
                   Our Vision
                 </div>
@@ -60,15 +60,15 @@ export default function AboutSection({ company, trainers = [], infrastructure = 
             viewport={viewportOnce}
             className="lg:col-span-6 relative"
           >
-            <div className="rounded-2xl overflow-hidden border border-skybrand-200/80 shadow-card">
+            <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-card">
               <img
                 src="/images/coding-desk.jpg"
                 alt="Structured coding environment at Ayush Technologies"
                 className="w-full h-[340px] sm:h-[400px] object-cover"
               />
             </div>
-            <div className="hidden sm:flex items-center gap-3.5 absolute -bottom-5 -left-5 bg-skybrand-500 text-white px-5 py-3.5 rounded-xl shadow-xl border-b-2 border-skybrand-400">
-              <span className="text-2xl font-extrabold text-skybrand-100">Est. 2022</span>
+            <div className="hidden sm:flex items-center gap-3.5 absolute -bottom-5 -left-5 bg-[#1E293B] text-white px-5 py-3.5 rounded-xl shadow-xl border-b-2 border-skybrand-400">
+              <span className="text-2xl font-extrabold text-skybrand-300">Est. 2022</span>
               <span className="text-xs text-slate-300 leading-tight">
                 Baramunda, Bhubaneswar
                 <br />
@@ -91,7 +91,7 @@ export default function AboutSection({ company, trainers = [], infrastructure = 
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-skybrand-600">
                 Leadership &amp; Trainers
               </p>
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#0C4A6E] mt-1">
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#1E293B] mt-1">
                 Learn Directly From Practicing Technologists
               </h3>
             </div>
@@ -121,12 +121,12 @@ export default function AboutSection({ company, trainers = [], infrastructure = 
                 <motion.div
                   key={t.name}
                   variants={fadeUp}
-                  className="group rounded-xl border border-skybrand-200/80 bg-white p-5 hover:border-skybrand-400 hover:shadow-card-hover transition-all duration-300"
+                  className="group rounded-xl border border-slate-200 bg-white p-5 hover:border-skybrand-400 hover:shadow-card-hover transition-all duration-300"
                 >
-                  <div className="w-11 h-11 rounded-full bg-skybrand-100 text-skybrand-600 flex items-center justify-center font-bold text-sm mb-4 group-hover:bg-skybrand-500 group-hover:text-white transition-colors">
+                  <div className="w-11 h-11 rounded-full bg-[#1E293B] text-skybrand-300 flex items-center justify-center font-bold text-sm mb-4 group-hover:bg-skybrand-500 group-hover:text-white transition-colors">
                     {initials}
                   </div>
-                  <h4 className="font-bold text-sm text-[#0C4A6E]">{t.name}</h4>
+                  <h4 className="font-bold text-sm text-[#1E293B]">{t.name}</h4>
                   <p className="text-xs font-medium text-skybrand-600 mt-0.5">{t.role}</p>
                   <p className="text-[11px] font-semibold text-ink-subtle mt-2">{t.experience}</p>
                   <p className="text-xs text-ink-muted mt-2 leading-relaxed">{t.focus}</p>
@@ -142,7 +142,7 @@ export default function AboutSection({ company, trainers = [], infrastructure = 
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-skybrand-600">
               Infrastructure
             </p>
-            <h3 className="text-2xl sm:text-3xl font-bold text-[#0C4A6E] mt-1">
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#1E293B] mt-1">
               Environment Built for Focused Technical Practice
             </h3>
           </div>
@@ -152,12 +152,12 @@ export default function AboutSection({ company, trainers = [], infrastructure = 
               return (
                 <div
                   key={item.title}
-                  className="bg-white rounded-xl p-5 border border-skybrand-200/80/80 hover:border-skybrand-400 transition-colors"
+                  className="bg-white rounded-xl p-5 border border-slate-200/80 hover:border-skybrand-400 transition-colors"
                 >
                   <div className="w-10 h-10 rounded-lg bg-skybrand-100 text-skybrand-600 flex items-center justify-center mb-4">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h4 className="font-semibold text-sm text-[#0C4A6E] mb-1.5">{item.title}</h4>
+                  <h4 className="font-semibold text-sm text-[#1E293B] mb-1.5">{item.title}</h4>
                   <p className="text-xs text-ink-muted leading-relaxed">{item.description}</p>
                 </div>
               );

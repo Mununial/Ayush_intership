@@ -36,14 +36,14 @@ function formatTimer(seconds = 0) {
 function DifficultyPill({ level }) {
   if (level === 'Hard') {
     return (
-      <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-skybrand-500 text-white whitespace-nowrap">
+      <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#1E293B] text-white whitespace-nowrap">
         Hard
       </span>
     );
   }
   if (level === 'Medium') {
     return (
-      <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-skybrand-50 text-[#0C4A6E] border border-skybrand-300 whitespace-nowrap">
+      <span className="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-skybrand-50 text-[#1E293B] border border-skybrand-300 whitespace-nowrap">
         Medium
       </span>
     );
@@ -77,7 +77,7 @@ function DonutRing({ percent, solved, total }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-xl font-extrabold text-[#0C4A6E] leading-none">{percent}%</span>
+        <span className="text-xl font-extrabold text-[#1E293B] leading-none">{percent}%</span>
         <span className="text-[11px] font-medium text-ink-subtle mt-1">
           {solved}/{total}
         </span>
@@ -113,11 +113,11 @@ function StreakDetailsModal({ details, activeDates = [], onClose }) {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-skybrand-900/35 backdrop-blur-sm">
-      <div className="bg-white rounded-2xl w-full max-w-md border border-skybrand-200/80 shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/45 backdrop-blur-md backdrop-blur-sm">
+      <div className="bg-white rounded-2xl w-full max-w-md border border-slate-200 shadow-2xl overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
           <div>
-            <h3 className="text-base font-bold text-[#0C4A6E]">Solving Streak Details</h3>
+            <h3 className="text-base font-bold text-[#1E293B]">Solving Streak Details</h3>
             <p className="text-xs text-ink-muted">Counts days with at least 1 solved problem or lesson</p>
           </div>
           <button type="button" onClick={onClose} className="p-1.5 rounded-lg hover:bg-slate-100" aria-label="Close">
@@ -136,17 +136,17 @@ function StreakDetailsModal({ details, activeDates = [], onClose }) {
             ))}
           </div>
 
-          <div className="rounded-xl bg-skybrand-500 text-white p-3.5 flex items-center justify-between">
+          <div className="rounded-xl bg-[#1E293B] text-white p-3.5 flex items-center justify-between">
             <div>
-              <p className="text-[11px] text-skybrand-100 font-semibold">Total Active Solving Days</p>
+              <p className="text-[11px] text-skybrand-300 font-semibold">Total Active Solving Days</p>
               <p className="text-2xl font-extrabold">{details?.totalActive || 0} days</p>
             </div>
-            <Trophy className="w-7 h-7 text-skybrand-100" />
+            <Trophy className="w-7 h-7 text-skybrand-300" />
           </div>
 
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#0C4A6E]">{label}</span>
+              <span className="text-xs font-bold text-[#1E293B]">{label}</span>
               <div className="flex items-center gap-1">
                 <button type="button" onClick={() => setCursor(new Date(year, month - 1, 1))} className="p-1 rounded hover:bg-slate-100">
                   <ChevronLeft className="w-4 h-4" />
@@ -166,9 +166,9 @@ function StreakDetailsModal({ details, activeDates = [], onClose }) {
                     key={c.key}
                     className={`h-7 rounded-md text-[11px] flex items-center justify-center font-medium ${
                       c.active
-                        ? 'bg-skybrand-400 text-[#0C4A6E] font-bold'
+                        ? 'bg-skybrand-400 text-[#1E293B] font-bold'
                         : c.isToday
-                        ? 'border-2 border-skybrand-500 text-[#0C4A6E] font-bold'
+                        ? 'border-2 border-[#1E293B] text-[#1E293B] font-bold'
                         : 'text-ink-muted'
                     }`}
                   >
@@ -214,7 +214,7 @@ function StreakCalendar({ activeDates = [], streak = 0, onViewDetails }) {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-skybrand-200/80 p-4 space-y-3">
+    <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
       <div className="space-y-2.5">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-full bg-skybrand-100 text-skybrand-600 flex items-center justify-center shrink-0">
@@ -222,7 +222,7 @@ function StreakCalendar({ activeDates = [], streak = 0, onViewDetails }) {
           </div>
           <div className="flex items-center justify-between gap-2 flex-1 min-w-0">
             <div className="flex items-baseline gap-1.5 whitespace-nowrap">
-              <p className="text-base font-extrabold text-[#0C4A6E] leading-none">
+              <p className="text-base font-extrabold text-[#1E293B] leading-none">
                 {streak} day{streak === 1 ? '' : 's'}
               </p>
               <p className="text-xs font-medium text-ink-subtle">solving streak</p>
@@ -247,7 +247,7 @@ function StreakCalendar({ activeDates = [], streak = 0, onViewDetails }) {
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <span className="text-xs font-semibold text-[#0C4A6E]">{label}</span>
+          <span className="text-xs font-semibold text-[#1E293B]">{label}</span>
           <button
             type="button"
             onClick={() => setCursor(new Date(year, month + 1, 1))}
@@ -272,9 +272,9 @@ function StreakCalendar({ activeDates = [], streak = 0, onViewDetails }) {
               title={c.active ? `${c.key} — Active!` : c.key}
               className={`h-7 rounded-md text-[11px] flex items-center justify-center font-medium transition-colors ${
                 c.active
-                  ? 'bg-skybrand-400 text-[#0C4A6E] font-bold'
+                  ? 'bg-skybrand-400 text-[#1E293B] font-bold'
                   : c.isToday
-                  ? 'border border-skybrand-500 text-[#0C4A6E] font-bold'
+                  ? 'border border-[#1E293B] text-[#1E293B] font-bold'
                   : 'text-ink-muted hover:bg-slate-50'
               }`}
             >
@@ -476,7 +476,7 @@ export default function PracticeSheetPage() {
       <div className="xl:col-span-9 min-w-0 space-y-5">
         {/* Clean Editorial Sheet Hero Banner (Sky + White + Black, subtle node-grid motif) */}
         <div
-          className="relative rounded-2xl bg-white border border-skybrand-200/80 p-6 sm:p-7 overflow-hidden"
+          className="relative rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 overflow-hidden"
           style={{
             backgroundImage:
               'linear-gradient(to right, rgba(56,189,248,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(56,189,248,0.06) 1px, transparent 1px)',
@@ -488,7 +488,7 @@ export default function PracticeSheetPage() {
               <TechIcon name={sheet.title} className="w-3.5 h-3.5" />
               {sheet.accent_label}
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0C4A6E] leading-tight">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#1E293B] leading-tight">
               <span className="text-skybrand-500">{sheet.title}</span> — {sheet.subtitle}
             </h1>
             <p className="text-sm text-ink-muted max-w-2xl leading-relaxed">{sheet.description}</p>
@@ -508,21 +508,21 @@ export default function PracticeSheetPage() {
                   onClick={openLeaderboard}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                     showLeaderboard
-                      ? 'bg-skybrand-500 text-white border-skybrand-500'
-                      : 'border-skybrand-300/80 bg-white text-[#0C4A6E] hover:border-skybrand-500 hover:text-skybrand-700'
+                      ? 'bg-[#1E293B] text-white border-[#1E293B]'
+                      : 'border-slate-300 bg-white text-[#1E293B] hover:border-skybrand-500 hover:text-skybrand-700'
                   }`}
                 >
                   <Users className="w-3.5 h-3.5" /> Study Group
                 </button>
                 <Link
                   to="/student/saved"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-skybrand-300/80 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0C4A6E] hover:border-skybrand-500 hover:text-skybrand-700 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1E293B] hover:border-skybrand-500 hover:text-skybrand-700 transition-colors"
                 >
                   <Bookmark className="w-3.5 h-3.5" /> Saved Questions
                 </Link>
                 <Link
                   to="/student/notes"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-skybrand-300/80 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0C4A6E] hover:border-skybrand-500 hover:text-skybrand-700 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1E293B] hover:border-skybrand-500 hover:text-skybrand-700 transition-colors"
                 >
                   <FileText className="w-3.5 h-3.5" /> Downloadable Notes
                 </Link>
@@ -537,14 +537,14 @@ export default function PracticeSheetPage() {
           className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl bg-skybrand-50/70 border border-skybrand-200 px-6 py-4 hover:border-skybrand-400 hover:bg-skybrand-50 transition-all"
         >
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-[#0C4A6E]">
+            <h2 className="text-base sm:text-lg font-bold text-[#1E293B]">
               Your Personalized <span className="text-skybrand-600">Day-Wise Roadmap</span>
             </h2>
             <p className="text-xs text-ink-muted mt-0.5">
               Turn your DSA, Full Stack, Python, DBMS &amp; Java goals into a structured daily target plan.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0C4A6E] group-hover:text-skybrand-700 shrink-0">
+          <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1E293B] group-hover:text-skybrand-700 shrink-0">
             {hasRoadmap ? 'View My Roadmap' : 'Build My Roadmap'} <ArrowRight className="w-4 h-4" />
           </span>
         </Link>
@@ -552,9 +552,9 @@ export default function PracticeSheetPage() {
         {/* Inline Batch Leaderboard / Study Group Panel */}
         {showLeaderboard && (
           <div className="bg-white rounded-2xl border border-skybrand-300 overflow-hidden shadow-sm">
-            <div className="px-5 py-3.5 bg-skybrand-500 text-white flex items-center justify-between gap-2">
+            <div className="px-5 py-3.5 bg-[#1E293B] text-white flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Trophy className="w-4 h-4 text-skybrand-100" />
+                <Trophy className="w-4 h-4 text-skybrand-300" />
                 <h2 className="text-sm font-bold">Ayush Batch Leaderboard — {sheet.title}</h2>
               </div>
               <button
@@ -568,7 +568,7 @@ export default function PracticeSheetPage() {
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs min-w-[560px]">
-                <thead className="bg-skybrand-50 text-[11px] uppercase tracking-wider text-ink-subtle border-b border-skybrand-200/80">
+                <thead className="bg-skybrand-50 text-[11px] uppercase tracking-wider text-ink-subtle border-b border-slate-200">
                   <tr>
                     <th className="px-4 py-2.5 text-center w-14">Rank</th>
                     <th className="px-4 py-2.5">Learner</th>
@@ -581,13 +581,13 @@ export default function PracticeSheetPage() {
                 <tbody className="divide-y divide-slate-100">
                   {leaderboard.map((row) => (
                     <tr key={row.student_id} className={row.is_me ? 'bg-skybrand-50/70' : 'hover:bg-slate-50'}>
-                      <td className="px-4 py-3 text-center font-extrabold text-[#0C4A6E]">#{row.rank}</td>
+                      <td className="px-4 py-3 text-center font-extrabold text-[#1E293B]">#{row.rank}</td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2.5">
-                          <span className="w-7 h-7 rounded-full bg-skybrand-100 text-skybrand-600 text-[11px] font-bold flex items-center justify-center shrink-0">
+                          <span className="w-7 h-7 rounded-full bg-[#1E293B] text-skybrand-300 text-[11px] font-bold flex items-center justify-center shrink-0">
                             {row.initials}
                           </span>
-                          <span className="font-semibold text-[#0C4A6E]">{row.display_name}</span>
+                          <span className="font-semibold text-[#1E293B]">{row.display_name}</span>
                         </div>
                       </td>
                       <td className="px-4 py-3">
@@ -595,7 +595,7 @@ export default function PracticeSheetPage() {
                           <div className="w-24 h-2 rounded-full bg-slate-100 overflow-hidden">
                             <div className="h-full rounded-full bg-skybrand-500" style={{ width: `${row.percent}%` }} />
                           </div>
-                          <span className="font-semibold text-[#0C4A6E] tabular-nums">
+                          <span className="font-semibold text-[#1E293B] tabular-nums">
                             {row.solved}/{row.total} ({row.percent}%)
                           </span>
                         </div>
@@ -617,7 +617,7 @@ export default function PracticeSheetPage() {
         )}
 
         {/* Filter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-white rounded-xl border border-skybrand-200/80 p-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-white rounded-xl border border-slate-200 p-3">
           <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
             <div className="relative flex-1 min-w-[180px] max-w-xs">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -627,7 +627,7 @@ export default function PracticeSheetPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search problem or topic..."
-                className="w-full rounded-lg border border-skybrand-200/80 pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-skybrand-400"
+                className="w-full rounded-lg border border-slate-200 pl-8 pr-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-skybrand-400"
               />
             </div>
 
@@ -635,7 +635,7 @@ export default function PracticeSheetPage() {
               aria-label="Filter difficulty"
               value={difficulty}
               onChange={(e) => setDifficulty(e.target.value)}
-              className="rounded-lg border border-skybrand-200/80 bg-white px-3 py-1.5 text-xs font-medium text-[#0C4A6E]"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#1E293B]"
             >
               <option value="All">All Levels</option>
               <option value="Easy">Easy</option>
@@ -647,7 +647,7 @@ export default function PracticeSheetPage() {
               aria-label="Filter topic"
               value={topicFilter}
               onChange={(e) => setTopicFilter(e.target.value)}
-              className="rounded-lg border border-skybrand-200/80 bg-white px-3 py-1.5 text-xs font-medium text-[#0C4A6E] max-w-[190px]"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#1E293B] max-w-[190px]"
             >
               <option value="All">All Topics</option>
               {topics.map((t) => (
@@ -661,7 +661,7 @@ export default function PracticeSheetPage() {
               aria-label="Filter status"
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="rounded-lg border border-skybrand-200/80 bg-white px-3 py-1.5 text-xs font-medium text-[#0C4A6E]"
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-[#1E293B]"
             >
               <option value="All">All Status</option>
               <option value="Solved">Solved</option>
@@ -671,18 +671,18 @@ export default function PracticeSheetPage() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
-            <div className="inline-flex rounded-lg border border-skybrand-200/80 p-0.5 bg-slate-50 text-[11px]" title="Adaptive target timer">
+            <div className="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 text-[11px]" title="Adaptive target timer">
               <button
                 type="button"
                 onClick={() => setPaceMode('beginner')}
-                className={`px-2 py-1 rounded-md font-semibold transition-colors ${paceMode === 'beginner' ? 'bg-skybrand-500 text-white' : 'text-ink-muted hover:text-skybrand-700'}`}
+                className={`px-2 py-1 rounded-md font-semibold transition-colors ${paceMode === 'beginner' ? 'bg-[#1E293B] text-white' : 'text-ink-muted hover:text-[#1E293B]'}`}
               >
                 Beginner
               </button>
               <button
                 type="button"
                 onClick={() => setPaceMode('fast')}
-                className={`px-2 py-1 rounded-md font-semibold transition-colors ${paceMode === 'fast' ? 'bg-skybrand-500 text-white' : 'text-ink-muted hover:text-skybrand-700'}`}
+                className={`px-2 py-1 rounded-md font-semibold transition-colors ${paceMode === 'fast' ? 'bg-[#1E293B] text-white' : 'text-ink-muted hover:text-[#1E293B]'}`}
               >
                 Fast Track
               </button>
@@ -692,7 +692,7 @@ export default function PracticeSheetPage() {
               type="button"
               onClick={pickRandom}
               title="Pick a random problem"
-              className="p-2 rounded-lg border border-skybrand-200/80 text-[#0C4A6E] hover:border-skybrand-400 hover:bg-skybrand-50 transition-colors"
+              className="p-2 rounded-lg border border-slate-200 text-[#1E293B] hover:border-skybrand-400 hover:bg-skybrand-50 transition-colors"
               aria-label="Random problem"
             >
               <Shuffle className="w-3.5 h-3.5" />
@@ -701,7 +701,7 @@ export default function PracticeSheetPage() {
         </div>
 
         {search.trim() && (
-          <div className="px-4 py-2 rounded-lg bg-skybrand-50 border border-skybrand-200 text-xs font-medium text-[#0C4A6E] flex items-center justify-between">
+          <div className="px-4 py-2 rounded-lg bg-skybrand-50 border border-skybrand-200 text-xs font-medium text-[#1E293B] flex items-center justify-between">
             <span>
               Showing <strong>{filtered.length}</strong> match{filtered.length === 1 ? '' : 'es'} for &ldquo;{search.trim()}&rdquo;
             </span>
@@ -714,7 +714,7 @@ export default function PracticeSheetPage() {
         {/* Multi-open Topic Accordions */}
         <div className="space-y-3">
           {grouped.length === 0 ? (
-            <div className="bg-white rounded-2xl border border-skybrand-200/80 p-10 text-center text-sm text-ink-muted">
+            <div className="bg-white rounded-2xl border border-slate-200 p-10 text-center text-sm text-ink-muted">
               No problems match your active filters.
             </div>
           ) : (
@@ -723,19 +723,19 @@ export default function PracticeSheetPage() {
               const fullTopicList = allByTopic.get(topic) || items;
               const solvedCount = fullTopicList.filter((p) => p.progress?.is_solved).length;
               return (
-                <div key={topic} className="bg-white rounded-2xl border border-skybrand-200/80 overflow-hidden">
+                <div key={topic} className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
                   <button
                     type="button"
                     onClick={() => setOpenTopics((p) => ({ ...p, [topic]: !p[topic] }))}
                     className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-skybrand-50/40 transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="w-6 h-6 rounded-full border border-skybrand-300/80 flex items-center justify-center shrink-0">
+                      <span className="w-6 h-6 rounded-full border border-slate-300 flex items-center justify-center shrink-0">
                         <ChevronDown
-                          className={`w-3.5 h-3.5 text-[#0C4A6E] transition-transform ${isOpen ? 'rotate-180' : ''}`}
+                          className={`w-3.5 h-3.5 text-[#1E293B] transition-transform ${isOpen ? 'rotate-180' : ''}`}
                         />
                       </span>
-                      <span className="font-bold text-sm text-[#0C4A6E] truncate">{topic}</span>
+                      <span className="font-bold text-sm text-[#1E293B] truncate">{topic}</span>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
                       {items.length !== fullTopicList.length && (
@@ -743,7 +743,7 @@ export default function PracticeSheetPage() {
                           · {items.length} match{items.length === 1 ? '' : 'es'}
                         </span>
                       )}
-                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-skybrand-50 border border-skybrand-200 text-[#0C4A6E]">
+                      <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-skybrand-50 border border-skybrand-200 text-[#1E293B]">
                         {solvedCount}/{fullTopicList.length}
                       </span>
                     </div>
@@ -780,7 +780,7 @@ export default function PracticeSheetPage() {
                                     className={`w-5 h-5 rounded-full border mx-auto flex items-center justify-center transition-colors ${
                                       solved
                                         ? 'bg-skybrand-500 border-skybrand-500 text-white'
-                                        : 'border-skybrand-300/80 bg-white hover:border-skybrand-500'
+                                        : 'border-slate-300 bg-white hover:border-skybrand-500'
                                     }`}
                                   >
                                     {solved && <Check className="w-3 h-3 stroke-[3]" />}
@@ -793,7 +793,7 @@ export default function PracticeSheetPage() {
                                       type="button"
                                       onClick={() => setArticleProblem(p)}
                                       className={`font-semibold text-[13px] text-left hover:text-skybrand-600 transition-colors ${
-                                        solved ? 'line-through text-ink-subtle' : 'text-[#0C4A6E]'
+                                        solved ? 'line-through text-ink-subtle' : 'text-[#1E293B]'
                                       }`}
                                     >
                                       {p.title}
@@ -821,7 +821,7 @@ export default function PracticeSheetPage() {
                                       href={p.practice_url}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-skybrand-300 bg-white text-[11px] font-semibold text-[#0C4A6E] hover:bg-skybrand-600 hover:text-white hover:border-skybrand-500 transition-colors whitespace-nowrap"
+                                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-skybrand-300 bg-white text-[11px] font-semibold text-[#1E293B] hover:bg-[#1E293B] hover:text-white hover:border-[#1E293B] transition-colors whitespace-nowrap"
                                     >
                                       {p.platform || 'Solve'} <ExternalLink className="w-3 h-3" />
                                     </a>
@@ -834,7 +834,7 @@ export default function PracticeSheetPage() {
                                   <button
                                     type="button"
                                     onClick={() => setArticleProblem(p)}
-                                    className="w-8 h-8 mx-auto rounded-full border border-skybrand-200/80 flex items-center justify-center text-ink-soft hover:border-skybrand-500 hover:text-skybrand-600"
+                                    className="w-8 h-8 mx-auto rounded-full border border-slate-200 flex items-center justify-center text-ink-soft hover:border-skybrand-500 hover:text-skybrand-600"
                                     title="View approach & complexity"
                                     aria-label={`View guide for ${p.title}`}
                                   >
@@ -844,7 +844,7 @@ export default function PracticeSheetPage() {
 
                                 <td className="px-3 py-3 text-center">
                                   <div className="flex flex-col items-center gap-1">
-                                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#0C4A6E]">
+                                    <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-[#1E293B]">
                                       {formatTimer(timers[p.id] || 0)}
                                     </span>
                                     <span className="inline-flex items-center gap-0.5 text-[10px] text-ink-subtle">
@@ -858,7 +858,7 @@ export default function PracticeSheetPage() {
                                         className={`w-6 h-6 rounded-full border flex items-center justify-center ${
                                           isRunning
                                             ? 'bg-skybrand-500 border-skybrand-500 text-white'
-                                            : 'border-skybrand-300/80 hover:border-skybrand-500'
+                                            : 'border-slate-300 hover:border-skybrand-500'
                                         }`}
                                         title={isRunning ? 'Pause & save time' : 'Start timer'}
                                       >
@@ -867,7 +867,7 @@ export default function PracticeSheetPage() {
                                       <button
                                         type="button"
                                         onClick={() => resetTimer(p)}
-                                        className="w-6 h-6 rounded-full border border-skybrand-200/80 flex items-center justify-center hover:border-skybrand-500"
+                                        className="w-6 h-6 rounded-full border border-slate-200 flex items-center justify-center hover:border-[#1E293B]"
                                         title="Reset timer"
                                       >
                                         <RotateCcw className="w-2.5 h-2.5" />
@@ -886,7 +886,7 @@ export default function PracticeSheetPage() {
                                     className={`w-8 h-8 mx-auto rounded-full border flex items-center justify-center transition-colors ${
                                       hasNotes
                                         ? 'bg-skybrand-100 border-skybrand-400 text-skybrand-700'
-                                        : 'border-skybrand-200/80 text-slate-400 hover:border-skybrand-500 hover:text-skybrand-600'
+                                        : 'border-slate-200 text-slate-400 hover:border-skybrand-500 hover:text-skybrand-600'
                                     }`}
                                     title="Personal notes"
                                     aria-label={`Notes for ${p.title}`}
@@ -923,13 +923,13 @@ export default function PracticeSheetPage() {
 
       {/* Right Sticky Progress Rail — Donut Ring, Easy/Medium/Hard, POTD, Streak Calendar */}
       <aside className="xl:col-span-3 space-y-4 xl:sticky xl:top-[84px]">
-        <div className="bg-white rounded-2xl border border-skybrand-200/80 p-5 space-y-5">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 space-y-5">
           <div className="flex items-start gap-3">
             <div className="w-8 h-8 rounded-lg bg-skybrand-100 text-skybrand-600 flex items-center justify-center shrink-0">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="text-sm font-bold text-[#0C4A6E]">
+              <h3 className="text-sm font-bold text-[#1E293B]">
                 {stats.solved === 0 ? "Let's get started!" : 'Keep going!'}
               </h3>
               <p className="text-[11px] text-ink-muted">
@@ -941,7 +941,7 @@ export default function PracticeSheetPage() {
           <div className="flex items-center gap-4">
             <DonutRing percent={stats.percent} solved={stats.solved} total={stats.total} />
             <div>
-              <p className="text-sm font-bold text-[#0C4A6E]">Total progress</p>
+              <p className="text-sm font-bold text-[#1E293B]">Total progress</p>
               <p className="text-xs text-ink-muted mt-0.5">{stats.solved} solved so far</p>
             </div>
           </div>
@@ -950,13 +950,13 @@ export default function PracticeSheetPage() {
             {[
               { label: 'Easy', color: 'bg-skybrand-400', data: stats.Easy },
               { label: 'Medium', color: 'bg-skybrand-600', data: stats.Medium },
-              { label: 'Hard', color: 'bg-skybrand-600', data: stats.Hard },
+              { label: 'Hard', color: 'bg-[#1E293B]', data: stats.Hard },
             ].map((row) => {
               const pct = row.data.total ? Math.round((row.data.solved / row.data.total) * 100) : 0;
               return (
                 <div key={row.label} className="space-y-1">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-[#0C4A6E]">{row.label}</span>
+                    <span className="font-semibold text-[#1E293B]">{row.label}</span>
                     <span className="text-ink-subtle font-medium">
                       {row.data.solved}/{row.data.total} ({pct}%)
                     </span>
@@ -972,8 +972,8 @@ export default function PracticeSheetPage() {
 
         {/* Problem of the Day */}
         {potd && (
-          <div className="bg-white rounded-2xl border border-skybrand-200/80 p-4 space-y-2.5">
-            <p className="text-xs font-bold text-[#0C4A6E]">Problem of the Day</p>
+          <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
+            <p className="text-xs font-bold text-[#1E293B]">Problem of the Day</p>
             <div className="flex items-start justify-between gap-2">
               <p className="text-xs font-semibold text-ink-soft leading-snug">{potd.title}</p>
               <DifficultyPill level={potd.difficulty} />
@@ -1008,11 +1008,11 @@ export default function PracticeSheetPage() {
 
       {/* Approach Guide Modal */}
       {articleProblem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-skybrand-900/35 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl w-full max-w-lg border border-skybrand-200/80 shadow-2xl overflow-hidden">
-            <div className="bg-skybrand-500 text-white px-5 py-4 flex items-start justify-between gap-3 border-b-4 border-skybrand-400">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/45 backdrop-blur-md backdrop-blur-sm">
+          <div className="bg-white rounded-2xl w-full max-w-lg border border-slate-200 shadow-2xl overflow-hidden">
+            <div className="bg-[#1E293B] text-white px-5 py-4 flex items-start justify-between gap-3 border-b-4 border-skybrand-400">
               <div>
-                <p className="text-[11px] uppercase tracking-wider text-skybrand-100 font-semibold">
+                <p className="text-[11px] uppercase tracking-wider text-skybrand-300 font-semibold">
                   {articleProblem.topic}
                 </p>
                 <h3 className="text-lg font-bold mt-0.5">{articleProblem.title}</h3>
@@ -1047,7 +1047,7 @@ export default function PracticeSheetPage() {
                     href={articleProblem.practice_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-skybrand-500 text-white text-xs font-semibold hover:bg-skybrand-600"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1E293B] text-white text-xs font-semibold hover:bg-skybrand-600"
                   >
                     Open on {articleProblem.platform} <ExternalLink className="w-3.5 h-3.5" />
                   </a>
@@ -1060,10 +1060,10 @@ export default function PracticeSheetPage() {
 
       {/* Personal Notes Modal */}
       {notesProblem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-skybrand-900/35 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl w-full max-w-lg border border-skybrand-200/80 shadow-2xl p-5 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/45 backdrop-blur-md backdrop-blur-sm">
+          <div className="bg-white rounded-2xl w-full max-w-lg border border-slate-200 shadow-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-[#0C4A6E]">Notes: {notesProblem.title}</h3>
+              <h3 className="text-base font-bold text-[#1E293B]">Notes: {notesProblem.title}</h3>
               <button type="button" onClick={() => setNotesProblem(null)} className="p-1.5 rounded hover:bg-slate-100">
                 <X className="w-4 h-4" />
               </button>
@@ -1073,13 +1073,13 @@ export default function PracticeSheetPage() {
               value={notesDraft}
               onChange={(e) => setNotesDraft(e.target.value)}
               placeholder="Write your approach, time/space complexity, or edge cases to revise..."
-              className="w-full rounded-xl border border-skybrand-300/80 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
+              className="w-full rounded-xl border border-slate-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
             />
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setNotesProblem(null)} className="px-4 py-2 rounded-lg border text-xs font-medium">
                 Cancel
               </button>
-              <button type="button" onClick={saveNotes} className="px-5 py-2 rounded-lg bg-skybrand-500 text-white text-xs font-semibold hover:bg-skybrand-600">
+              <button type="button" onClick={saveNotes} className="px-5 py-2 rounded-lg bg-[#1E293B] text-white text-xs font-semibold hover:bg-skybrand-600">
                 Save Notes
               </button>
             </div>

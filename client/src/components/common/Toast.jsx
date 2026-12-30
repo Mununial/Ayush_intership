@@ -37,12 +37,12 @@ export function ToastProvider({ children }) {
               transition={{ duration: 0.22 }}
               className={`pointer-events-auto flex items-start gap-3 rounded-xl px-4 py-3 text-sm shadow-lg border ${
                 toast.type === 'error'
-                  ? 'bg-skybrand-500 text-white border-white/20'
-                  : 'bg-white text-[#0C4A6E] border-skybrand-300'
+                  ? 'bg-[#1E293B] text-white border-white/20'
+                  : 'bg-white text-[#1E293B] border-skybrand-300'
               }`}
             >
               {toast.type === 'error' ? (
-                <AlertCircle className="w-4 h-4 text-skybrand-100 shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-skybrand-300 shrink-0 mt-0.5" />
               ) : (
                 <CheckCircle2 className="w-4 h-4 text-skybrand-500 shrink-0 mt-0.5" />
               )}

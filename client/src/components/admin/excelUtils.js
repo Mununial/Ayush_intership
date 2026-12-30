@@ -91,19 +91,19 @@ export function getWhatsAppUrl(phone, text = '') {
   return `https://wa.me/${full}${query}`;
 }
 
-// Strict White + Light Sky Blue badge/select styles
+// Strict Light Sky Blue + White + Black badge/select styles
 export function getStatusClass(status) {
   const s = String(status || '').toLowerCase();
   if (s === 'new') {
-    return 'bg-skybrand-100 text-[#0C4A6E] border-skybrand-400 font-bold';
+    return 'bg-skybrand-100 text-[#1E293B] border-skybrand-400 font-bold';
   }
   if (s === 'contacted' || s === 'reviewing') {
     return 'bg-white text-skybrand-700 border-skybrand-400 font-semibold';
   }
   if (s === 'enrolled' || s === 'accepted' || s === 'shortlisted') {
-    return 'bg-skybrand-500 text-white border-skybrand-500 font-bold';
+    return 'bg-[#1E293B] text-skybrand-300 border-[#1E293B] font-bold';
   }
-  return 'bg-skybrand-50 text-ink-muted border-skybrand-200 font-medium';
+  return 'bg-slate-100 text-slate-600 border-slate-300 font-medium';
 }
 
 // Prevent spreadsheet formula injection on exported CSV cells

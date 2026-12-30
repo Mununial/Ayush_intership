@@ -129,7 +129,7 @@ export default function AdminContent() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-[#0C4A6E]">LMS Content Management</h2>
+        <h2 className="text-2xl font-bold text-[#1E293B]">LMS Content Management</h2>
         <p className="text-sm text-ink-muted">
           Add subjects, modules, lessons, assignments, and upload notes/resources without modifying source code.
         </p>
@@ -149,7 +149,7 @@ export default function AdminContent() {
             type="button"
             onClick={() => setTab(key)}
             className={`px-4 py-2 rounded-lg text-xs font-semibold transition-colors ${
-              tab === key ? 'bg-skybrand-500 text-white' : 'bg-white border border-skybrand-200/80 text-ink-soft hover:bg-skybrand-50'
+              tab === key ? 'bg-[#1E293B] text-white' : 'bg-white border border-slate-200 text-ink-soft hover:bg-skybrand-50'
             }`}
           >
             {label}
@@ -159,29 +159,29 @@ export default function AdminContent() {
 
       {tab === 'practice' && (
         <div className="grid lg:grid-cols-12 gap-6">
-          <form onSubmit={addProblem} className="lg:col-span-5 bg-white rounded-2xl border border-skybrand-200/80 p-5 space-y-3 h-fit">
+          <form onSubmit={addProblem} className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-3 h-fit">
             <h3 className="font-bold text-sm">Add Practice Problem (LeetCode / Docs)</h3>
-            <select required value={probForm.sheet_id} onChange={(e) => setProbForm({ ...probForm, sheet_id: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm bg-white">
+            <select required value={probForm.sheet_id} onChange={(e) => setProbForm({ ...probForm, sheet_id: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
               {sheetData.sheets.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
             </select>
-            <input required placeholder="Topic (e.g., Day 1 : Arrays Fundamentals)" value={probForm.topic} onChange={(e) => setProbForm({ ...probForm, topic: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <input required placeholder="Problem Title" value={probForm.title} onChange={(e) => setProbForm({ ...probForm, title: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
+            <input required placeholder="Topic (e.g., Day 1 : Arrays Fundamentals)" value={probForm.topic} onChange={(e) => setProbForm({ ...probForm, topic: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <input required placeholder="Problem Title" value={probForm.title} onChange={(e) => setProbForm({ ...probForm, title: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             <div className="grid grid-cols-3 gap-2">
-              <select value={probForm.difficulty} onChange={(e) => setProbForm({ ...probForm, difficulty: e.target.value })} className="rounded-lg border border-skybrand-300/80 px-2 py-2 text-xs bg-white">
+              <select value={probForm.difficulty} onChange={(e) => setProbForm({ ...probForm, difficulty: e.target.value })} className="rounded-lg border border-slate-300 px-2 py-2 text-xs bg-white">
                 <option value="Easy">Easy</option>
                 <option value="Medium">Medium</option>
                 <option value="Hard">Hard</option>
               </select>
-              <input placeholder="Platform" value={probForm.platform} onChange={(e) => setProbForm({ ...probForm, platform: e.target.value })} className="rounded-lg border border-skybrand-300/80 px-2 py-2 text-xs" />
-              <input type="number" min={5} value={probForm.duration_minutes} onChange={(e) => setProbForm({ ...probForm, duration_minutes: e.target.value })} className="rounded-lg border border-skybrand-300/80 px-2 py-2 text-xs" placeholder="Min" />
+              <input placeholder="Platform" value={probForm.platform} onChange={(e) => setProbForm({ ...probForm, platform: e.target.value })} className="rounded-lg border border-slate-300 px-2 py-2 text-xs" />
+              <input type="number" min={5} value={probForm.duration_minutes} onChange={(e) => setProbForm({ ...probForm, duration_minutes: e.target.value })} className="rounded-lg border border-slate-300 px-2 py-2 text-xs" placeholder="Min" />
             </div>
-            <input placeholder="LeetCode / Docs URL (https://leetcode.com/problems/...)" value={probForm.practice_url} onChange={(e) => setProbForm({ ...probForm, practice_url: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <textarea rows={3} placeholder="Short approach & complexity guide..." value={probForm.article_content} onChange={(e) => setProbForm({ ...probForm, article_content: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-skybrand-500 text-white text-xs font-semibold hover:bg-skybrand-600">
+            <input placeholder="LeetCode / Docs URL (https://leetcode.com/problems/...)" value={probForm.practice_url} onChange={(e) => setProbForm({ ...probForm, practice_url: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <textarea rows={3} placeholder="Short approach & complexity guide..." value={probForm.article_content} onChange={(e) => setProbForm({ ...probForm, article_content: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1E293B] text-white text-xs font-semibold hover:bg-skybrand-600">
               <Plus className="w-3.5 h-3.5" /> Add Problem
             </button>
           </form>
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-skybrand-200/80 divide-y divide-slate-100 max-h-[560px] overflow-y-auto">
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 max-h-[560px] overflow-y-auto">
             {sheetData.problems.map((p) => (
               <div key={p.id} className="p-3.5 flex items-center justify-between gap-2">
                 <div className="min-w-0">
@@ -201,15 +201,15 @@ export default function AdminContent() {
 
       {tab === 'subjects' && (
         <div className="grid lg:grid-cols-12 gap-6">
-          <form onSubmit={addSubject} className="lg:col-span-5 bg-white rounded-2xl border border-skybrand-200/80 p-5 space-y-3 h-fit">
+          <form onSubmit={addSubject} className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-3 h-fit">
             <h3 className="font-bold text-sm">Add Subject</h3>
-            <input required placeholder="Subject Title (e.g., Java Programming)" value={subjectForm.title} onChange={(e) => setSubjectForm({ ...subjectForm, title: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <textarea rows={3} placeholder="Short description" value={subjectForm.description} onChange={(e) => setSubjectForm({ ...subjectForm, description: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-skybrand-500 text-white text-xs font-semibold">
+            <input required placeholder="Subject Title (e.g., Java Programming)" value={subjectForm.title} onChange={(e) => setSubjectForm({ ...subjectForm, title: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <textarea rows={3} placeholder="Short description" value={subjectForm.description} onChange={(e) => setSubjectForm({ ...subjectForm, description: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1E293B] text-white text-xs font-semibold">
               <Plus className="w-3.5 h-3.5" /> Add Subject
             </button>
           </form>
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-skybrand-200/80 divide-y divide-slate-100">
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
             {content.subjects.map((s) => (
               <div key={s.id} className="p-4 flex items-center justify-between">
                 <div>
@@ -227,18 +227,18 @@ export default function AdminContent() {
 
       {tab === 'modules' && (
         <div className="grid lg:grid-cols-12 gap-6">
-          <form onSubmit={addModule} className="lg:col-span-5 bg-white rounded-2xl border border-skybrand-200/80 p-5 space-y-3 h-fit">
+          <form onSubmit={addModule} className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-3 h-fit">
             <h3 className="font-bold text-sm">Add Module</h3>
-            <select required value={moduleForm.subject_id} onChange={(e) => setModuleForm({ ...moduleForm, subject_id: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm bg-white">
+            <select required value={moduleForm.subject_id} onChange={(e) => setModuleForm({ ...moduleForm, subject_id: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
               {content.subjects.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
             </select>
-            <input required placeholder="Module Title" value={moduleForm.title} onChange={(e) => setModuleForm({ ...moduleForm, title: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <input placeholder="Short description" value={moduleForm.description} onChange={(e) => setModuleForm({ ...moduleForm, description: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-skybrand-500 text-white text-xs font-semibold">
+            <input required placeholder="Module Title" value={moduleForm.title} onChange={(e) => setModuleForm({ ...moduleForm, title: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <input placeholder="Short description" value={moduleForm.description} onChange={(e) => setModuleForm({ ...moduleForm, description: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1E293B] text-white text-xs font-semibold">
               <Plus className="w-3.5 h-3.5" /> Add Module
             </button>
           </form>
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-skybrand-200/80 divide-y divide-slate-100 max-h-[500px] overflow-y-auto">
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 max-h-[500px] overflow-y-auto">
             {content.modules.map((m) => (
               <div key={m.id} className="p-4 flex items-center justify-between">
                 <div>
@@ -256,18 +256,18 @@ export default function AdminContent() {
 
       {tab === 'lessons' && (
         <div className="grid lg:grid-cols-12 gap-6">
-          <form onSubmit={addLesson} className="lg:col-span-6 bg-white rounded-2xl border border-skybrand-200/80 p-5 space-y-3 h-fit">
+          <form onSubmit={addLesson} className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 space-y-3 h-fit">
             <h3 className="font-bold text-sm">Add Learning Lesson</h3>
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label htmlFor="lesson-subject" className="block text-[11px] font-semibold mb-1">Subject</label>
-                <select id="lesson-subject" name="subject_id" required value={lessonForm.subject_id} onChange={(e) => setLessonForm({ ...lessonForm, subject_id: e.target.value, module_id: '' })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm bg-white">
+                <select id="lesson-subject" name="subject_id" required value={lessonForm.subject_id} onChange={(e) => setLessonForm({ ...lessonForm, subject_id: e.target.value, module_id: '' })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
                   {content.subjects.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
                 </select>
               </div>
               <div>
                 <label htmlFor="lesson-module" className="block text-[11px] font-semibold mb-1">Module</label>
-                <select id="lesson-module" name="module_id" required value={lessonForm.module_id} onChange={(e) => setLessonForm({ ...lessonForm, module_id: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm bg-white">
+                <select id="lesson-module" name="module_id" required value={lessonForm.module_id} onChange={(e) => setLessonForm({ ...lessonForm, module_id: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
                   <option value="">Select Module</option>
                   {filteredModules.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}
                 </select>
@@ -275,12 +275,12 @@ export default function AdminContent() {
             </div>
             <div>
               <label htmlFor="lesson-title" className="block text-[11px] font-semibold mb-1">Lesson Title</label>
-              <input id="lesson-title" name="title" required placeholder="Lesson Title" value={lessonForm.title} onChange={(e) => setLessonForm({ ...lessonForm, title: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
+              <input id="lesson-title" name="title" required placeholder="Lesson Title" value={lessonForm.title} onChange={(e) => setLessonForm({ ...lessonForm, title: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div>
                 <label htmlFor="lesson-type" className="block text-[11px] font-semibold mb-1">Type</label>
-                <select id="lesson-type" name="lesson_type" value={lessonForm.lesson_type} onChange={(e) => setLessonForm({ ...lessonForm, lesson_type: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-2.5 py-2 text-xs bg-white">
+                <select id="lesson-type" name="lesson_type" value={lessonForm.lesson_type} onChange={(e) => setLessonForm({ ...lessonForm, lesson_type: e.target.value })} className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white">
                   <option value="reading">Reading</option>
                   <option value="code">Code</option>
                   <option value="practice">Practice</option>
@@ -289,7 +289,7 @@ export default function AdminContent() {
               </div>
               <div>
                 <label htmlFor="lesson-difficulty" className="block text-[11px] font-semibold mb-1">Difficulty</label>
-                <select id="lesson-difficulty" name="difficulty" value={lessonForm.difficulty} onChange={(e) => setLessonForm({ ...lessonForm, difficulty: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-2.5 py-2 text-xs bg-white">
+                <select id="lesson-difficulty" name="difficulty" value={lessonForm.difficulty} onChange={(e) => setLessonForm({ ...lessonForm, difficulty: e.target.value })} className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs bg-white">
                   <option value="Beginner">Beginner</option>
                   <option value="Intermediate">Intermediate</option>
                   <option value="Advanced">Advanced</option>
@@ -297,17 +297,17 @@ export default function AdminContent() {
               </div>
               <div>
                 <label htmlFor="lesson-duration" className="block text-[11px] font-semibold mb-1">Duration (Min)</label>
-                <input id="lesson-duration" name="duration_minutes" type="number" min={5} value={lessonForm.duration_minutes} onChange={(e) => setLessonForm({ ...lessonForm, duration_minutes: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-2.5 py-2 text-xs" placeholder="30" />
+                <input id="lesson-duration" name="duration_minutes" type="number" min={5} value={lessonForm.duration_minutes} onChange={(e) => setLessonForm({ ...lessonForm, duration_minutes: e.target.value })} className="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-xs" placeholder="30" />
               </div>
             </div>
-            <textarea required rows={4} placeholder="Lesson explanation..." value={lessonForm.content_markdown} onChange={(e) => setLessonForm({ ...lessonForm, content_markdown: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <textarea rows={3} placeholder="Code example (optional)" value={lessonForm.code_example} onChange={(e) => setLessonForm({ ...lessonForm, code_example: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-xs font-mono" />
-            <textarea rows={2} placeholder="Practice challenge prompt (optional)" value={lessonForm.practice_prompt} onChange={(e) => setLessonForm({ ...lessonForm, practice_prompt: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-xs" />
-            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-skybrand-500 text-white text-xs font-semibold hover:bg-skybrand-600">
+            <textarea required rows={4} placeholder="Lesson explanation..." value={lessonForm.content_markdown} onChange={(e) => setLessonForm({ ...lessonForm, content_markdown: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <textarea rows={3} placeholder="Code example (optional)" value={lessonForm.code_example} onChange={(e) => setLessonForm({ ...lessonForm, code_example: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-mono" />
+            <textarea rows={2} placeholder="Practice challenge prompt (optional)" value={lessonForm.practice_prompt} onChange={(e) => setLessonForm({ ...lessonForm, practice_prompt: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs" />
+            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1E293B] text-white text-xs font-semibold hover:bg-skybrand-600">
               <Plus className="w-3.5 h-3.5" /> Add Lesson
             </button>
           </form>
-          <div className="lg:col-span-6 bg-white rounded-2xl border border-skybrand-200/80 divide-y divide-slate-100 max-h-[560px] overflow-y-auto">
+          <div className="lg:col-span-6 bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 max-h-[560px] overflow-y-auto">
             {content.lessons.map((l) => (
               <div key={l.id} className="p-4 flex items-center justify-between gap-2">
                 <div className="min-w-0">
@@ -327,22 +327,22 @@ export default function AdminContent() {
 
       {tab === 'assignments' && (
         <div className="grid lg:grid-cols-12 gap-6">
-          <form onSubmit={addAssignment} className="lg:col-span-5 bg-white rounded-2xl border border-skybrand-200/80 p-5 space-y-3 h-fit">
+          <form onSubmit={addAssignment} className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-3 h-fit">
             <h3 className="font-bold text-sm">Post Assignment</h3>
-            <select required value={assignForm.subject_id} onChange={(e) => setAssignForm({ ...assignForm, subject_id: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm bg-white">
+            <select required value={assignForm.subject_id} onChange={(e) => setAssignForm({ ...assignForm, subject_id: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
               {content.subjects.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
             </select>
-            <input required placeholder="Assignment Title" value={assignForm.title} onChange={(e) => setAssignForm({ ...assignForm, title: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <textarea required rows={3} placeholder="Instructions..." value={assignForm.description} onChange={(e) => setAssignForm({ ...assignForm, description: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
+            <input required placeholder="Assignment Title" value={assignForm.title} onChange={(e) => setAssignForm({ ...assignForm, title: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <textarea required rows={3} placeholder="Instructions..." value={assignForm.description} onChange={(e) => setAssignForm({ ...assignForm, description: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             <div className="grid grid-cols-2 gap-3">
-              <input type="date" value={assignForm.due_date} onChange={(e) => setAssignForm({ ...assignForm, due_date: e.target.value })} className="rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-              <input type="number" placeholder="Max Score" value={assignForm.max_score} onChange={(e) => setAssignForm({ ...assignForm, max_score: e.target.value })} className="rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
+              <input type="date" value={assignForm.due_date} onChange={(e) => setAssignForm({ ...assignForm, due_date: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+              <input type="number" placeholder="Max Score" value={assignForm.max_score} onChange={(e) => setAssignForm({ ...assignForm, max_score: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             </div>
-            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-skybrand-500 text-white text-xs font-semibold">
+            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1E293B] text-white text-xs font-semibold">
               <Plus className="w-3.5 h-3.5" /> Post Assignment
             </button>
           </form>
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-skybrand-200/80 divide-y divide-slate-100">
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
             {content.assignments.map((a) => (
               <div key={a.id} className="p-4 flex items-center justify-between">
                 <div>
@@ -360,31 +360,31 @@ export default function AdminContent() {
 
       {tab === 'resources' && (
         <div className="grid lg:grid-cols-12 gap-6">
-          <form onSubmit={addResource} className="lg:col-span-5 bg-white rounded-2xl border border-skybrand-200/80 p-5 space-y-3 h-fit">
+          <form onSubmit={addResource} className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-3 h-fit">
             <h3 className="font-bold text-sm">Upload Notes / Resource</h3>
-            <select required value={resForm.subject_id} onChange={(e) => setResForm({ ...resForm, subject_id: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm bg-white">
+            <select required value={resForm.subject_id} onChange={(e) => setResForm({ ...resForm, subject_id: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
               {content.subjects.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
             </select>
-            <input required placeholder="Resource Title" value={resForm.title} onChange={(e) => setResForm({ ...resForm, title: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <input placeholder="Short description" value={resForm.description} onChange={(e) => setResForm({ ...resForm, description: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <select value={resForm.resource_type} onChange={(e) => setResForm({ ...resForm, resource_type: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm bg-white">
+            <input required placeholder="Resource Title" value={resForm.title} onChange={(e) => setResForm({ ...resForm, title: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <input placeholder="Short description" value={resForm.description} onChange={(e) => setResForm({ ...resForm, description: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <select value={resForm.resource_type} onChange={(e) => setResForm({ ...resForm, resource_type: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
               <option value="pdf">PDF</option>
               <option value="notes">Notes</option>
               <option value="slides">Slides</option>
               <option value="doc">Document</option>
               <option value="link">External Link</option>
             </select>
-            <input placeholder="External URL (optional if uploading file)" value={resForm.external_url} onChange={(e) => setResForm({ ...resForm, external_url: e.target.value })} className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
+            <input placeholder="External URL (optional if uploading file)" value={resForm.external_url} onChange={(e) => setResForm({ ...resForm, external_url: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
             <label className="flex items-center gap-2 border border-dashed border-skybrand-400 bg-skybrand-50/50 rounded-lg px-3 py-2.5 text-xs cursor-pointer">
               <Upload className="w-4 h-4 text-skybrand-600" />
               <span className="truncate">{resFile ? resFile.name : 'Choose PDF / DOC / PPT / Notes file'}</span>
               <input type="file" onChange={(e) => setResFile(e.target.files?.[0] || null)} className="sr-only" />
             </label>
-            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-skybrand-500 text-white text-xs font-semibold">
+            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#1E293B] text-white text-xs font-semibold">
               <Upload className="w-3.5 h-3.5" /> Save Resource
             </button>
           </form>
-          <div className="lg:col-span-7 bg-white rounded-2xl border border-skybrand-200/80 divide-y divide-slate-100">
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100">
             {content.resources.map((r) => (
               <div key={r.id} className="p-4 flex items-center justify-between">
                 <div>

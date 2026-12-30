@@ -8,12 +8,12 @@ export default {
         mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
       },
       colors: {
-        // Strictly White + Light Sky Blue palette (deep sky ink for high readability, zero black)
+        // Soft light-black smoked charcoal + Light Sky Blue + White palette
         ink: {
-          DEFAULT: '#0C4A6E',
-          soft: '#075985',
-          muted: '#33658A',
-          subtle: '#5A82A1',
+          DEFAULT: '#1E293B',
+          soft: '#334155',
+          muted: '#475569',
+          subtle: '#64748B',
         },
         skybrand: {
           50: '#F0F9FF',
@@ -24,14 +24,12 @@ export default {
           500: '#0EA5E9',
           600: '#0284C7',
           700: '#0369A1',
-          800: '#075985',
-          900: '#0C4A6E',
         },
       },
       boxShadow: {
-        card: '0 1px 3px rgba(12, 74, 110, 0.06), 0 0 0 1px rgba(186, 230, 253, 0.65)',
-        'card-hover': '0 14px 30px -10px rgba(14, 165, 233, 0.2), 0 0 0 1px rgba(56, 189, 248, 0.55)',
-        nav: '0 6px 24px -10px rgba(14, 165, 233, 0.16)',
+        card: '0 1px 3px rgba(10, 10, 10, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.06)',
+        'card-hover': '0 14px 30px -10px rgba(10, 10, 10, 0.14), 0 0 0 1px rgba(56, 189, 248, 0.4)',
+        nav: '0 6px 24px -10px rgba(10, 10, 10, 0.16)',
       },
     },
   },

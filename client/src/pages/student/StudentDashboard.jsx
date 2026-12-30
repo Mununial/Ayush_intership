@@ -73,9 +73,9 @@ export default function StudentDashboard() {
   return (
     <div className="space-y-6">
       {/* Welcome Banner */}
-      <div className="rounded-2xl bg-skybrand-500 text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b-4 border-skybrand-400">
+      <div className="rounded-2xl bg-[#1E293B] text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border-b-4 border-skybrand-400">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-skybrand-100">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-skybrand-300">
             Student Learning Dashboard
           </p>
           <h1 className="text-2xl sm:text-3xl font-bold mt-1.5">
@@ -89,11 +89,11 @@ export default function StudentDashboard() {
         <div className="flex items-center gap-4 shrink-0">
           <div className="text-right">
             <p className="text-xs text-slate-400">Study Time Logged</p>
-            <p className="text-2xl font-extrabold text-skybrand-100">{summary.totalMinutes} min</p>
+            <p className="text-2xl font-extrabold text-skybrand-300">{summary.totalMinutes} min</p>
           </div>
           <Link
             to="/student/subjects"
-            className="inline-flex items-center gap-2 rounded-lg bg-skybrand-400 text-[#0C4A6E] px-4 py-2.5 text-sm font-semibold hover:bg-skybrand-300 transition-colors"
+            className="inline-flex items-center gap-2 rounded-lg bg-skybrand-400 text-[#1E293B] px-4 py-2.5 text-sm font-semibold hover:bg-skybrand-300 transition-colors"
           >
             Continue Learning <ArrowRight className="w-4 h-4" />
           </Link>
@@ -107,13 +107,13 @@ export default function StudentDashboard() {
           return (
             <div
               key={card.label}
-              className="bg-white rounded-xl border border-skybrand-200/80 p-4 hover:border-skybrand-400 transition-colors"
+              className="bg-white rounded-xl border border-slate-200 p-4 hover:border-skybrand-400 transition-colors"
             >
               <div className="flex items-center justify-between mb-2">
                 <span className="text-[11px] font-semibold text-ink-muted">{card.label}</span>
                 <Icon className="w-4 h-4 text-skybrand-600" />
               </div>
-              <p className="text-2xl font-extrabold text-[#0C4A6E]">{card.value}</p>
+              <p className="text-2xl font-extrabold text-[#1E293B]">{card.value}</p>
               <p className="text-[11px] text-ink-subtle mt-1">{card.sub}</p>
             </div>
           );
@@ -122,10 +122,10 @@ export default function StudentDashboard() {
 
       {/* Subject-Wise Workspaces & Weekly Activity Chart */}
       <div className="grid lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-skybrand-200/80 p-6">
+        <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6">
           <div className="flex items-center justify-between mb-5">
             <div>
-              <h2 className="text-lg font-bold text-[#0C4A6E]">My Learning Workspaces</h2>
+              <h2 className="text-lg font-bold text-[#1E293B]">My Learning Workspaces</h2>
               <p className="text-xs text-ink-muted">Jump directly into a subject-wise study module</p>
             </div>
             <Link to="/student/subjects" className="text-xs font-semibold text-skybrand-600 hover:underline">
@@ -139,7 +139,7 @@ export default function StudentDashboard() {
                 <Link
                   key={sub.id}
                   to={`/student/subjects/${sub.slug}`}
-                  className="block rounded-xl border border-skybrand-200/80 p-4 hover:border-skybrand-400 hover:bg-skybrand-50/40 transition-all"
+                  className="block rounded-xl border border-slate-200 p-4 hover:border-skybrand-400 hover:bg-skybrand-50/40 transition-all"
                 >
                   <div className="flex items-center justify-between gap-3 mb-2">
                     <div className="flex items-center gap-3 min-w-0">
@@ -147,13 +147,13 @@ export default function StudentDashboard() {
                         <Icon className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <h3 className="text-sm font-bold text-[#0C4A6E] truncate">{sub.title}</h3>
+                        <h3 className="text-sm font-bold text-[#1E293B] truncate">{sub.title}</h3>
                         <p className="text-[11px] text-ink-muted">
                           {sub.completedLessons}/{sub.totalLessons} lessons • {sub.moduleCount} modules
                         </p>
                       </div>
                     </div>
-                    <span className="text-sm font-bold text-[#0C4A6E] shrink-0">
+                    <span className="text-sm font-bold text-[#1E293B] shrink-0">
                       {sub.progressPercent}%
                     </span>
                   </div>
@@ -170,9 +170,9 @@ export default function StudentDashboard() {
         </div>
 
         {/* Recharts Weekly Activity */}
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-skybrand-200/80 p-6 flex flex-col">
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 flex flex-col">
           <div className="mb-5">
-            <h2 className="text-lg font-bold text-[#0C4A6E]">Weekly Practice Activity</h2>
+            <h2 className="text-lg font-bold text-[#1E293B]">Weekly Practice Activity</h2>
             <p className="text-xs text-ink-muted">Lessons completed in the past 7 days</p>
           </div>
           <div className="flex-1 min-h-[240px]">
@@ -203,8 +203,8 @@ export default function StudentDashboard() {
 
       {/* Enrolled Courses + Targets + History */}
       <div className="grid lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-4 bg-white rounded-2xl border border-skybrand-200/80 p-6">
-          <h2 className="text-base font-bold text-[#0C4A6E] mb-3">Enrolled Courses</h2>
+        <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-6">
+          <h2 className="text-base font-bold text-[#1E293B] mb-3">Enrolled Courses</h2>
           {enrollments.length === 0 ? (
             <p className="text-xs text-ink-muted leading-relaxed">
               No formal courses assigned yet. You can still study inside the subject workspaces above while our admin team updates your enrollments.
@@ -213,7 +213,7 @@ export default function StudentDashboard() {
             <div className="space-y-3">
               {enrollments.map((e) => (
                 <div key={e.id} className="p-3.5 rounded-xl bg-skybrand-50/60 border border-skybrand-100">
-                  <p className="text-sm font-semibold text-[#0C4A6E]">{e.course_title}</p>
+                  <p className="text-sm font-semibold text-[#1E293B]">{e.course_title}</p>
                   <p className="text-[11px] text-ink-muted mt-1 capitalize">
                     {e.duration} • {e.mode} • {e.status}
                   </p>
@@ -223,9 +223,9 @@ export default function StudentDashboard() {
           )}
         </div>
 
-        <div className="lg:col-span-4 bg-white rounded-2xl border border-skybrand-200/80 p-6">
+        <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-6">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-base font-bold text-[#0C4A6E]">Daily &amp; Weekly Targets</h2>
+            <h2 className="text-base font-bold text-[#1E293B]">Daily &amp; Weekly Targets</h2>
             <Link to="/student/targets" className="text-xs font-semibold text-skybrand-600 hover:underline">
               Manage →
             </Link>
@@ -236,7 +236,7 @@ export default function StudentDashboard() {
                 key={t.id}
                 type="button"
                 onClick={() => toggleTarget(t)}
-                className="w-full flex items-start gap-2.5 p-3 rounded-xl border border-skybrand-200/80 hover:border-skybrand-400 text-left transition-colors"
+                className="w-full flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:border-skybrand-400 text-left transition-colors"
               >
                 {t.is_completed ? (
                   <CheckCircle2 className="w-4 h-4 text-skybrand-500 shrink-0 mt-0.5" />
@@ -244,7 +244,7 @@ export default function StudentDashboard() {
                   <Circle className="w-4 h-4 text-slate-300 shrink-0 mt-0.5" />
                 )}
                 <div className="min-w-0 flex-1">
-                  <p className={`text-xs font-semibold ${t.is_completed ? 'line-through text-ink-subtle' : 'text-[#0C4A6E]'}`}>
+                  <p className={`text-xs font-semibold ${t.is_completed ? 'line-through text-ink-subtle' : 'text-[#1E293B]'}`}>
                     {t.title}
                   </p>
                   <p className="text-[11px] text-ink-subtle capitalize mt-0.5">
@@ -259,9 +259,9 @@ export default function StudentDashboard() {
           </div>
         </div>
 
-        <div className="lg:col-span-4 bg-white rounded-2xl border border-skybrand-200/80 p-6">
+        <div className="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-6">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-base font-bold text-[#0C4A6E]">Learning History</h2>
+            <h2 className="text-base font-bold text-[#1E293B]">Learning History</h2>
             <Link to="/student/targets" className="text-xs font-semibold text-skybrand-600 hover:underline">
               Full Log →
             </Link>
@@ -269,7 +269,7 @@ export default function StudentDashboard() {
           <div className="space-y-3">
             {history.slice(0, 5).map((h) => (
               <div key={h.id} className="border-l-2 border-skybrand-400 pl-3 py-0.5">
-                <p className="text-xs font-medium text-[#0C4A6E] leading-snug">{h.description}</p>
+                <p className="text-xs font-medium text-[#1E293B] leading-snug">{h.description}</p>
                 <p className="text-[10px] text-ink-subtle mt-0.5">
                   {new Date(h.created_at).toLocaleDateString('en-IN', {
                     day: '2-digit',

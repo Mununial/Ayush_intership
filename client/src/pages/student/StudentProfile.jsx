@@ -43,12 +43,12 @@ export default function StudentProfile() {
   return (
     <div className="space-y-6 max-w-3xl">
       <div>
-        <h1 className="text-2xl font-bold text-[#0C4A6E]">My Profile</h1>
+        <h1 className="text-2xl font-bold text-[#1E293B]">My Profile</h1>
         <p className="text-sm text-ink-muted mt-1">{user?.email}</p>
       </div>
 
-      <form onSubmit={saveProfile} className="bg-white rounded-2xl border border-skybrand-200/80 p-6 space-y-4">
-        <h2 className="text-base font-bold text-[#0C4A6E]">Academic &amp; Contact Details</h2>
+      <form onSubmit={saveProfile} className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+        <h2 className="text-base font-bold text-[#1E293B]">Academic &amp; Contact Details</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           {[
             ['full_name', 'Full Name'],
@@ -63,21 +63,21 @@ export default function StudentProfile() {
               <input
                 value={profile[key]}
                 onChange={(e) => setProfile({ ...profile, [key]: e.target.value })}
-                className="w-full rounded-lg border border-skybrand-300/80 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
+                className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-skybrand-400"
               />
             </div>
           ))}
         </div>
         <button
           type="submit"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-skybrand-500 text-white text-xs font-semibold hover:bg-skybrand-600"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#1E293B] text-white text-xs font-semibold hover:bg-skybrand-600"
         >
           <Save className="w-3.5 h-3.5" /> Save Changes
         </button>
       </form>
 
-      <form onSubmit={changePassword} className="bg-white rounded-2xl border border-skybrand-200/80 p-6 space-y-4">
-        <h2 className="text-base font-bold text-[#0C4A6E] flex items-center gap-2">
+      <form onSubmit={changePassword} className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+        <h2 className="text-base font-bold text-[#1E293B] flex items-center gap-2">
           <Lock className="w-4 h-4 text-skybrand-600" /> Change Password
         </h2>
         <div className="grid sm:grid-cols-2 gap-4">
@@ -88,7 +88,7 @@ export default function StudentProfile() {
               required
               value={passwords.current_password}
               onChange={(e) => setPasswords({ ...passwords, current_password: e.target.value })}
-              className="w-full rounded-lg border border-skybrand-300/80 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm"
             />
           </div>
           <div>
@@ -99,13 +99,13 @@ export default function StudentProfile() {
               minLength={6}
               value={passwords.new_password}
               onChange={(e) => setPasswords({ ...passwords, new_password: e.target.value })}
-              className="w-full rounded-lg border border-skybrand-300/80 px-3.5 py-2.5 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm"
             />
           </div>
         </div>
         <button
           type="submit"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-skybrand-500 text-[#0C4A6E] text-xs font-semibold hover:bg-skybrand-600 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#1E293B] text-[#1E293B] text-xs font-semibold hover:bg-[#1E293B] hover:text-white transition-colors"
         >
           Update Password
         </button>

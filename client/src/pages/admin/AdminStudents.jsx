@@ -80,13 +80,13 @@ export default function AdminStudents() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-[#0C4A6E]">Students &amp; Progress Monitoring</h2>
+          <h2 className="text-2xl font-bold text-[#1E293B]">Students &amp; Progress Monitoring</h2>
           <p className="text-sm text-ink-muted">Assign login credentials, enroll courses, and track LMS completion.</p>
         </div>
         <button
           type="button"
           onClick={() => setShowAdd((o) => !o)}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-skybrand-500 text-white text-xs font-semibold hover:bg-skybrand-600"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#1E293B] text-white text-xs font-semibold hover:bg-skybrand-600"
         >
           <UserPlus className="w-4 h-4" /> Create Student Account
         </button>
@@ -99,12 +99,12 @@ export default function AdminStudents() {
             <button type="button" onClick={() => setShowAdd(false)}><X className="w-4 h-4" /></button>
           </div>
           <div className="grid sm:grid-cols-3 gap-3">
-            <input required placeholder="Full Name" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} className="rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <input required type="email" placeholder="Login Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <input required minLength={6} placeholder="Initial Password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <input placeholder="Phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <input placeholder="College" value={form.college} onChange={(e) => setForm({ ...form, college: e.target.value })} className="rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
-            <input placeholder="Branch / Semester" value={form.branch} onChange={(e) => setForm({ ...form, branch: e.target.value })} className="rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm" />
+            <input required placeholder="Full Name" value={form.full_name} onChange={(e) => setForm({ ...form, full_name: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <input required type="email" placeholder="Login Email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <input required minLength={6} placeholder="Initial Password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <input placeholder="Phone" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <input placeholder="College" value={form.college} onChange={(e) => setForm({ ...form, college: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <input placeholder="Branch / Semester" value={form.branch} onChange={(e) => setForm({ ...form, branch: e.target.value })} className="rounded-lg border border-slate-300 px-3 py-2 text-sm" />
           </div>
           <div>
             <p className="text-xs font-semibold mb-2">Assign Enrolled Courses</p>
@@ -116,8 +116,8 @@ export default function AdminStudents() {
                   onClick={() => toggleCourse(c.id)}
                   className={`text-xs px-3 py-1.5 rounded-full border ${
                     form.course_ids.includes(c.id)
-                      ? 'bg-skybrand-500 text-white border-skybrand-500'
-                      : 'bg-white text-ink-soft border-skybrand-300/80'
+                      ? 'bg-[#1E293B] text-white border-[#1E293B]'
+                      : 'bg-white text-ink-soft border-slate-300'
                   }`}
                 >
                   {c.category}
@@ -125,15 +125,15 @@ export default function AdminStudents() {
               ))}
             </div>
           </div>
-          <button type="submit" className="px-5 py-2.5 rounded-lg bg-skybrand-500 text-white text-xs font-semibold hover:bg-skybrand-600">
+          <button type="submit" className="px-5 py-2.5 rounded-lg bg-[#1E293B] text-white text-xs font-semibold hover:bg-skybrand-600">
             Create Account
           </button>
         </form>
       )}
 
-      <div className="bg-white rounded-2xl border border-skybrand-200/80 overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-slate-200 overflow-x-auto">
         <table className="w-full text-left text-sm min-w-[780px]">
-          <thead className="bg-slate-50 border-b border-skybrand-200/80 text-xs uppercase text-ink-subtle">
+          <thead className="bg-slate-50 border-b border-slate-200 text-xs uppercase text-ink-subtle">
             <tr>
               <th className="px-5 py-3">Student</th>
               <th className="px-4 py-3">Enrolled Courses</th>
@@ -146,7 +146,7 @@ export default function AdminStudents() {
             {students.map((s) => (
               <tr key={s.id} className="hover:bg-skybrand-50/30">
                 <td className="px-5 py-3.5">
-                  <p className="font-semibold text-[#0C4A6E]">{s.full_name}</p>
+                  <p className="font-semibold text-[#1E293B]">{s.full_name}</p>
                   <p className="text-xs text-ink-muted">{s.email}</p>
                 </td>
                 <td className="px-4 py-3.5 text-xs text-ink-soft">
@@ -199,7 +199,7 @@ export default function AdminStudents() {
       </div>
 
       {resetModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-skybrand-900/30">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#182230]/40 backdrop-blur-sm">
           <form onSubmit={resetPassword} className="bg-white rounded-2xl p-6 w-full max-w-sm space-y-4">
             <h3 className="font-bold text-base">Reset Password</h3>
             <p className="text-xs text-ink-muted">Assign a new temporary password for {resetModal.email}.</p>
@@ -210,11 +210,11 @@ export default function AdminStudents() {
               placeholder="New password (min 6 chars)"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full rounded-lg border border-skybrand-300/80 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setResetModal(null)} className="px-4 py-2 rounded-lg border text-xs font-medium">Cancel</button>
-              <button type="submit" className="px-4 py-2 rounded-lg bg-skybrand-500 text-white text-xs font-semibold">Save</button>
+              <button type="submit" className="px-4 py-2 rounded-lg bg-[#1E293B] text-white text-xs font-semibold">Save</button>
             </div>
           </form>
         </div>
