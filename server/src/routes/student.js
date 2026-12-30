@@ -762,4 +762,100 @@ router.post(
   })
 );
 
+// --- Multi-Language Sandboxed Code Execution Proxy (Zero local exec / zero server RCE!) ---
+const ALLOWED_LANGS = [
+  'python3',
+  'java',
+  'cpp',
+  'c',
+  'javascript',
+  'typescript',
+  'mysql',
+  'go',
+  'rust',
+  'php',
+  'kotlin',
+  'csharp',
+  'bash',
+];
+
+const codeRunSchema = z.object({
+  language: z.enum(ALLOWED_LANGS),
+  source_code: z.string().min(1, 'Write some code before running.').max(50000),
+  input: z.string().max(10000).optional().default(''),
+});
+
+// Light per-student sliding window rate limit (max 25 runs / minute)
+const runBuckets = new Map();
+function checkRunRate(userId) {
+  const now = Date.now();
+  const windowMs = 60000;
+  const arr = (runBuckets.get(userId) || []).filter((ts) => now - ts < windowMs);
+  if (arr.length >= 25) return false;
+  arr.push(now);
+  runBuckets.set(userId, arr);
+  return true;
+}
+
+router.post(
+  '/code/run',
+  validate(codeRunSchema),
+  asyncHandler(async (req, res) => {
+    if (!checkRunRate(req.user.id)) {
+      return res.status(429).json({
+        error: 'Rate limit reached (25 runs/min). Please wait a few seconds and try again.',
+      });
+    }
+
+    const { language, source_code, input } = req.validated;
+    const apiBase = process.env.CODE_RUNNER_API || 'https://api.paiza.io/runners';
+    const apiKey = process.env.CODE_RUNNER_KEY || 'guest';
+
+    const createResp = await fetch(`${apiBase}/create?api_key=${encodeURIComponent(apiKey)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ source_code, language, input }),
+      signal: AbortSignal.timeout(10000),
+    });
+
+    if (!createResp.ok) {
+      return res.status(502).json({
+        error: `Sandbox runner returned HTTP ${createResp.status}. Please try again shortly.`,
+      });
+    }
+
+    const created = await createResp.json();
+    if (!created.id) {
+      return res.status(502).json({ error: created.error || 'Could not start execution sandbox.' });
+    }
+
+    for (let i = 0; i < 18; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 750));
+      const detResp = await fetch(
+        `${apiBase}/get_details?id=${encodeURIComponent(created.id)}&api_key=${encodeURIComponent(apiKey)}`,
+        { signal: AbortSignal.timeout(10000) }
+      );
+      if (!detResp.ok) continue;
+      const det = await detResp.json();
+      if (det.status === 'completed') {
+        return res.json({
+          language,
+          status: det.status,
+          result: det.result || (det.build_stderr ? 'compile_error' : det.stderr ? 'runtime_error' : 'success'),
+          stdout: det.stdout || '',
+          stderr: det.stderr || '',
+          build_stderr: det.build_stderr || '',
+          exit_code: det.exit_code ?? 0,
+          time: det.time || null,
+          memory: det.memory || null,
+        });
+      }
+    }
+
+    return res.status(504).json({
+      error: 'Execution timed out (max ~14s). Check for infinite loops and try again.',
+    });
+  })
+);
+
 export default router;

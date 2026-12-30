@@ -17,6 +17,7 @@ import {
   FileText,
   CalendarDays,
   Code2,
+  Terminal,
   PanelLeftClose,
   PanelLeftOpen,
 } from 'lucide-react';
@@ -149,6 +150,7 @@ export default function LmsLayout() {
 
         <div className="pt-2 space-y-0.5">
           {[
+            { to: '/student/compiler', label: 'Code Terminal (IDE)', icon: Terminal },
             { to: '/student/roadmap', label: 'Day-Wise Roadmap', icon: CalendarDays },
             { to: '/student/saved', label: `Saved Questions`, icon: Bookmark, badge: meta.savedCount || null },
             { to: '/student/notes', label: 'Downloadable Notes', icon: FileText },
@@ -280,6 +282,14 @@ export default function LmsLayout() {
           </div>
 
           <div className="flex items-center gap-2.5 shrink-0">
+            <Link
+              to="/student/compiler"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#1E293B] text-white px-3 py-1.5 text-xs font-semibold hover:bg-skybrand-600 transition-colors"
+              title="Open Multi-Language Code Terminal"
+            >
+              <Terminal className="w-3.5 h-3.5 text-skybrand-300" />
+              <span className="hidden sm:inline">Code IDE</span>
+            </Link>
             <Link
               to="/student/roadmap"
               className="inline-flex items-center gap-1.5 rounded-full bg-skybrand-50 border border-skybrand-200 px-3 py-1.5 text-xs font-bold text-[#1E293B] hover:bg-skybrand-100 transition-colors"

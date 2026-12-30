@@ -22,6 +22,7 @@ import {
   Trophy,
   Info,
   Clock,
+  Terminal,
 } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useToast } from '../../components/common/Toast.jsx';
@@ -1029,19 +1030,27 @@ export default function PracticeSheetPage() {
               <p className="text-sm text-ink-soft leading-relaxed">
                 {articleProblem.article_content || 'Practice directly on the linked platform and log your notes.'}
               </p>
-              <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const p = articleProblem;
-                    setArticleProblem(null);
-                    setNotesProblem(p);
-                    setNotesDraft(p.progress?.notes || '');
-                  }}
-                  className="text-xs font-semibold text-skybrand-600 hover:underline"
-                >
-                  Open Personal Notes
-                </button>
+              <div className="flex items-center justify-between gap-3 pt-3 border-t border-slate-100 flex-wrap">
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const p = articleProblem;
+                      setArticleProblem(null);
+                      setNotesProblem(p);
+                      setNotesDraft(p.progress?.notes || '');
+                    }}
+                    className="text-xs font-semibold text-skybrand-600 hover:underline"
+                  >
+                    Open Personal Notes
+                  </button>
+                  <Link
+                    to={`/student/compiler?lang=${slug.includes('sql') ? 'mysql' : slug.includes('python') ? 'python3' : slug.includes('java') ? 'java' : slug.includes('mern') ? 'javascript' : 'python3'}&title=${encodeURIComponent(articleProblem.title)}&sheet=${encodeURIComponent(slug)}`}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#1E293B] hover:text-skybrand-600"
+                  >
+                    <Terminal className="w-3.5 h-3.5" /> Code in Ayush IDE
+                  </Link>
+                </div>
                 {articleProblem.practice_url && (
                   <a
                     href={articleProblem.practice_url}

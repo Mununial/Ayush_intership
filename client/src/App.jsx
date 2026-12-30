@@ -14,6 +14,7 @@ import PracticeSheetPage from './pages/student/PracticeSheetPage.jsx';
 import RoadmapPage from './pages/student/RoadmapPage.jsx';
 import SavedQuestionsPage from './pages/student/SavedQuestionsPage.jsx';
 import DownloadableNotesPage from './pages/student/DownloadableNotesPage.jsx';
+import CodeStudioPage from './pages/student/CodeStudioPage.jsx';
 import SubjectsCatalog from './pages/student/SubjectsCatalog.jsx';
 import SubjectWorkspace from './pages/student/SubjectWorkspace.jsx';
 import TargetsAndHistory from './pages/student/TargetsAndHistory.jsx';
@@ -57,6 +58,7 @@ export default function App() {
               <Route path="roadmap" element={<RoadmapPage />} />
               <Route path="saved" element={<SavedQuestionsPage />} />
               <Route path="notes" element={<DownloadableNotesPage />} />
+              <Route path="compiler" element={<CodeStudioPage />} />
               <Route path="dashboard" element={<StudentDashboard />} />
               <Route path="subjects" element={<SubjectsCatalog />} />
               <Route path="subjects/:slug" element={<SubjectWorkspace />} />
