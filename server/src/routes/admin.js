@@ -395,6 +395,42 @@ router.delete('/resources/:id', asyncHandler(async (req, res) => {
   res.json({ message: 'Resource deleted.' });
 }));
 
+// Admin Practice Sheets & Problems CRUD
+router.get('/sheets', asyncHandler(async (_req, res) => {
+  const [sheets, problems] = await Promise.all([
+    store.listPracticeSheets(),
+    store.listPracticeProblems(),
+  ]);
+  res.json({ sheets, problems });
+}));
+
+router.post(
+  '/problems',
+  validate(
+    z.object({
+      sheet_id: z.number().int(),
+      topic: z.string().trim().min(2).max(180),
+      day_number: z.number().int().min(1).max(365).optional().default(1),
+      title: z.string().trim().min(2).max(240),
+      difficulty: z.enum(['Easy', 'Medium', 'Hard']).default('Easy'),
+      practice_url: z.string().trim().max(500).optional().default(''),
+      platform: z.string().trim().max(60).optional().default('LeetCode'),
+      article_content: z.string().max(4000).optional().default(''),
+      duration_minutes: z.number().int().min(5).max(180).optional().default(20),
+      tags: z.array(z.string()).optional().default([]),
+    })
+  ),
+  asyncHandler(async (req, res) => {
+    const problem = await store.createPracticeProblem(req.validated);
+    res.status(201).json({ problem });
+  })
+);
+
+router.delete('/problems/:id', asyncHandler(async (req, res) => {
+  await store.deletePracticeProblem(Number(req.params.id));
+  res.json({ message: 'Problem deleted.' });
+}));
+
 // Site Settings (company info, stats, trainers, infrastructure)
 router.get('/settings', asyncHandler(async (_req, res) => {
   res.json(await store.getSiteSettings());

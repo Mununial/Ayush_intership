@@ -357,4 +357,261 @@ router.get(
   })
 );
 
+// Helper: compute streak & active dates from solved practice problems + completed lessons
+function computeStreakAndDates(practiceProgress, lessonProgress) {
+  const dateSet = new Set();
+  for (const p of practiceProgress) {
+    if (p.is_solved && p.solved_at) dateSet.add(new Date(p.solved_at).toISOString().slice(0, 10));
+  }
+  for (const l of lessonProgress) {
+    if (l.status === 'completed' && l.completed_at) dateSet.add(new Date(l.completed_at).toISOString().slice(0, 10));
+  }
+
+  let streak = 0;
+  const cursor = new Date();
+  const todayKey = cursor.toISOString().slice(0, 10);
+  if (!dateSet.has(todayKey)) cursor.setDate(cursor.getDate() - 1);
+  while (dateSet.has(cursor.toISOString().slice(0, 10))) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return { streak, activeDates: Array.from(dateSet).sort() };
+}
+
+function summarizeDifficulty(problems, progressMap) {
+  const stats = {
+    total: problems.length,
+    solved: 0,
+    Easy: { total: 0, solved: 0 },
+    Medium: { total: 0, solved: 0 },
+    Hard: { total: 0, solved: 0 },
+  };
+  for (const p of problems) {
+    const diff = stats[p.difficulty] ? p.difficulty : 'Easy';
+    stats[diff].total += 1;
+    if (progressMap.get(p.id)?.is_solved) {
+      stats.solved += 1;
+      stats[diff].solved += 1;
+    }
+  }
+  stats.percent = stats.total ? Math.round((stats.solved / stats.total) * 100) : 0;
+  return stats;
+}
+
+// --- Practice Sheets (DSA, DP, MERN, Python, DBMS/SQL, Java) ---
+router.get(
+  '/sheets',
+  asyncHandler(async (req, res) => {
+    const [sheets, problems, progress, lessonProgress] = await Promise.all([
+      store.listPracticeSheets(),
+      store.listPracticeProblems(),
+      store.listStudentPracticeProgress(req.user.id),
+      store.listStudentProgress(req.user.id),
+    ]);
+    const progressMap = new Map(progress.map((p) => [p.problem_id, p]));
+    const { streak, activeDates } = computeStreakAndDates(progress, lessonProgress);
+
+    const data = sheets.map((s) => {
+      const sProblems = problems.filter((p) => p.sheet_id === s.id);
+      return { ...s, stats: summarizeDifficulty(sProblems, progressMap) };
+    });
+
+    res.json({
+      sheets: data,
+      overall: summarizeDifficulty(problems, progressMap),
+      savedCount: progress.filter((p) => p.is_saved).length,
+      streak,
+      activeDates,
+    });
+  })
+);
+
+router.get(
+  '/sheets/:slug',
+  asyncHandler(async (req, res) => {
+    const sheet = await store.getPracticeSheetBySlug(req.params.slug);
+    if (!sheet || !sheet.is_active) {
+      return res.status(404).json({ error: 'Practice sheet not found.' });
+    }
+    const [problems, progress, lessonProgress, roadmap] = await Promise.all([
+      store.listPracticeProblems(sheet.id),
+      store.listStudentPracticeProgress(req.user.id),
+      store.listStudentProgress(req.user.id),
+      store.getStudentRoadmap(req.user.id),
+    ]);
+    const progressMap = new Map(progress.map((p) => [p.problem_id, p]));
+    const { streak, activeDates } = computeStreakAndDates(progress, lessonProgress);
+
+    const enriched = problems.map((p) => ({
+      ...p,
+      progress: progressMap.get(p.id) || {
+        is_solved: false,
+        is_saved: false,
+        time_spent_seconds: 0,
+        notes: '',
+        solved_at: null,
+      },
+    }));
+
+    // Deterministic Problem of the Day from unsolved items
+    const unsolved = enriched.filter((p) => !p.progress.is_solved);
+    const pool = unsolved.length ? unsolved : enriched;
+    const daySeed = Number(new Date().toISOString().slice(0, 10).replace(/-/g, ''));
+    const potd = pool.length ? pool[daySeed % pool.length] : null;
+
+    res.json({
+      sheet,
+      stats: summarizeDifficulty(problems, progressMap),
+      problems: enriched,
+      potd,
+      streak,
+      activeDates,
+      hasRoadmap: Boolean(roadmap),
+    });
+  })
+);
+
+const problemProgressSchema = z.object({
+  is_solved: z.boolean().optional(),
+  is_saved: z.boolean().optional(),
+  time_spent_seconds: z.number().int().min(0).max(86400).optional(),
+  notes: z.string().max(5000).optional(),
+});
+
+router.post(
+  '/problems/:id/progress',
+  validate(problemProgressSchema),
+  asyncHandler(async (req, res) => {
+    const problem = await store.getPracticeProblemById(req.params.id);
+    if (!problem) return res.status(404).json({ error: 'Practice problem not found.' });
+
+    const rec = await store.upsertPracticeProgress({
+      student_id: req.user.id,
+      problem_id: problem.id,
+      ...req.validated,
+    });
+
+    if (req.validated.is_solved === true) {
+      await store.addHistory({
+        student_id: req.user.id,
+        action_type: 'problem_solved',
+        description: `Solved "${problem.title}" (${problem.difficulty} • ${problem.platform})`,
+      });
+    }
+
+    res.json({ progress: rec });
+  })
+);
+
+router.get(
+  '/saved',
+  asyncHandler(async (req, res) => {
+    const [sheets, problems, progress] = await Promise.all([
+      store.listPracticeSheets(),
+      store.listPracticeProblems(),
+      store.listStudentPracticeProgress(req.user.id),
+    ]);
+    const sheetMap = new Map(sheets.map((s) => [s.id, s]));
+    const progressMap = new Map(progress.map((p) => [p.problem_id, p]));
+    const saved = problems
+      .filter((p) => progressMap.get(p.id)?.is_saved)
+      .map((p) => ({
+        ...p,
+        sheet_title: sheetMap.get(p.sheet_id)?.title || 'Sheet',
+        sheet_slug: sheetMap.get(p.sheet_id)?.slug || '',
+        progress: progressMap.get(p.id),
+      }));
+    res.json({ saved });
+  })
+);
+
+router.get(
+  '/notes',
+  asyncHandler(async (req, res) => {
+    const [subjects, resources] = await Promise.all([
+      store.listSubjects({ includeInactive: false }),
+      store.listResources(),
+    ]);
+    const subMap = new Map(subjects.map((s) => [s.id, s]));
+    res.json({
+      resources: resources.map((r) => ({
+        ...r,
+        subject_title: subMap.get(r.subject_id)?.title || 'General',
+        subject_slug: subMap.get(r.subject_id)?.slug || '',
+      })),
+    });
+  })
+);
+
+// --- Personalized Day-Wise Target / Roadmap Planner ---
+router.get(
+  '/roadmap',
+  asyncHandler(async (req, res) => {
+    const [roadmap, sheets, problems, progress] = await Promise.all([
+      store.getStudentRoadmap(req.user.id),
+      store.listPracticeSheets(),
+      store.listPracticeProblems(),
+      store.listStudentPracticeProgress(req.user.id),
+    ]);
+    if (!roadmap) {
+      return res.json({ roadmap: null, days: [], sheets });
+    }
+    const progressMap = new Map(progress.map((p) => [p.problem_id, p]));
+    const sheetMap = new Map(sheets.map((s) => [s.id, s]));
+    const selectedSlugs = new Set(roadmap.sheet_slugs || ['dsa-sheet']);
+    const selectedProblems = problems
+      .filter((p) => selectedSlugs.has(sheetMap.get(p.sheet_id)?.slug))
+      .map((p) => ({
+        ...p,
+        sheet_title: sheetMap.get(p.sheet_id)?.title || '',
+        sheet_slug: sheetMap.get(p.sheet_id)?.slug || '',
+        progress: progressMap.get(p.id) || { is_solved: false, is_saved: false, notes: '' },
+      }));
+
+    const start = new Date(roadmap.start_date);
+    const perDay = Math.max(1, Number(roadmap.daily_target || 3));
+    const days = [];
+    let cursor = 0;
+    let dayNum = 1;
+    while (cursor < selectedProblems.length && dayNum <= Number(roadmap.duration_days || 60)) {
+      const slice = selectedProblems.slice(cursor, cursor + perDay);
+      const dt = new Date(start);
+      dt.setDate(start.getDate() + (dayNum - 1));
+      const solved = slice.filter((p) => p.progress.is_solved).length;
+      days.push({
+        day: dayNum,
+        date: dt.toISOString().slice(0, 10),
+        solved,
+        total: slice.length,
+        problems: slice,
+      });
+      cursor += perDay;
+      dayNum += 1;
+    }
+
+    res.json({ roadmap, days, sheets, stats: summarizeDifficulty(selectedProblems, progressMap) });
+  })
+);
+
+const roadmapSchema = z.object({
+  title: z.string().trim().min(2).max(160).default('My Study Roadmap'),
+  sheet_slugs: z.array(z.string()).min(1, 'Select at least one track.'),
+  duration_days: z.number().int().min(3).max(180).default(30),
+  daily_target: z.number().int().min(1).max(15).default(3),
+  start_date: z.string().min(8).max(20).optional(),
+});
+
+router.post(
+  '/roadmap',
+  validate(roadmapSchema),
+  asyncHandler(async (req, res) => {
+    const roadmap = await store.saveStudentRoadmap({
+      student_id: req.user.id,
+      ...req.validated,
+      start_date: req.validated.start_date || new Date().toISOString().slice(0, 10),
+    });
+    res.status(201).json({ roadmap, message: 'Day-wise roadmap generated.' });
+  })
+);
+
 export default router;

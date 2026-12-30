@@ -5,6 +5,7 @@ import crypto from 'crypto';
 import { env } from '../config/env.js';
 import { slugify } from '../utils/helpers.js';
 import { initialCourses, initialInternships, initialSiteSettings, initialSubjects } from './seedData.js';
+import { initialPracticeSheets } from './practiceSeedData.js';
 
 const DB_FILE = path.join(env.dataDir, 'preview-db.json');
 
@@ -320,14 +321,61 @@ function buildInitialPreviewDb() {
   };
 }
 
+function ensurePracticeData(d) {
+  if (d.practice_sheets && d.practice_sheets.length > 0) return;
+  const sheets = [];
+  const problems = [];
+  let sid = 1;
+  let pid = 1;
+  for (const sh of initialPracticeSheets) {
+    const curSid = sid++;
+    sheets.push({
+      id: curSid,
+      slug: sh.slug,
+      title: sh.title,
+      subtitle: sh.subtitle,
+      description: sh.description,
+      accent_label: sh.accent_label,
+      sort_order: sh.sort_order,
+      is_active: true,
+      created_at: nowIso(),
+    });
+    let order = 1;
+    for (const p of sh.problems) {
+      problems.push({
+        id: pid++,
+        sheet_id: curSid,
+        topic: p.topic,
+        day_number: p.day_number || 1,
+        title: p.title,
+        difficulty: p.difficulty || 'Easy',
+        practice_url: p.practice_url || '',
+        platform: p.platform || 'LeetCode',
+        article_content: p.article_content || '',
+        duration_minutes: p.duration_minutes || 20,
+        tags: p.tags || [],
+        sort_order: order++,
+        is_active: true,
+        created_at: nowIso(),
+      });
+    }
+  }
+  d.practice_sheets = sheets;
+  d.practice_problems = problems;
+  d.student_practice_progress = d.student_practice_progress || [];
+  d.student_roadmaps = d.student_roadmaps || [];
+}
+
 function db() {
   if (!memoryDb) {
     if (fs.existsSync(DB_FILE)) {
       memoryDb = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
     } else {
       memoryDb = buildInitialPreviewDb();
-      save();
     }
+    const hadSheets = Boolean(memoryDb.practice_sheets?.length);
+    ensurePracticeData(memoryDb);
+    if (!hadSheets || !fs.existsSync(DB_FILE)) save();
   }
   return memoryDb;
 }
@@ -928,5 +976,109 @@ export const localStore = {
     return db()
       .learning_history.filter((h) => h.student_id === Number(studentId))
       .slice(0, Number(limit));
+  },
+
+  async listPracticeSheets() {
+    return (db().practice_sheets || []).filter((s) => s.is_active).sort((a, b) => a.sort_order - b.sort_order);
+  },
+  async getPracticeSheetBySlug(slug) {
+    return (db().practice_sheets || []).find((s) => s.slug === slug) || null;
+  },
+  async listPracticeProblems(sheetId = null) {
+    return (db().practice_problems || [])
+      .filter((p) => p.is_active && (sheetId ? p.sheet_id === Number(sheetId) : true))
+      .sort((a, b) => a.sheet_id - b.sheet_id || a.sort_order - b.sort_order || a.id - b.id);
+  },
+  async getPracticeProblemById(id) {
+    return (db().practice_problems || []).find((p) => p.id === Number(id)) || null;
+  },
+  async createPracticeProblem(data) {
+    const d = db();
+    const record = {
+      id: nextId(d.practice_problems),
+      sheet_id: Number(data.sheet_id),
+      topic: data.topic,
+      day_number: Number(data.day_number || 1),
+      title: data.title,
+      difficulty: data.difficulty || 'Easy',
+      practice_url: data.practice_url || '',
+      platform: data.platform || 'LeetCode',
+      article_content: data.article_content || '',
+      duration_minutes: Number(data.duration_minutes || 20),
+      tags: data.tags || [],
+      sort_order: Number(data.sort_order || 999),
+      is_active: true,
+      created_at: nowIso(),
+    };
+    d.practice_problems.push(record);
+    save();
+    return record;
+  },
+  async deletePracticeProblem(id) {
+    const d = db();
+    const idx = d.practice_problems.findIndex((p) => p.id === Number(id));
+    if (idx === -1) return false;
+    d.practice_problems.splice(idx, 1);
+    d.student_practice_progress = d.student_practice_progress.filter((x) => x.problem_id !== Number(id));
+    save();
+    return true;
+  },
+  async listStudentPracticeProgress(studentId) {
+    return (db().student_practice_progress || []).filter((p) => p.student_id === Number(studentId));
+  },
+  async upsertPracticeProgress({ student_id, problem_id, is_solved, is_saved, time_spent_seconds, notes }) {
+    const d = db();
+    let rec = d.student_practice_progress.find(
+      (p) => p.student_id === Number(student_id) && p.problem_id === Number(problem_id)
+    );
+    if (rec) {
+      if (is_solved !== undefined) {
+        rec.is_solved = Boolean(is_solved);
+        rec.solved_at = rec.is_solved ? (rec.solved_at || nowIso()) : null;
+      }
+      if (is_saved !== undefined) rec.is_saved = Boolean(is_saved);
+      if (time_spent_seconds !== undefined) rec.time_spent_seconds = Number(time_spent_seconds);
+      if (notes !== undefined) rec.notes = notes;
+      rec.updated_at = nowIso();
+    } else {
+      rec = {
+        id: nextId(d.student_practice_progress),
+        student_id: Number(student_id),
+        problem_id: Number(problem_id),
+        is_solved: Boolean(is_solved),
+        is_saved: Boolean(is_saved),
+        time_spent_seconds: Number(time_spent_seconds || 0),
+        notes: notes || '',
+        solved_at: is_solved ? nowIso() : null,
+        updated_at: nowIso(),
+      };
+      d.student_practice_progress.push(rec);
+    }
+    save();
+    return rec;
+  },
+  async getStudentRoadmap(studentId) {
+    const rows = (db().student_roadmaps || []).filter((r) => r.student_id === Number(studentId) && r.is_active);
+    return rows.length ? rows[rows.length - 1] : null;
+  },
+  async saveStudentRoadmap({ student_id, title, sheet_slugs, duration_days, daily_target, start_date }) {
+    const d = db();
+    for (const r of d.student_roadmaps) {
+      if (r.student_id === Number(student_id)) r.is_active = false;
+    }
+    const rec = {
+      id: nextId(d.student_roadmaps),
+      student_id: Number(student_id),
+      title,
+      sheet_slugs,
+      duration_days: Number(duration_days),
+      daily_target: Number(daily_target),
+      start_date,
+      is_active: true,
+      created_at: nowIso(),
+    };
+    d.student_roadmaps.push(rec);
+    save();
+    return rec;
   },
 };

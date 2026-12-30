@@ -713,4 +713,129 @@ export const mysqlStore = {
     );
     return rows;
   },
+
+  // --- Practice Sheets, Problems, Progress & Day-Wise Roadmap ---
+  async listPracticeSheets() {
+    const [rows] = await getPool().query(
+      'SELECT * FROM practice_sheets WHERE is_active = 1 ORDER BY sort_order ASC, id ASC'
+    );
+    return rows.map((r) => ({ ...r, is_active: Boolean(r.is_active) }));
+  },
+  async getPracticeSheetBySlug(slug) {
+    const [rows] = await getPool().execute(
+      'SELECT * FROM practice_sheets WHERE slug = ? LIMIT 1',
+      [slug]
+    );
+    return rows[0] ? { ...rows[0], is_active: Boolean(rows[0].is_active) } : null;
+  },
+  async listPracticeProblems(sheetId = null) {
+    if (sheetId) {
+      const [rows] = await getPool().execute(
+        'SELECT * FROM practice_problems WHERE sheet_id = ? AND is_active = 1 ORDER BY sort_order ASC, id ASC',
+        [Number(sheetId)]
+      );
+      return rows.map((r) => ({ ...r, tags: safeJsonParse(r.tags_json, []), is_active: Boolean(r.is_active) }));
+    }
+    const [rows] = await getPool().query(
+      'SELECT * FROM practice_problems WHERE is_active = 1 ORDER BY sheet_id ASC, sort_order ASC, id ASC'
+    );
+    return rows.map((r) => ({ ...r, tags: safeJsonParse(r.tags_json, []), is_active: Boolean(r.is_active) }));
+  },
+  async getPracticeProblemById(id) {
+    const [rows] = await getPool().execute(
+      'SELECT * FROM practice_problems WHERE id = ? LIMIT 1',
+      [Number(id)]
+    );
+    return rows[0] ? { ...rows[0], tags: safeJsonParse(rows[0].tags_json, []) } : null;
+  },
+  async createPracticeProblem(data) {
+    const [res] = await getPool().execute(
+      `INSERT INTO practice_problems (sheet_id, topic, day_number, title, difficulty, practice_url, platform, article_content, duration_minutes, tags_json, sort_order, is_active)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
+      [
+        Number(data.sheet_id),
+        data.topic,
+        Number(data.day_number || 1),
+        data.title,
+        data.difficulty || 'Easy',
+        data.practice_url || '',
+        data.platform || 'LeetCode',
+        data.article_content || '',
+        Number(data.duration_minutes || 20),
+        JSON.stringify(data.tags || []),
+        Number(data.sort_order || 999),
+      ]
+    );
+    return this.getPracticeProblemById(res.insertId);
+  },
+  async deletePracticeProblem(id) {
+    const [res] = await getPool().execute('DELETE FROM practice_problems WHERE id = ?', [Number(id)]);
+    return res.affectedRows > 0;
+  },
+  async listStudentPracticeProgress(studentId) {
+    const [rows] = await getPool().execute(
+      'SELECT * FROM student_practice_progress WHERE student_id = ?',
+      [Number(studentId)]
+    );
+    return rows.map((r) => ({
+      ...r,
+      is_solved: Boolean(r.is_solved),
+      is_saved: Boolean(r.is_saved),
+    }));
+  },
+  async upsertPracticeProgress({ student_id, problem_id, is_solved, is_saved, time_spent_seconds, notes }) {
+    const [existingRows] = await getPool().execute(
+      'SELECT * FROM student_practice_progress WHERE student_id = ? AND problem_id = ? LIMIT 1',
+      [Number(student_id), Number(problem_id)]
+    );
+    const cur = existingRows[0];
+    const nextSolved = is_solved !== undefined ? Boolean(is_solved) : Boolean(cur?.is_solved);
+    const nextSaved = is_saved !== undefined ? Boolean(is_saved) : Boolean(cur?.is_saved);
+    const nextTime = time_spent_seconds !== undefined ? Number(time_spent_seconds) : Number(cur?.time_spent_seconds || 0);
+    const nextNotes = notes !== undefined ? notes : cur?.notes || '';
+    const nextSolvedAt = nextSolved ? (cur?.solved_at || new Date()) : null;
+
+    await getPool().execute(
+      `INSERT INTO student_practice_progress (student_id, problem_id, is_solved, is_saved, time_spent_seconds, notes, solved_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         is_solved = VALUES(is_solved),
+         is_saved = VALUES(is_saved),
+         time_spent_seconds = VALUES(time_spent_seconds),
+         notes = VALUES(notes),
+         solved_at = VALUES(solved_at)`,
+      [Number(student_id), Number(problem_id), nextSolved ? 1 : 0, nextSaved ? 1 : 0, nextTime, nextNotes, nextSolvedAt]
+    );
+    const [rows] = await getPool().execute(
+      'SELECT * FROM student_practice_progress WHERE student_id = ? AND problem_id = ?',
+      [Number(student_id), Number(problem_id)]
+    );
+    return { ...rows[0], is_solved: Boolean(rows[0].is_solved), is_saved: Boolean(rows[0].is_saved) };
+  },
+  async getStudentRoadmap(studentId) {
+    const [rows] = await getPool().execute(
+      'SELECT * FROM student_roadmaps WHERE student_id = ? AND is_active = 1 ORDER BY id DESC LIMIT 1',
+      [Number(studentId)]
+    );
+    if (!rows[0]) return null;
+    return {
+      ...rows[0],
+      sheet_slugs: safeJsonParse(rows[0].sheet_slugs_json, ['dsa-sheet']),
+      is_active: Boolean(rows[0].is_active),
+    };
+  },
+  async saveStudentRoadmap({ student_id, title, sheet_slugs, duration_days, daily_target, start_date }) {
+    await getPool().execute('UPDATE student_roadmaps SET is_active = 0 WHERE student_id = ?', [Number(student_id)]);
+    const [res] = await getPool().execute(
+      `INSERT INTO student_roadmaps (student_id, title, sheet_slugs_json, duration_days, daily_target, start_date, is_active)
+       VALUES (?, ?, ?, ?, ?, ?, 1)`,
+      [Number(student_id), title, JSON.stringify(sheet_slugs), Number(duration_days), Number(daily_target), start_date]
+    );
+    const [rows] = await getPool().execute('SELECT * FROM student_roadmaps WHERE id = ?', [res.insertId]);
+    return {
+      ...rows[0],
+      sheet_slugs: safeJsonParse(rows[0].sheet_slugs_json, ['dsa-sheet']),
+      is_active: Boolean(rows[0].is_active),
+    };
+  },
 };

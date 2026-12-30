@@ -6,7 +6,19 @@ import { useToast } from '../../components/common/Toast.jsx';
 export default function AdminContent() {
   const { notify } = useToast();
   const [content, setContent] = useState({ subjects: [], modules: [], lessons: [], assignments: [], resources: [] });
-  const [tab, setTab] = useState('lessons');
+  const [sheetData, setSheetData] = useState({ sheets: [], problems: [] });
+  const [tab, setTab] = useState('practice');
+  const [probForm, setProbForm] = useState({
+    sheet_id: '',
+    topic: '',
+    day_number: 1,
+    title: '',
+    difficulty: 'Easy',
+    platform: 'LeetCode',
+    practice_url: '',
+    duration_minutes: 20,
+    article_content: '',
+  });
 
   const [subjectForm, setSubjectForm] = useState({ title: '', description: '', icon_name: 'BookOpen' });
   const [moduleForm, setModuleForm] = useState({ subject_id: '', title: '', description: '' });
@@ -36,6 +48,25 @@ export default function AdminContent() {
         setResForm((p) => ({ ...p, subject_id: sid }));
       }
     });
+    api.get('/admin/sheets').then((s) => {
+      setSheetData(s);
+      if (s.sheets?.length && !probForm.sheet_id) {
+        setProbForm((p) => ({ ...p, sheet_id: String(s.sheets[0].id) }));
+      }
+    });
+  };
+
+  const addProblem = async (e) => {
+    e.preventDefault();
+    await api.post('/admin/problems', {
+      ...probForm,
+      sheet_id: Number(probForm.sheet_id),
+      day_number: Number(probForm.day_number),
+      duration_minutes: Number(probForm.duration_minutes),
+    });
+    setProbForm((p) => ({ ...p, title: '', practice_url: '', article_content: '' }));
+    notify('Practice problem added!', 'success');
+    load();
   };
 
   useEffect(() => { load(); }, []);
@@ -106,6 +137,7 @@ export default function AdminContent() {
 
       <div className="flex flex-wrap gap-2">
         {[
+          ['practice', `Practice Sheets (${sheetData.problems.length})`],
           ['subjects', `Subjects (${content.subjects.length})`],
           ['modules', `Modules (${content.modules.length})`],
           ['lessons', `Lessons (${content.lessons.length})`],
@@ -124,6 +156,48 @@ export default function AdminContent() {
           </button>
         ))}
       </div>
+
+      {tab === 'practice' && (
+        <div className="grid lg:grid-cols-12 gap-6">
+          <form onSubmit={addProblem} className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 space-y-3 h-fit">
+            <h3 className="font-bold text-sm">Add Practice Problem (LeetCode / Docs)</h3>
+            <select required value={probForm.sheet_id} onChange={(e) => setProbForm({ ...probForm, sheet_id: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
+              {sheetData.sheets.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
+            </select>
+            <input required placeholder="Topic (e.g., Day 1 : Arrays Fundamentals)" value={probForm.topic} onChange={(e) => setProbForm({ ...probForm, topic: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <input required placeholder="Problem Title" value={probForm.title} onChange={(e) => setProbForm({ ...probForm, title: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <div className="grid grid-cols-3 gap-2">
+              <select value={probForm.difficulty} onChange={(e) => setProbForm({ ...probForm, difficulty: e.target.value })} className="rounded-lg border border-slate-300 px-2 py-2 text-xs bg-white">
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+              <input placeholder="Platform" value={probForm.platform} onChange={(e) => setProbForm({ ...probForm, platform: e.target.value })} className="rounded-lg border border-slate-300 px-2 py-2 text-xs" />
+              <input type="number" min={5} value={probForm.duration_minutes} onChange={(e) => setProbForm({ ...probForm, duration_minutes: e.target.value })} className="rounded-lg border border-slate-300 px-2 py-2 text-xs" placeholder="Min" />
+            </div>
+            <input placeholder="LeetCode / Docs URL (https://leetcode.com/problems/...)" value={probForm.practice_url} onChange={(e) => setProbForm({ ...probForm, practice_url: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <textarea rows={3} placeholder="Short approach & complexity guide..." value={probForm.article_content} onChange={(e) => setProbForm({ ...probForm, article_content: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            <button type="submit" className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-skybrand-600">
+              <Plus className="w-3.5 h-3.5" /> Add Problem
+            </button>
+          </form>
+          <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 max-h-[560px] overflow-y-auto">
+            {sheetData.problems.map((p) => (
+              <div key={p.id} className="p-3.5 flex items-center justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-semibold text-sm truncate">{p.title}</p>
+                  <p className="text-[11px] text-ink-muted truncate">
+                    {sheetData.sheets.find((s) => s.id === p.sheet_id)?.title} • {p.topic} • {p.difficulty}
+                  </p>
+                </div>
+                <button type="button" onClick={() => api.delete(`/admin/problems/${p.id}`).then(load)} className="p-2 hover:bg-slate-100 rounded-lg shrink-0" aria-label={`Delete problem ${p.title}`}>
+                  <Trash2 className="w-4 h-4" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
 
       {tab === 'subjects' && (
         <div className="grid lg:grid-cols-12 gap-6">

@@ -266,4 +266,64 @@ CREATE TABLE IF NOT EXISTS site_settings (
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS practice_sheets (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  slug VARCHAR(120) NOT NULL UNIQUE,
+  title VARCHAR(160) NOT NULL,
+  subtitle VARCHAR(240) DEFAULT '',
+  description TEXT,
+  accent_label VARCHAR(80) DEFAULT 'Practice Sheet',
+  sort_order INT NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS practice_problems (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  sheet_id INT NOT NULL,
+  topic VARCHAR(180) NOT NULL,
+  day_number INT NOT NULL DEFAULT 1,
+  title VARCHAR(240) NOT NULL,
+  difficulty ENUM('Easy', 'Medium', 'Hard') NOT NULL DEFAULT 'Easy',
+  practice_url VARCHAR(500) DEFAULT '',
+  platform VARCHAR(60) DEFAULT 'LeetCode',
+  article_content TEXT,
+  duration_minutes INT NOT NULL DEFAULT 20,
+  tags_json JSON,
+  sort_order INT NOT NULL DEFAULT 0,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_pp_sheet FOREIGN KEY (sheet_id) REFERENCES practice_sheets(id) ON DELETE CASCADE,
+  INDEX idx_pp_sheet (sheet_id),
+  INDEX idx_pp_difficulty (difficulty)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS student_practice_progress (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  problem_id INT NOT NULL,
+  is_solved TINYINT(1) NOT NULL DEFAULT 0,
+  is_saved TINYINT(1) NOT NULL DEFAULT 0,
+  time_spent_seconds INT NOT NULL DEFAULT 0,
+  notes TEXT,
+  solved_at TIMESTAMP NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_student_problem (student_id, problem_id),
+  CONSTRAINT fk_spp_student FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_spp_problem FOREIGN KEY (problem_id) REFERENCES practice_problems(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS student_roadmaps (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id INT NOT NULL,
+  title VARCHAR(180) NOT NULL,
+  sheet_slugs_json JSON NOT NULL,
+  duration_days INT NOT NULL DEFAULT 30,
+  daily_target INT NOT NULL DEFAULT 3,
+  start_date DATE NOT NULL,
+  is_active TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_sr_student FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 SET FOREIGN_KEY_CHECKS = 1;

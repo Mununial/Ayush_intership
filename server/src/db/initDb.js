@@ -5,6 +5,7 @@ import mysql from 'mysql2/promise';
 import { fileURLToPath } from 'url';
 import { env, useMySQL } from '../config/env.js';
 import { initialCourses, initialInternships, initialSiteSettings, initialSubjects } from './seedData.js';
+import { initialPracticeSheets } from './practiceSeedData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -146,6 +147,41 @@ export async function initMySQLSchemaAndSeed() {
           );
         }
       }
+    }
+
+    // Seed Practice Sheets & Problems (idempotent — only when practice_sheets table is empty)
+    const [[existingSheets]] = await conn.execute('SELECT COUNT(*) AS cnt FROM practice_sheets');
+    if (existingSheets.cnt === 0) {
+      for (const sh of initialPracticeSheets) {
+        const [shRes] = await conn.execute(
+          `INSERT INTO practice_sheets (slug, title, subtitle, description, accent_label, sort_order, is_active)
+           VALUES (?, ?, ?, ?, ?, ?, 1)
+           ON DUPLICATE KEY UPDATE slug = slug`,
+          [sh.slug, sh.title, sh.subtitle, sh.description, sh.accent_label, sh.sort_order]
+        );
+        const sheetId = shRes.insertId;
+        let order = 1;
+        for (const p of sh.problems) {
+          await conn.execute(
+            `INSERT INTO practice_problems (sheet_id, topic, day_number, title, difficulty, practice_url, platform, article_content, duration_minutes, tags_json, sort_order, is_active)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
+            [
+              sheetId,
+              p.topic,
+              p.day_number || 1,
+              p.title,
+              p.difficulty || 'Easy',
+              p.practice_url || '',
+              p.platform || 'LeetCode',
+              p.article_content || '',
+              p.duration_minutes || 20,
+              JSON.stringify(p.tags || []),
+              order++,
+            ]
+          );
+        }
+      }
+      console.log(`[db:init] Seeded ${initialPracticeSheets.length} practice sheets.`);
     }
 
     // Ensure admin user if SEED_ADMIN_PASSWORD is configured (never overwrites existing password!)

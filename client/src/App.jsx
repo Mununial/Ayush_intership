@@ -10,6 +10,10 @@ import RegisterPage from './pages/RegisterPage.jsx';
 
 import LmsLayout from './components/lms/LmsLayout.jsx';
 import StudentDashboard from './pages/student/StudentDashboard.jsx';
+import PracticeSheetPage from './pages/student/PracticeSheetPage.jsx';
+import RoadmapPage from './pages/student/RoadmapPage.jsx';
+import SavedQuestionsPage from './pages/student/SavedQuestionsPage.jsx';
+import DownloadableNotesPage from './pages/student/DownloadableNotesPage.jsx';
 import SubjectsCatalog from './pages/student/SubjectsCatalog.jsx';
 import SubjectWorkspace from './pages/student/SubjectWorkspace.jsx';
 import TargetsAndHistory from './pages/student/TargetsAndHistory.jsx';
@@ -39,7 +43,7 @@ export default function App() {
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
 
-            {/* Protected Student LMS Portal */}
+            {/* Protected Student LMS & Practice Sheets Portal */}
             <Route
               path="/student"
               element={
@@ -48,7 +52,12 @@ export default function App() {
                 </ProtectedRoute>
               }
             >
-              <Route index element={<StudentDashboard />} />
+              <Route index element={<Navigate to="/student/sheets/dsa-sheet" replace />} />
+              <Route path="sheets/:slug" element={<PracticeSheetPage />} />
+              <Route path="roadmap" element={<RoadmapPage />} />
+              <Route path="saved" element={<SavedQuestionsPage />} />
+              <Route path="notes" element={<DownloadableNotesPage />} />
+              <Route path="dashboard" element={<StudentDashboard />} />
               <Route path="subjects" element={<SubjectsCatalog />} />
               <Route path="subjects/:slug" element={<SubjectWorkspace />} />
               <Route path="targets" element={<TargetsAndHistory />} />

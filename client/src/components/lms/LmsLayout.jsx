@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   BookOpen,
@@ -11,22 +11,44 @@ import {
   Menu,
   X,
   ShieldCheck,
+  ChevronDown,
+  ChevronRight,
+  Flame,
+  Bookmark,
+  FileText,
+  CalendarDays,
+  Code2,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
+import { api } from '../../lib/api.js';
 
-const LINKS = [
-  { to: '/student', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/student/subjects', label: 'My Subjects', icon: BookOpen },
-  { to: '/student/targets', label: 'Targets & History', icon: Target },
-  { to: '/student/assignments', label: 'Assignments', icon: ClipboardList },
-  { to: '/student/profile', label: 'Profile', icon: User },
+const SHEET_LINKS = [
+  { slug: 'dsa-sheet', label: 'DSA Sheet' },
+  { slug: 'dp-sheet', label: 'DP Sheet' },
+  { slug: 'mern-sheet', label: 'Full Stack / MERN' },
+  { slug: 'python-sheet', label: 'Python Sheet' },
+  { slug: 'dbms-sql-sheet', label: 'DBMS & SQL' },
+  { slug: 'java-sheet', label: 'Java Sheet' },
 ];
 
 export default function LmsLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  const [sheetsOpen, setSheetsOpen] = useState(true);
+  const [meta, setMeta] = useState({ streak: 0, savedCount: 0 });
+
+  useEffect(() => {
+    api
+      .get('/student/sheets')
+      .then((res) => setMeta({ streak: res.streak || 0, savedCount: res.savedCount || 0 }))
+      .catch(() => {});
+  }, [location.pathname]);
 
   const handleLogout = async () => {
     await logout();
@@ -34,93 +56,168 @@ export default function LmsLayout() {
   };
 
   const initials = (user?.full_name || 'S')
-    .split(' ')
+    .split(/\s+/)
+    .filter(Boolean)
     .map((w) => w[0])
     .join('')
     .slice(0, 2)
     .toUpperCase();
 
-  const SidebarContent = () => (
+  const SidebarContent = ({ isMobile = false }) => (
     <div className="flex flex-col h-full">
-      <div className="h-[68px] px-5 border-b border-slate-200 flex items-center justify-between">
-        <Link to="/" onClick={() => setDrawerOpen(false)}>
-          <BrandLogo variant="light" compact />
-        </Link>
-        <button
-          type="button"
-          onClick={() => setDrawerOpen(false)}
-          className="lg:hidden p-1.5 rounded-lg hover:bg-slate-100"
-          aria-label="Close sidebar"
-        >
-          <X className="w-5 h-5" />
-        </button>
+      <div className="h-[64px] px-4 border-b border-slate-200 flex items-center justify-between gap-2">
+        {(!collapsed || isMobile) && (
+          <Link to="/" onClick={() => setDrawerOpen(false)}>
+            <BrandLogo variant="light" compact />
+          </Link>
+        )}
+        {isMobile ? (
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(false)}
+            className="p-1.5 rounded-lg hover:bg-slate-100"
+            aria-label="Close sidebar"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setCollapsed((c) => !c)}
+            className="p-1.5 rounded-lg text-slate-500 hover:bg-skybrand-50 hover:text-[#0A0A0A] mx-auto"
+            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          >
+            {collapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
+          </button>
+        )}
       </div>
 
-      <div className="px-4 py-4 border-b border-slate-100">
-        <div className="flex items-center gap-3 p-2.5 rounded-xl bg-skybrand-50/80 border border-skybrand-100">
-          <div className="w-9 h-9 rounded-full bg-[#0A0A0A] text-skybrand-300 flex items-center justify-center font-bold text-xs shrink-0">
-            {initials}
-          </div>
-          <div className="min-w-0">
-            <p className="text-xs font-bold text-[#0A0A0A] truncate">{user?.full_name}</p>
-            <p className="text-[11px] text-ink-muted truncate">{user?.branch || 'Student Portal'}</p>
-          </div>
+      <nav className="flex-1 p-2.5 space-y-1 overflow-y-auto">
+        {/* Expandable Sheets Group — exact Apna College style! */}
+        <div>
+          <button
+            type="button"
+            onClick={() => {
+              if (collapsed && !isMobile) setCollapsed(false);
+              setSheetsOpen((o) => !o);
+            }}
+            className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
+              location.pathname.startsWith('/student/sheets')
+                ? 'bg-skybrand-100 text-skybrand-700'
+                : 'text-[#0A0A0A] hover:bg-skybrand-50'
+            }`}
+          >
+            <span className="flex items-center gap-2.5 min-w-0">
+              <Code2 className="w-4 h-4 text-skybrand-600 shrink-0" />
+              {(!collapsed || isMobile) && <span className="truncate">Practice Sheets</span>}
+            </span>
+            {(!collapsed || isMobile) && (
+              <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${sheetsOpen ? 'rotate-180' : ''}`} />
+            )}
+          </button>
+
+          {sheetsOpen && (!collapsed || isMobile) && (
+            <div className="mt-1 ml-3 pl-2.5 border-l border-skybrand-200 space-y-0.5">
+              {SHEET_LINKS.map((sh) => (
+                <NavLink
+                  key={sh.slug}
+                  to={`/student/sheets/${sh.slug}`}
+                  onClick={() => setDrawerOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center gap-2 px-2.5 py-2 rounded-lg text-[13px] transition-colors ${
+                      isActive
+                        ? 'bg-[#0A0A0A] text-white font-semibold'
+                        : 'text-ink-soft hover:bg-skybrand-50 hover:text-skybrand-700 font-medium'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-skybrand-300' : 'text-slate-400'}`} />
+                      <span className="truncate">{sh.label}</span>
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </div>
+          )}
         </div>
-      </div>
 
-      <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
-        {LINKS.map((item) => {
-          const Icon = item.icon;
-          return (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              onClick={() => setDrawerOpen(false)}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                  isActive
-                    ? 'bg-[#0A0A0A] text-white'
-                    : 'text-ink-soft hover:bg-skybrand-50 hover:text-skybrand-700'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-skybrand-300' : 'text-slate-400'}`} />
-                  {item.label}
-                </>
-              )}
-            </NavLink>
-          );
-        })}
+        <div className="pt-2 space-y-0.5">
+          {[
+            { to: '/student/roadmap', label: 'Day-Wise Roadmap', icon: CalendarDays },
+            { to: '/student/saved', label: `Saved Questions`, icon: Bookmark, badge: meta.savedCount || null },
+            { to: '/student/notes', label: 'Downloadable Notes', icon: FileText },
+            { to: '/student/dashboard', label: 'Progress Dashboard', icon: LayoutDashboard },
+            { to: '/student/subjects', label: 'Subject Lessons', icon: BookOpen },
+            { to: '/student/targets', label: 'Daily Targets', icon: Target },
+            { to: '/student/assignments', label: 'Assignments', icon: ClipboardList },
+            { to: '/student/profile', label: 'Profile & Settings', icon: User },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                onClick={() => setDrawerOpen(false)}
+                title={item.label}
+                className={({ isActive }) =>
+                  `flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-[13px] font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#0A0A0A] text-white'
+                      : 'text-ink-soft hover:bg-skybrand-50 hover:text-skybrand-700'
+                  }`
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-skybrand-300' : 'text-slate-400'}`} />
+                      {(!collapsed || isMobile) && <span className="truncate">{item.label}</span>}
+                    </span>
+                    {(!collapsed || isMobile) && item.badge ? (
+                      <span
+                        className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
+                          isActive ? 'bg-skybrand-400 text-[#0A0A0A]' : 'bg-skybrand-100 text-skybrand-700'
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    ) : null}
+                  </>
+                )}
+              </NavLink>
+            );
+          })}
+        </div>
 
-        {user?.role === 'admin' && (
+        {user?.role === 'admin' && (!collapsed || isMobile) && (
           <Link
             to="/admin"
-            className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-skybrand-700 bg-skybrand-50 hover:bg-skybrand-100 mt-4"
+            className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold text-skybrand-700 bg-skybrand-50 hover:bg-skybrand-100 border border-skybrand-200 mt-3"
           >
             <ShieldCheck className="w-4 h-4" />
-            Switch to Admin Panel
+            Admin Panel
           </Link>
         )}
       </nav>
 
-      <div className="p-3 border-t border-slate-200 space-y-1">
+      <div className="p-2.5 border-t border-slate-200 space-y-1">
         <Link
           to="/"
-          className="flex items-center gap-3 px-3.5 py-2 rounded-lg text-xs font-medium text-ink-muted hover:text-[#0A0A0A] hover:bg-slate-50"
+          className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-ink-muted hover:text-[#0A0A0A] hover:bg-slate-50"
         >
-          <ExternalLink className="w-4 h-4" />
-          Public Website
+          <ExternalLink className="w-4 h-4 shrink-0" />
+          {(!collapsed || isMobile) && 'Public Website'}
         </Link>
         <button
           type="button"
           onClick={handleLogout}
-          className="w-full flex items-center gap-3 px-3.5 py-2 rounded-lg text-xs font-medium text-ink-muted hover:text-[#0A0A0A] hover:bg-slate-100"
+          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-ink-muted hover:text-[#0A0A0A] hover:bg-slate-100"
         >
-          <LogOut className="w-4 h-4" />
-          Sign Out
+          <LogOut className="w-4 h-4 shrink-0" />
+          {(!collapsed || isMobile) && 'Sign Out'}
         </button>
       </div>
     </div>
@@ -129,7 +226,11 @@ export default function LmsLayout() {
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 bg-white border-r border-slate-200 sticky top-0 h-screen">
+      <aside
+        className={`hidden lg:block shrink-0 bg-white border-r border-slate-200 sticky top-0 h-screen transition-all duration-200 ${
+          collapsed ? 'w-[68px]' : 'w-60'
+        }`}
+      >
         <SidebarContent />
       </aside>
 
@@ -138,15 +239,15 @@ export default function LmsLayout() {
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-black/50" onClick={() => setDrawerOpen(false)} />
           <aside className="relative z-10 w-72 max-w-[85vw] bg-white h-full shadow-2xl">
-            <SidebarContent />
+            <SidebarContent isMobile />
           </aside>
         </div>
       )}
 
-      {/* Main Content */}
+      {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-[68px] bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
-          <div className="flex items-center gap-3">
+        <header className="h-[64px] bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 sticky top-0 z-30">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setDrawerOpen(true)}
@@ -155,25 +256,35 @@ export default function LmsLayout() {
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-skybrand-600">
-                Ayush Technologies LMS
-              </p>
-              <p className="text-xs text-ink-muted hidden sm:block">
-                Structured Learning &amp; Practice Workspace
-              </p>
+            <div className="hidden sm:flex items-center gap-5 text-xs font-semibold text-ink-soft">
+              <Link to="/student/sheets/dsa-sheet" className="hover:text-skybrand-600">DSA</Link>
+              <Link to="/student/sheets/mern-sheet" className="hover:text-skybrand-600">MERN Stack</Link>
+              <Link to="/student/sheets/python-sheet" className="hover:text-skybrand-600">Python</Link>
+              <Link to="/student/sheets/dbms-sql-sheet" className="hover:text-skybrand-600">DBMS &amp; SQL</Link>
+              <Link to="/student/sheets/java-sheet" className="hover:text-skybrand-600">Java</Link>
             </div>
           </div>
-          <Link
-            to="/student/subjects"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0A0A0A] text-white text-xs font-semibold hover:bg-skybrand-600 transition-colors"
-          >
-            <BookOpen className="w-3.5 h-3.5 text-skybrand-300" />
-            Open Subjects
-          </Link>
+
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Link
+              to="/student/roadmap"
+              className="inline-flex items-center gap-1.5 rounded-full bg-skybrand-50 border border-skybrand-200 px-3 py-1.5 text-xs font-bold text-[#0A0A0A] hover:bg-skybrand-100 transition-colors"
+              title="Daily practice streak"
+            >
+              <Flame className="w-3.5 h-3.5 text-skybrand-500" />
+              <span>{meta.streak} day{meta.streak === 1 ? '' : 's'}</span>
+            </Link>
+            <Link
+              to="/student/profile"
+              className="w-8 h-8 rounded-full bg-[#0A0A0A] text-skybrand-300 text-xs font-bold flex items-center justify-center shrink-0"
+              title={user?.full_name}
+            >
+              {initials}
+            </Link>
+          </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1400px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-5 lg:p-6 max-w-[1560px] w-full mx-auto min-w-0">
           <Outlet />
         </main>
       </div>
