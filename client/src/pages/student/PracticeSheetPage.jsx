@@ -18,10 +18,10 @@ import {
   ArrowRight,
   X,
   StickyNote,
-  Code2,
 } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useToast } from '../../components/common/Toast.jsx';
+import TechIcon from '../../components/common/TechIcon.jsx';
 
 function formatTimer(seconds = 0) {
   const m = Math.floor(seconds / 60);
@@ -347,7 +347,7 @@ export default function PracticeSheetPage() {
         >
           <div className="relative z-10 space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full bg-skybrand-50 border border-skybrand-200 px-3 py-1 text-[11px] font-semibold text-skybrand-700">
-              <Code2 className="w-3.5 h-3.5" />
+              <TechIcon name={sheet.title} className="w-3.5 h-3.5" />
               {sheet.accent_label}
             </div>
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0A0A0A] leading-tight">

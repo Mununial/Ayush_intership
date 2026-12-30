@@ -12,7 +12,6 @@ import {
   X,
   ShieldCheck,
   ChevronDown,
-  ChevronRight,
   Flame,
   Bookmark,
   FileText,
@@ -22,6 +21,7 @@ import {
   PanelLeftOpen,
 } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo.jsx';
+import TechIcon from '../common/TechIcon.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { api } from '../../lib/api.js';
 
@@ -134,7 +134,10 @@ export default function LmsLayout() {
                 >
                   {({ isActive }) => (
                     <>
-                      <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-skybrand-300' : 'text-slate-400'}`} />
+                      <TechIcon
+                        name={sh.label}
+                        className={`w-3.5 h-3.5 shrink-0 ${isActive ? 'text-skybrand-300' : 'text-skybrand-600'}`}
+                      />
                       <span className="truncate">{sh.label}</span>
                     </>
                   )}
@@ -256,12 +259,23 @@ export default function LmsLayout() {
             >
               <Menu className="w-5 h-5" />
             </button>
-            <div className="hidden sm:flex items-center gap-5 text-xs font-semibold text-ink-soft">
-              <Link to="/student/sheets/dsa-sheet" className="hover:text-skybrand-600">DSA</Link>
-              <Link to="/student/sheets/mern-sheet" className="hover:text-skybrand-600">MERN Stack</Link>
-              <Link to="/student/sheets/python-sheet" className="hover:text-skybrand-600">Python</Link>
-              <Link to="/student/sheets/dbms-sql-sheet" className="hover:text-skybrand-600">DBMS &amp; SQL</Link>
-              <Link to="/student/sheets/java-sheet" className="hover:text-skybrand-600">Java</Link>
+            <div className="hidden sm:flex items-center gap-4 text-xs font-semibold text-ink-soft">
+              {[
+                { to: '/student/sheets/dsa-sheet', label: 'DSA' },
+                { to: '/student/sheets/mern-sheet', label: 'MERN Stack' },
+                { to: '/student/sheets/python-sheet', label: 'Python' },
+                { to: '/student/sheets/dbms-sql-sheet', label: 'DBMS & SQL' },
+                { to: '/student/sheets/java-sheet', label: 'Java' },
+              ].map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  className="inline-flex items-center gap-1.5 hover:text-skybrand-600 transition-colors whitespace-nowrap"
+                >
+                  <TechIcon name={link.label} className="w-3.5 h-3.5 text-skybrand-600 shrink-0" />
+                  <span>{link.label}</span>
+                </Link>
+              ))}
             </div>
           </div>
 

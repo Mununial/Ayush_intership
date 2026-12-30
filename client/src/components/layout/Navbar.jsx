@@ -15,6 +15,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo.jsx';
+import TechIcon from '../common/TechIcon.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 
 const NAV_LINKS = [
@@ -272,7 +273,13 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                                 : 'text-ink-soft hover:bg-white'
                             }`}
                           >
-                            <span>{cat}</span>
+                            <span className="flex items-center gap-2.5 min-w-0">
+                              <TechIcon
+                                name={cat}
+                                className={`w-4 h-4 shrink-0 ${isActive ? 'text-skybrand-300' : 'text-skybrand-600'}`}
+                              />
+                              <span>{cat}</span>
+                            </span>
                             <ChevronRight className={`w-4 h-4 shrink-0 ${isActive ? 'text-skybrand-300' : 'text-slate-400'}`} />
                           </button>
                         );
@@ -399,9 +406,10 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                               key={cat}
                               type="button"
                               onClick={() => scrollToSection('#training')}
-                              className="block w-full text-left px-3 py-1.5 text-xs text-ink-muted hover:text-[#0A0A0A] rounded-md"
+                              className="flex items-center gap-2 w-full text-left px-3 py-1.5 text-xs text-ink-muted hover:text-[#0A0A0A] rounded-md"
                             >
-                              {cat}
+                              <TechIcon name={cat} className="w-3.5 h-3.5 text-skybrand-600 shrink-0" />
+                              <span>{cat}</span>
                             </button>
                           ))}
                         </div>

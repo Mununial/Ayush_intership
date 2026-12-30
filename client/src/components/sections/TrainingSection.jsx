@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Clock, Layers, ChevronRight, BookOpen, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { fadeUp, viewportOnce } from '../../lib/motion.js';
+import TechIcon from '../common/TechIcon.jsx';
 
 const MODES = [
   { key: 'all', label: 'All Modes' },
@@ -98,7 +99,15 @@ export default function TrainingSection({ courses = [], onViewDetails, onSelectC
                           : 'text-ink-soft hover:bg-skybrand-50 hover:text-skybrand-700 font-medium'
                       }`}
                     >
-                      <span>{cat}</span>
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <TechIcon
+                          name={cat}
+                          className={`w-4 h-4 shrink-0 ${
+                            active ? 'text-skybrand-300' : 'text-skybrand-600'
+                          }`}
+                        />
+                        <span>{cat}</span>
+                      </span>
                       <ChevronRight
                         className={`w-4 h-4 shrink-0 hidden lg:block ${
                           active ? 'text-skybrand-300' : 'text-slate-300'
@@ -137,14 +146,18 @@ export default function TrainingSection({ courses = [], onViewDetails, onSelectC
                     className="group bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <div>
-                      <div className="flex items-start justify-between gap-2 mb-3">
-                        <span className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full bg-skybrand-100 text-skybrand-700">
-                          {course.category}
-                        </span>
-                        <span className="text-[11px] font-medium capitalize text-ink-subtle shrink-0">
+                      <div className="flex items-start justify-between gap-2 mb-3.5">
+                        <div className="w-11 h-11 rounded-xl bg-[#0A0A0A] text-skybrand-300 flex items-center justify-center shrink-0 group-hover:bg-skybrand-500 group-hover:text-white transition-colors">
+                          <TechIcon name={course.category} className="w-5 h-5" />
+                        </div>
+                        <span className="text-[11px] font-medium capitalize px-2.5 py-0.5 rounded-full bg-skybrand-50 text-skybrand-700 border border-skybrand-200 shrink-0">
                           {course.mode}
                         </span>
                       </div>
+
+                      <p className="text-[11px] font-semibold text-skybrand-600 mb-1 leading-tight">
+                        {course.category}
+                      </p>
 
                       <h3 className="font-bold text-base text-[#0A0A0A] leading-snug group-hover:text-skybrand-600 transition-colors">
                         {course.title}

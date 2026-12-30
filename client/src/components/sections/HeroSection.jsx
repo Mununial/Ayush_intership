@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, GraduationCap, MapPin } from 'lucide-react';
 import { easeOutSmooth } from '../../lib/motion.js';
+import TechIcon from '../common/TechIcon.jsx';
 
 const ROTATING_LINES = [
   'Skills That Scale.',
@@ -157,9 +158,9 @@ export default function HeroSection({ company, onOpenEnquiry }) {
           {marqueeList.map((item, idx) => (
             <span
               key={`${item}-${idx}`}
-              className="inline-flex items-center gap-4 px-5 text-xs sm:text-[13px] font-medium tracking-wide text-slate-200 whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-5 text-xs sm:text-[13px] font-medium tracking-wide text-slate-200 whitespace-nowrap"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-skybrand-400 shrink-0" />
+              <TechIcon name={item} className="w-4 h-4 text-skybrand-300 shrink-0" />
               {item}
             </span>
           ))}

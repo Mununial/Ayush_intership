@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Clock, GraduationCap, ArrowRight, MapPin } from 'lucide-react';
 import { fadeUp, staggerContainer, viewportOnce } from '../../lib/motion.js';
+import TechIcon from '../common/TechIcon.jsx';
 
 export default function InternshipSection({ internships = [], onApply }) {
   return (
@@ -48,11 +49,16 @@ export default function InternshipSection({ internships = [], onApply }) {
               className="group rounded-2xl border border-slate-200 bg-white overflow-hidden flex flex-col justify-between hover:border-skybrand-400 hover:shadow-card-hover transition-all duration-200"
             >
               <div className="p-6 flex-1 flex flex-col">
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-skybrand-50 text-skybrand-700 border border-skybrand-200">
-                    {item.domain}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-subtle">
+                <div className="flex items-center justify-between gap-2 mb-3.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-10 h-10 rounded-xl bg-[#0A0A0A] text-skybrand-300 flex items-center justify-center shrink-0 group-hover:bg-skybrand-500 group-hover:text-white transition-colors">
+                      <TechIcon name={`${item.domain} ${item.title}`} className="w-5 h-5" />
+                    </span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-skybrand-50 text-skybrand-700 border border-skybrand-200 truncate">
+                      {item.domain}
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-subtle shrink-0">
                     <Clock className="w-3.5 h-3.5 text-skybrand-600" />
                     {item.duration}
                   </span>

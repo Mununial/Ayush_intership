@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Globe, Cpu, Database, BookOpen, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { api } from '../../lib/api.js';
-
-const ICON_MAP = { Globe, Cpu, Database, BookOpen };
+import TechIcon from '../../components/common/TechIcon.jsx';
 
 export default function SubjectsCatalog() {
   const [subjects, setSubjects] = useState([]);
@@ -30,9 +29,7 @@ export default function SubjectsCatalog() {
       </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {subjects.map((sub) => {
-          const Icon = ICON_MAP[sub.icon_name] || BookOpen;
-          return (
+        {subjects.map((sub) => (
             <div
               key={sub.id}
               className="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-skybrand-400 hover:shadow-card-hover transition-all"
@@ -40,7 +37,7 @@ export default function SubjectsCatalog() {
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <div className="w-11 h-11 rounded-xl bg-[#0A0A0A] text-skybrand-300 flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
+                    <TechIcon name={sub.title} className="w-5 h-5" />
                   </div>
                   <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-skybrand-100 text-skybrand-700">
                     {sub.progressPercent}% Complete
@@ -71,8 +68,7 @@ export default function SubjectsCatalog() {
                 </Link>
               </div>
             </div>
-          );
-        })}
+        ))}
       </div>
     </div>
   );
