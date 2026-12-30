@@ -114,3 +114,22 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #38bdf8;
 }
+
+@media print {
+  .print-hide {
+    display: none !important;
+  }
+  .print-area {
+    border: none !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  .print-area > div {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  @page {
+    size: landscape;
+    margin: 10mm;
+  }
+}

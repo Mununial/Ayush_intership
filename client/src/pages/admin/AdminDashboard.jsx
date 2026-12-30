@@ -58,7 +58,7 @@ export default function AdminDashboard() {
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-base font-bold text-[#0A0A0A]">Recent Enquiries</h3>
             <Link to="/admin/enquiries" className="text-xs font-semibold text-skybrand-600 hover:underline">
-              View All →
+              Open Excel Sheet →
             </Link>
           </div>
           <div className="divide-y divide-slate-100">
@@ -85,7 +85,7 @@ export default function AdminDashboard() {
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-base font-bold text-[#0A0A0A]">Recent Internship Applications</h3>
             <Link to="/admin/applications" className="text-xs font-semibold text-skybrand-600 hover:underline">
-              View All →
+              Open Excel Sheet →
             </Link>
           </div>
           <div className="divide-y divide-slate-100">

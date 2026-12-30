@@ -117,7 +117,7 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] flex">
-      <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen">
+      <aside className="hidden lg:block w-64 shrink-0 sticky top-0 h-screen print-hide">
         <Sidebar />
       </aside>
 
@@ -131,7 +131,7 @@ export default function AdminLayout() {
       )}
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-[68px] bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30">
+        <header className="h-[68px] bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-30 print-hide">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -151,7 +151,7 @@ export default function AdminLayout() {
           </Link>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto min-w-0">
           <Outlet />
         </main>
       </div>
