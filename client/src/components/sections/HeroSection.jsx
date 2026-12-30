@@ -84,7 +84,7 @@ export default function HeroSection({ company, onOpenEnquiry }) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.08, ease: easeOutSmooth }}
-              className="text-[31px] sm:text-5xl lg:text-[48px] xl:text-[52px] font-bold leading-[1.14] tracking-tight text-white"
+              className="text-[31px] sm:text-5xl lg:text-[38px] xl:text-[48px] font-bold leading-[1.14] tracking-tight text-white"
             >
               {company?.heroTitleLine1 || 'Build Real Engineering'}
               <span className="block relative h-[1.24em] overflow-hidden mt-1.5">

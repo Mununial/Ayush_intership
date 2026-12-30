@@ -182,10 +182,10 @@ export default function HeroCodeBackdrop() {
               return (
                 <div
                   key={key}
-                  className={`h-7 flex-1 max-w-[44px] rounded-md border text-[10px] font-mono flex items-center justify-center transition-all duration-100 ${
+                  className={`h-7 flex-1 max-w-[44px] rounded-md border text-[10px] font-mono flex items-center justify-center transition-transform duration-75 ${
                     pressed
                       ? 'bg-skybrand-400 text-[#0A0A0A] border-skybrand-200 scale-95 shadow-[0_0_14px_rgba(56,189,248,0.85)] font-bold'
-                      : 'bg-white/[0.04] text-slate-400 border-white/10'
+                      : 'bg-white/[0.04] text-slate-300 border-white/10'
                   }`}
                 >
                   {key}
@@ -196,19 +196,19 @@ export default function HeroCodeBackdrop() {
         ))}
         <div className="flex items-center justify-center gap-1.5 pt-0.5">
           <div
-            className={`h-7 w-[58%] rounded-md border text-[10px] font-mono flex items-center justify-center transition-all duration-100 ${
+            className={`h-7 w-[58%] rounded-md border text-[10px] font-mono flex items-center justify-center transition-transform duration-75 ${
               activeKey === 'SPACE'
                 ? 'bg-skybrand-400 text-[#0A0A0A] border-skybrand-200 scale-[0.98] shadow-[0_0_14px_rgba(56,189,248,0.85)] font-bold'
-                : 'bg-white/[0.04] text-slate-500 border-white/10'
+                : 'bg-white/[0.04] text-slate-400 border-white/10'
             }`}
           >
             SPACE
           </div>
           <div
-            className={`h-7 w-[22%] rounded-md border text-[10px] font-mono flex items-center justify-center transition-all duration-100 ${
+            className={`h-7 w-[22%] rounded-md border text-[10px] font-mono flex items-center justify-center transition-transform duration-75 ${
               activeKey === 'ENTER'
                 ? 'bg-skybrand-400 text-[#0A0A0A] border-skybrand-200 scale-95 shadow-[0_0_14px_rgba(56,189,248,0.85)] font-bold'
-                : 'bg-white/[0.04] text-slate-400 border-white/10'
+                : 'bg-white/[0.04] text-slate-300 border-white/10'
             }`}
           >
             ENTER ↵
