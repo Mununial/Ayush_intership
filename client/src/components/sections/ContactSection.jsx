@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Phone, Mail, Clock, MessageCircle, ExternalLink, Send, CheckCircle2, AlertCircle, Instagram } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, MessageCircle, ExternalLink, Send, CheckCircle2, AlertCircle, Instagram, Linkedin } from 'lucide-react';
 import { api } from '../../lib/api.js';
 import { useToast } from '../common/Toast.jsx';
 import { fadeUp, viewportOnce } from '../../lib/motion.js';
@@ -132,10 +132,21 @@ export default function ContactSection({ company, courses = [] }) {
                 href={company?.instagramUrl || 'https://www.instagram.com/ayush_technologies/'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/25 text-white px-4 py-2.5 text-xs font-medium hover:bg-white/10 transition-colors"
+                aria-label="Instagram"
+                title="Instagram"
+                className="w-10 h-10 rounded-lg border border-white/25 text-skybrand-300 inline-flex items-center justify-center hover:bg-skybrand-400 hover:text-[#0A0A0A] hover:border-skybrand-400 transition-colors"
               >
-                <Instagram className="w-4 h-4 text-skybrand-300" />
-                @ayush_technologies
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href={company?.linkedinUrl || 'https://www.linkedin.com/company/ayush-technologies/'}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                title="LinkedIn"
+                className="w-10 h-10 rounded-lg border border-white/25 text-skybrand-300 inline-flex items-center justify-center hover:bg-skybrand-400 hover:text-[#0A0A0A] hover:border-skybrand-400 transition-colors"
+              >
+                <Linkedin className="w-4 h-4" />
               </a>
               <a
                 href={company?.mapsUrl || 'https://maps.app.goo.gl/nV2UCb6P7jcDq5yS7?g_st=ac'}

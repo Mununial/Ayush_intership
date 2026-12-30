@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Code2, Users, LineChart, CheckCircle2 } from 'lucide-react';
+import { Code2, Users, LineChart, CheckCircle2, Instagram } from 'lucide-react';
 import { fadeUp, viewportOnce } from '../../lib/motion.js';
 
 const PILLARS = [
@@ -32,7 +32,7 @@ const SPLIT_ROWS = [
     points: ['Dedicated offline & hybrid batches', 'Live code walkthroughs', 'Module-wise syllabus checklists'],
     image: '/images/insta/lab-session.jpg',
     alt: 'Students practicing code in the Ayush Technologies computer lab during internship training',
-    caption: 'Real session at Ayush Technologies — @ayush_technologies',
+    caption: 'Computer lab internship session',
     aspectClass: 'aspect-[16/9]',
     reverse: false,
   },
@@ -43,7 +43,7 @@ const SPLIT_ROWS = [
     points: ['Architecture & clean coding habits', 'Code review feedback', 'Clear academic & technical mentoring'],
     image: '/images/insta/award-girls.jpg',
     alt: 'Ayush Technologies mentors recognizing students with certificates in front of the smartboard',
-    caption: 'Mentor recognition & certificate session — @ayush_technologies',
+    caption: 'Mentor recognition & certificate session',
     aspectClass: 'aspect-[4/3]',
     reverse: true,
   },
@@ -54,7 +54,7 @@ const SPLIT_ROWS = [
     points: ['Domain-specific learning tracks', 'Documented learning history', 'Internship completion certificate'],
     image: '/images/insta/group-certificates.jpg',
     alt: 'Ayush Technologies internship batch students holding completion and winner certificates',
-    caption: 'Internship cohort moments — @ayush_technologies',
+    caption: 'Internship cohort moments',
     aspectClass: 'aspect-[4/3]',
     reverse: false,
   },
@@ -146,9 +146,11 @@ export default function WhyChooseUsSection() {
                         href="https://www.instagram.com/ayush_technologies/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-skybrand-600 hover:underline shrink-0 ml-2"
+                        aria-label="Open on Instagram"
+                        title="Instagram"
+                        className="w-7 h-7 rounded-full border border-slate-200 flex items-center justify-center text-skybrand-600 hover:bg-[#0A0A0A] hover:text-skybrand-300 hover:border-[#0A0A0A] transition-colors shrink-0 ml-2"
                       >
-                        Instagram ↗
+                        <Instagram className="w-3.5 h-3.5" />
                       </a>
                     </figcaption>
                   )}

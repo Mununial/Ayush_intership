@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, ExternalLink, ArrowUpRight, Instagram } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, ExternalLink, Instagram, Linkedin } from 'lucide-react';
 import BrandLogo from '../common/BrandLogo.jsx';
 
 export default function Footer({ company, courses = [] }) {
@@ -16,24 +16,27 @@ export default function Footer({ company, courses = [] }) {
             <p className="text-sm text-slate-300 leading-relaxed">
               {company?.tagline || 'Innovate. Integrate. Elevate.'} Practical IT training, structured internship mentorship, and a personalized digital learning portal in Bhubaneswar.
             </p>
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-2.5 pt-1">
               <a
                 href={company?.instagramUrl || 'https://www.instagram.com/ayush_technologies/'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-skybrand-300 hover:text-white transition-colors"
+                aria-label="Instagram"
+                title="Instagram"
+                className="w-9 h-9 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-skybrand-300 hover:bg-skybrand-400 hover:text-[#0A0A0A] hover:border-skybrand-400 transition-colors"
               >
-                <Instagram className="w-3.5 h-3.5" />
-                @ayush_technologies
+                <Instagram className="w-4 h-4" />
               </a>
               {company?.linkedinUrl && (
                 <a
                   href={company.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-skybrand-300 hover:text-white transition-colors"
+                  aria-label="LinkedIn"
+                  title="LinkedIn"
+                  className="w-9 h-9 rounded-full border border-white/20 bg-white/5 flex items-center justify-center text-skybrand-300 hover:bg-skybrand-400 hover:text-[#0A0A0A] hover:border-skybrand-400 transition-colors"
                 >
-                  LinkedIn <ArrowUpRight className="w-3.5 h-3.5" />
+                  <Linkedin className="w-4 h-4" />
                 </a>
               )}
             </div>
