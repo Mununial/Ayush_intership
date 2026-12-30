@@ -1,0 +1,144 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Code2, Users, LineChart, CheckCircle2 } from 'lucide-react';
+import { fadeUp, viewportOnce } from '../../lib/motion.js';
+
+const PILLARS = [
+  {
+    icon: Code2,
+    title: 'Practical, Syllabus-First Learning',
+    description:
+      'Every topic moves systematically from core theory to clean code examples, guided lab tasks, and structured assignments.',
+  },
+  {
+    icon: Users,
+    title: 'Direct Mentor Access',
+    description:
+      'Small batches taught by practicing software engineers and data scientists in Bhubaneswar ensure doubts are resolved clearly.',
+  },
+  {
+    icon: LineChart,
+    title: 'Dedicated Student LMS Portal',
+    description:
+      'Track subject-wise progress, mark lessons complete, manage daily and weekly targets, and access study resources anytime.',
+  },
+];
+
+const SPLIT_ROWS = [
+  {
+    eyebrow: 'Hands-On Classroom & Hybrid Labs',
+    title: 'Structured Guidance Over Passive Lectures',
+    body: 'Instead of rushing through slides, sessions focus on writing, debugging, and understanding why systems work — backed by clear code examples and regular practice exercises.',
+    points: ['Dedicated offline & hybrid batches', 'Live code walkthroughs', 'Module-wise syllabus checklists'],
+    image: '/images/training-lab.jpg',
+    alt: 'Mentor guiding students during a practical IT training session',
+    reverse: false,
+  },
+  {
+    eyebrow: 'Focused Mentorship',
+    title: 'Learn From Developers Who Ship Real Systems',
+    body: 'Our trainers actively work on software architecture, web platforms, APIs, databases, and applied AI — bringing clear engineering habits directly into the classroom.',
+    points: ['Architecture & clean coding habits', 'Code review feedback', 'Clear academic & technical mentoring'],
+    image: '/images/mentor-session.jpg',
+    alt: 'Interactive mentoring discussion with laptops and architecture notes',
+    reverse: true,
+  },
+  {
+    eyebrow: 'Collaborative Internships',
+    title: 'Bridge Theory With Structured Engineering Practice',
+    body: 'Our internship tracks emphasize teamwork, Git basics, API integration, and documented progress inside the student portal so learners build genuine confidence.',
+    points: ['Domain-specific learning tracks', 'Documented learning history', 'Internship completion certificate'],
+    image: '/images/internship-collab.jpg',
+    alt: 'Interns collaborating together on laptops during a technical session',
+    reverse: false,
+  },
+];
+
+export default function WhyChooseUsSection() {
+  return (
+    <section id="why-us" className="py-20 sm:py-24 bg-[#F8FAFC] border-y border-slate-200/80">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-20">
+        {/* Heading + QSpiders-inspired signature flood-fill hover cards */}
+        <div>
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportOnce}
+            className="text-center max-w-2xl mx-auto mb-12"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-skybrand-600">
+              Why Choose Us
+            </p>
+            <h2 className="text-3xl sm:text-4xl font-bold text-[#0A0A0A] mt-2">
+              Designed for Serious Learners &amp; Clear Fundamentals
+            </h2>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="flood-card group bg-white rounded-2xl border border-slate-200 border-b-4 border-b-skybrand-400 p-8 text-center shadow-card transition-colors duration-300"
+                >
+                  <div className="w-14 h-14 mx-auto rounded-full bg-skybrand-100 text-skybrand-600 flex items-center justify-center mb-5 group-hover:bg-skybrand-400 group-hover:text-[#0A0A0A] transition-colors duration-300">
+                    <Icon className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-lg font-bold text-[#0A0A0A] group-hover:text-white transition-colors duration-300">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm text-ink-muted mt-3 leading-relaxed group-hover:text-slate-200 transition-colors duration-300">
+                    {pillar.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 3 Alternating 50/50 Editorial Split Rows */}
+        <div className="space-y-16">
+          {SPLIT_ROWS.map((row) => (
+            <motion.div
+              key={row.title}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={viewportOnce}
+              className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center"
+            >
+              <div className={`lg:col-span-6 space-y-4 ${row.reverse ? 'lg:order-2' : ''}`}>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-skybrand-600">
+                  {row.eyebrow}
+                </p>
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#0A0A0A] leading-tight">
+                  {row.title}
+                </h3>
+                <p className="text-sm sm:text-base text-ink-muted leading-relaxed">{row.body}</p>
+                <ul className="space-y-2 pt-2">
+                  {row.points.map((pt) => (
+                    <li key={pt} className="flex items-center gap-2.5 text-sm font-medium text-[#0A0A0A]">
+                      <CheckCircle2 className="w-4 h-4 text-skybrand-500 shrink-0" />
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className={`lg:col-span-6 ${row.reverse ? 'lg:order-1' : ''}`}>
+                <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-card">
+                  <img
+                    src={row.image}
+                    alt={row.alt}
+                    className="w-full h-[280px] sm:h-[340px] object-cover"
+                  />
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

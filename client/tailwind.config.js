@@ -1,0 +1,37 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Poppins', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+      },
+      colors: {
+        // Strictly Light Sky Blue + White + Black palette
+        ink: {
+          DEFAULT: '#0A0A0A',
+          soft: '#1F2937',
+          muted: '#4B5563',
+          subtle: '#6B7280',
+        },
+        skybrand: {
+          50: '#F0F9FF',
+          100: '#E0F2FE',
+          200: '#BAE6FD',
+          300: '#7DD3FC',
+          400: '#38BDF8',
+          500: '#0EA5E9',
+          600: '#0284C7',
+          700: '#0369A1',
+        },
+      },
+      boxShadow: {
+        card: '0 1px 3px rgba(10, 10, 10, 0.06), 0 0 0 1px rgba(15, 23, 42, 0.06)',
+        'card-hover': '0 14px 30px -10px rgba(10, 10, 10, 0.14), 0 0 0 1px rgba(56, 189, 248, 0.4)',
+        nav: '0 6px 24px -10px rgba(10, 10, 10, 0.16)',
+      },
+    },
+  },
+  plugins: [],
+};
