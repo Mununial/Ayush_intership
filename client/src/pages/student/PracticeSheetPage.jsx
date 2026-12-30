@@ -106,32 +106,32 @@ function StreakCalendar({ activeDates = [], streak = 0 }) {
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-skybrand-100 text-skybrand-600 flex items-center justify-center">
+      <div className="space-y-2.5">
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-full bg-skybrand-100 text-skybrand-600 flex items-center justify-center shrink-0">
             <Flame className="w-4 h-4" />
           </div>
-          <div>
+          <div className="flex items-baseline gap-1.5 whitespace-nowrap">
             <p className="text-base font-extrabold text-[#0A0A0A] leading-none">
               {streak} day{streak === 1 ? '' : 's'}
             </p>
-            <p className="text-[11px] text-ink-subtle mt-0.5">streak</p>
+            <p className="text-xs font-medium text-ink-subtle">streak</p>
           </div>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center justify-between bg-slate-50 rounded-lg px-2 py-1">
           <button
             type="button"
             onClick={() => setCursor(new Date(year, month - 1, 1))}
-            className="p-1 rounded hover:bg-slate-100"
+            className="p-1 rounded hover:bg-white"
             aria-label="Previous month"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <span className="text-[11px] font-semibold text-[#0A0A0A] min-w-[88px] text-center">{label}</span>
+          <span className="text-xs font-semibold text-[#0A0A0A]">{label}</span>
           <button
             type="button"
             onClick={() => setCursor(new Date(year, month + 1, 1))}
-            className="p-1 rounded hover:bg-slate-100"
+            className="p-1 rounded hover:bg-white"
             aria-label="Next month"
           >
             <ChevronRight className="w-4 h-4" />
