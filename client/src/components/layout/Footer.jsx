@@ -76,7 +76,7 @@ export default function Footer({ company, courses = [] }) {
               ))}
               <li className="pt-2 border-t border-white/10">
                 <Link to="/login" className="text-skybrand-300 hover:text-white font-medium">
-                  Student &amp; Admin Login →
+                  Login →
                 </Link>
               </li>
             </ul>

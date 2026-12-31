@@ -443,7 +443,7 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                       onClick={() => setMobileOpen(false)}
                       className="block w-full text-center py-2.5 rounded-lg border border-slate-300 bg-white text-[#1E293B] text-sm font-medium"
                     >
-                      Student / Admin Login
+                      Login
                     </Link>
                     <Link
                       to="/register"

@@ -50,7 +50,7 @@ export default function LoginPage() {
           </Link>
           <div className="mt-16 space-y-5">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-skybrand-300">
-              Learning &amp; Administration Portal
+              Learning Portal
             </p>
             <h1 className="text-4xl font-bold leading-tight">
               Continue Your Structured Learning Journey.
@@ -63,7 +63,7 @@ export default function LoginPage() {
             {[
               'Subject-wise interactive learning workspaces',
               'Daily & weekly goal tracking with visual charts',
-              'Secure role-based Student & Admin access',
+              'Secure role-based account access',
             ].map((item) => (
               <li key={item} className="flex items-center gap-2.5">
                 <CheckCircle2 className="w-4 h-4 text-skybrand-300 shrink-0" />
@@ -94,9 +94,9 @@ export default function LoginPage() {
           </div>
 
           <div className="bg-white rounded-2xl border border-slate-200 shadow-card p-8">
-            <h2 className="text-2xl font-bold text-[#1E293B]">Sign In</h2>
+            <h2 className="text-2xl font-bold text-[#1E293B]">Login</h2>
             <p className="text-sm text-ink-muted mt-1">
-              Log in with your Student or Admin credentials.
+              Enter your email and password to continue.
             </p>
 
             {error && (
@@ -153,7 +153,7 @@ export default function LoginPage() {
                 className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-[#1E293B] text-white py-3 text-sm font-semibold hover:bg-skybrand-600 disabled:opacity-60 transition-colors"
               >
                 <LogIn className="w-4 h-4" />
-                {submitting ? 'Signing in...' : 'Sign In to Portal'}
+                {submitting ? 'Logging in...' : 'Login'}
               </button>
             </form>
 
