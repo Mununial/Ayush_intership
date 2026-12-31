@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, GraduationCap, MapPin } from 'lucide-react';
+import { ArrowRight, GraduationCap } from 'lucide-react';
 import { easeOutSmooth } from '../../lib/motion.js';
 import TechIcon from '../common/TechIcon.jsx';
 
@@ -78,16 +78,6 @@ export default function HeroSection({ company, onOpenEnquiry }) {
       {/* Foreground Hero Content with Continuous Rotating Headline Motion */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 pt-36 sm:pt-44 pb-16 flex-1 flex items-center">
         <div className="max-w-2xl">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: easeOutSmooth }}
-            className="inline-flex items-center gap-2 rounded-full border border-skybrand-400/50 bg-[#182230]/60 backdrop-blur-sm px-4 py-1.5 text-xs font-medium tracking-wide text-skybrand-200 mb-6"
-          >
-            <MapPin className="w-3.5 h-3.5 text-skybrand-300" />
-            {company?.heroEyebrow || 'Baramunda, Bhubaneswar • IT Training & Internship'}
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
