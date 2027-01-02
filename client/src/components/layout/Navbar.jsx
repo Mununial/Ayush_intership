@@ -17,8 +17,10 @@ import {
 import BrandLogo from '../common/BrandLogo.jsx';
 import TechIcon from '../common/TechIcon.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
+import { OUR_COURSES_MENU } from '../../data/ayushCoursesCatalog.js';
 
 const NAV_LINKS = [
+  { label: 'Courses', href: '/courses/oscit', hasCoursesMenu: true },
   { label: 'Training', href: '#training', hasMega: true },
   { label: 'Internships', href: '#internships' },
   { label: 'Why Us', href: '#why-us' },
@@ -31,8 +33,10 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
   const navigate = useNavigate();
   const [scrolled, setScrolled] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
+  const [coursesMenuOpen, setCoursesMenuOpen] = useState(false);
   const [activeCat, setActiveCat] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
   const [mobileTrainingOpen, setMobileTrainingOpen] = useState(false);
   const megaRef = useRef(null);
 
@@ -55,6 +59,7 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
     const onClickOutside = (e) => {
       if (megaRef.current && !megaRef.current.contains(e.target)) {
         setMegaOpen(false);
+        setCoursesMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', onClickOutside);
@@ -67,6 +72,7 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
   const scrollToSection = (href) => {
     setMobileOpen(false);
     setMegaOpen(false);
+    setCoursesMenuOpen(false);
     const id = href.replace('#', '');
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -136,18 +142,94 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
             </a>
 
             {/* Desktop Nav */}
-            <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-1">
+            <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
               {NAV_LINKS.map((item) =>
-                item.hasMega ? (
+                item.hasCoursesMenu ? (
                   <div
                     key={item.label}
                     className="relative"
-                    onMouseEnter={() => setMegaOpen(true)}
+                    onMouseEnter={() => {
+                      setCoursesMenuOpen(true);
+                      setMegaOpen(false);
+                    }}
+                    onMouseLeave={() => setCoursesMenuOpen(false)}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setCoursesMenuOpen((o) => !o)}
+                      className={`inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                        coursesMenuOpen
+                          ? scrolled
+                            ? 'bg-skybrand-50 text-skybrand-700'
+                            : 'bg-skybrand-500/30 text-white'
+                          : scrolled
+                          ? 'text-[#1E293B] hover:text-skybrand-600 hover:bg-skybrand-50'
+                          : 'text-white/95 hover:text-skybrand-300 hover:bg-white/10'
+                      }`}
+                      aria-expanded={coursesMenuOpen}
+                    >
+                      {item.label}
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          coursesMenuOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+
+                    {/* Screenshot-inspired OUR COURSES dropdown (strictly Sky Blue + White + Smoked Charcoal) */}
+                    <AnimatePresence>
+                      {coursesMenuOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 8 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: 6 }}
+                          transition={{ duration: 0.16 }}
+                          className="absolute left-0 top-full pt-2 z-50 w-[300px]"
+                        >
+                          <div className="bg-white rounded-2xl shadow-2xl border border-skybrand-200 overflow-hidden">
+                            <div className="bg-gradient-to-r from-[#1E293B] to-skybrand-600 px-5 py-3">
+                              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-white">
+                                Our Courses
+                              </p>
+                            </div>
+                            <div className="divide-y divide-slate-100">
+                              {OUR_COURSES_MENU.map((row) => (
+                                <Link
+                                  key={row.slug}
+                                  to={row.path}
+                                  onClick={() => setCoursesMenuOpen(false)}
+                                  className="group flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-skybrand-50 transition-colors"
+                                >
+                                  <div className="min-w-0">
+                                    <p className="text-sm font-bold text-[#1E293B] group-hover:text-skybrand-700 leading-snug">
+                                      {row.title}
+                                    </p>
+                                    <p className="text-xs text-skybrand-600/90 mt-0.5 truncate">
+                                      {row.subtitle}
+                                    </p>
+                                  </div>
+                                  <ChevronRight className="w-4 h-4 text-skybrand-400 shrink-0 group-hover:translate-x-0.5 transition-transform" />
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                ) : item.hasMega ? (
+                  <div
+                    key={item.label}
+                    className="relative"
+                    onMouseEnter={() => {
+                      setMegaOpen(true);
+                      setCoursesMenuOpen(false);
+                    }}
                   >
                     <button
                       type="button"
                       onClick={() => scrollToSection('#training')}
-                      className={`inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      className={`inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                         scrolled
                           ? 'text-[#1E293B] hover:text-skybrand-600 hover:bg-skybrand-50'
                           : 'text-white/95 hover:text-skybrand-300 hover:bg-white/10'
@@ -170,7 +252,7 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                       e.preventDefault();
                       scrollToSection(item.href);
                     }}
-                    className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    className={`px-2.5 xl:px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                       scrolled
                         ? 'text-[#1E293B] hover:text-skybrand-600 hover:bg-skybrand-50'
                         : 'text-white/95 hover:text-skybrand-300 hover:bg-white/10'
@@ -380,7 +462,35 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
               </div>
               <div className="flex-1 overflow-y-auto px-4 py-5 space-y-1">
                 {NAV_LINKS.map((item) =>
-                  item.hasMega ? (
+                  item.hasCoursesMenu ? (
+                    <div key={item.label} className="rounded-lg">
+                      <button
+                        type="button"
+                        onClick={() => setMobileCoursesOpen((o) => !o)}
+                        className="w-full flex items-center justify-between px-3 py-2.5 text-sm font-semibold text-[#1E293B] hover:bg-skybrand-50 rounded-lg"
+                      >
+                        <span>Courses</span>
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform ${mobileCoursesOpen ? 'rotate-180' : ''}`}
+                        />
+                      </button>
+                      {mobileCoursesOpen && (
+                        <div className="pl-3 pb-2 space-y-1">
+                          {OUR_COURSES_MENU.map((row) => (
+                            <Link
+                              key={row.slug}
+                              to={row.path}
+                              onClick={() => setMobileOpen(false)}
+                              className="block px-3 py-2 rounded-lg hover:bg-skybrand-50"
+                            >
+                              <p className="text-xs font-bold text-[#1E293B]">{row.title}</p>
+                              <p className="text-[11px] text-skybrand-600">{row.subtitle}</p>
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ) : item.hasMega ? (
                     <div key={item.label} className="rounded-lg">
                       <button
                         type="button"

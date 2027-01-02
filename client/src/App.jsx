@@ -5,6 +5,7 @@ import { ToastProvider } from './components/common/Toast.jsx';
 import ProtectedRoute from './components/common/ProtectedRoute.jsx';
 
 import HomePage from './pages/HomePage.jsx';
+import CourseCatalogPage from './pages/CourseCatalogPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import RegisterPage from './pages/RegisterPage.jsx';
 
@@ -39,6 +40,10 @@ export default function App() {
           <Routes>
             {/* Single scrolling public website */}
             <Route path="/" element={<HomePage />} />
+
+            {/* Full Ayush Courses Dropdown Catalog (OS-CIT, OS-CIT A, OS-CIT A+, OCOC, Fees, Selection) */}
+            <Route path="/courses" element={<Navigate to="/courses/oscit" replace />} />
+            <Route path="/courses/:slug" element={<CourseCatalogPage />} />
 
             {/* Separate authentication pages */}
             <Route path="/login" element={<LoginPage />} />

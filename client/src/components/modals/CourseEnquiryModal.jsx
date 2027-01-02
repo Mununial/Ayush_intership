@@ -170,19 +170,28 @@ export default function CourseEnquiryModal({ open, course, courses = [], company
                     <label className="block text-xs font-semibold text-[#1E293B] mb-1.5">
                       Selected Course
                     </label>
-                    <select
-                      name="course_id"
-                      value={form.course_id}
-                      onChange={handleChange}
-                      className="w-full rounded-lg border border-slate-300 bg-skybrand-50/50 px-3.5 py-2.5 text-sm text-[#1E293B] focus:outline-none focus:ring-2 focus:ring-skybrand-400"
-                    >
-                      <option value="">General Training Enquiry</option>
-                      {courses.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.title} ({c.duration})
-                        </option>
-                      ))}
-                    </select>
+                    {form.selected_course_title && !form.course_id ? (
+                      <input
+                        name="selected_course_title"
+                        readOnly
+                        value={form.selected_course_title}
+                        className="w-full rounded-lg border border-skybrand-300 bg-skybrand-50 px-3.5 py-2.5 text-sm font-semibold text-[#1E293B] focus:outline-none"
+                      />
+                    ) : (
+                      <select
+                        name="course_id"
+                        value={form.course_id}
+                        onChange={handleChange}
+                        className="w-full rounded-lg border border-slate-300 bg-skybrand-50/50 px-3.5 py-2.5 text-sm text-[#1E293B] focus:outline-none focus:ring-2 focus:ring-skybrand-400"
+                      >
+                        <option value="">General Training Enquiry</option>
+                        {courses.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.title} ({c.duration})
+                          </option>
+                        ))}
+                      </select>
+                    )}
                   </div>
 
                   <div className="grid sm:grid-cols-2 gap-4">
