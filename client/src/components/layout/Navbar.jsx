@@ -39,6 +39,7 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
   const [mobileCoursesOpen, setMobileCoursesOpen] = useState(false);
   const [mobileTrainingOpen, setMobileTrainingOpen] = useState(false);
   const megaRef = useRef(null);
+  const coursesHoverRef = useRef(false);
 
   const categories = Array.from(new Set(courses.map((c) => c.category)));
 
@@ -149,14 +150,27 @@ export default function Navbar({ company, courses = [], onSelectCourse }) {
                     key={item.label}
                     className="relative"
                     onMouseEnter={() => {
+                      if (!coursesMenuOpen) coursesHoverRef.current = true;
                       setCoursesMenuOpen(true);
                       setMegaOpen(false);
                     }}
-                    onMouseLeave={() => setCoursesMenuOpen(false)}
+                    onMouseLeave={() => {
+                      coursesHoverRef.current = false;
+                      setCoursesMenuOpen(false);
+                    }}
                   >
                     <button
                       type="button"
-                      onClick={() => setCoursesMenuOpen((o) => !o)}
+                      onClick={() => {
+                        if (coursesMenuOpen && coursesHoverRef.current) {
+                          // Opened right before click by hover — keep open instead of snapping shut!
+                          coursesHoverRef.current = false;
+                          return;
+                        }
+                        coursesHoverRef.current = false;
+                        setMegaOpen(false);
+                        setCoursesMenuOpen((o) => !o);
+                      }}
                       className={`inline-flex items-center gap-1 px-2.5 xl:px-3.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
                         coursesMenuOpen
                           ? scrolled

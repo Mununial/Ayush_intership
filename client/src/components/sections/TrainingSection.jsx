@@ -1,8 +1,10 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Clock, Layers, ChevronRight, BookOpen, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { fadeUp, viewportOnce } from '../../lib/motion.js';
 import TechIcon from '../common/TechIcon.jsx';
+import { OUR_COURSES_MENU } from '../../data/ayushCoursesCatalog.js';
 
 const MODES = [
   { key: 'all', label: 'All Modes' },
@@ -77,8 +79,22 @@ export default function TrainingSection({ courses = [], onViewDetails, onSelectC
           </div>
         </motion.div>
 
+        {/* Quick Access Strip to Certification & Career Courses (OS-CIT, OS-CIT A, A+, 42 OCOC, Fees) */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+          {OUR_COURSES_MENU.map((item) => (
+            <Link
+              key={item.slug}
+              to={item.path}
+              className="inline-flex items-center gap-1.5 rounded-full border border-skybrand-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1E293B] hover:border-skybrand-500 hover:bg-skybrand-50 hover:text-skybrand-700 transition-colors shadow-sm"
+            >
+              <span>{item.title}</span>
+              <ArrowRight className="w-3 h-3 text-skybrand-500" />
+            </Link>
+          ))}
+        </div>
+
         {/* Left Category Sidebar + Right 3-Column Card Grid */}
-        <div className="mt-12 grid lg:grid-cols-12 gap-8 items-start">
+        <div className="mt-8 grid lg:grid-cols-12 gap-8 items-start">
           {/* Category Sidebar (min-w-0 prevents mobile horizontal blowout!) */}
           <aside className="min-w-0 max-w-full lg:col-span-3 lg:sticky lg:top-24">
             <div className="bg-white rounded-2xl border border-slate-200 p-2.5 shadow-sm overflow-hidden">
